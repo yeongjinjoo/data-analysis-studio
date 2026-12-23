@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>This Week in AI — July 10, 2026</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #d4541b;
+    --bg: #fafaf7;
+    --card: #ffffff;
+    --rule: #e8e6df;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+  header.masthead { border-bottom: 2px solid var(--ink); padding-bottom: 16px; margin-bottom: 32px; }
+  .kicker { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1.title { font-size: 36px; line-height: 1.15; margin: 6px 0 4px; letter-spacing: -0.01em; }
+  .tagline { color: var(--muted); font-size: 15px; margin: 0; }
+  .intro { font-size: 17px; color: var(--ink); margin: 0 0 40px; }
+  .story-of-week { background: var(--card); border-left: 4px solid var(--accent); padding: 24px 28px; margin: 0 0 40px; border-radius: 4px; box-shadow: 0 1px 0 rgba(0,0,0,0.03); }
+  .story-of-week .kicker { color: var(--accent); }
+  .story-of-week h2 { font-size: 24px; margin: 6px 0 12px; line-height: 1.25; }
+  .story-of-week p { margin: 0 0 10px; font-size: 16px; }
+  .theme { margin: 0 0 32px; }
+  .theme h3 { font-size: 20px; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  .theme ul { list-style: none; padding: 0; margin: 0; }
+  .theme .item { padding: 10px 0; border-bottom: 1px dashed var(--rule); }
+  .theme .item:last-child { border-bottom: none; }
+  .theme .item .head { font-weight: 600; color: var(--ink); }
+  .theme .item .why { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--accent); }
+  .keywords { background: var(--card); padding: 28px; border-radius: 6px; text-align: center; margin: 40px 0; border: 1px solid var(--rule); }
+  .keywords .label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .kw { display: inline-block; margin: 4px 8px; color: var(--ink); }
+  .kw-lg { font-size: 26px; font-weight: 700; }
+  .kw-md { font-size: 18px; font-weight: 600; color: var(--accent); }
+  .kw-sm { font-size: 14px; color: var(--muted); }
+  .watch { background: var(--card); border: 1px dashed var(--accent); padding: 20px 24px; border-radius: 4px; margin: 0 0 40px; }
+  .watch .kicker { color: var(--accent); }
+  .watch p { margin: 6px 0 0; }
+  footer.foot { border-top: 1px solid var(--rule); padding-top: 20px; margin-top: 40px; color: var(--muted); font-size: 13px; }
+  footer.foot h4 { color: var(--ink); margin: 0 0 8px; font-size: 14px; }
+  footer.foot ol { padding-left: 18px; margin: 0 0 16px; }
+  footer.foot ol li { margin-bottom: 4px; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+<div class="kicker">This Week in AI · Issue #28</div>
+<h1 class="title">Models everywhere, and the government in the room</h1>
+<p class="tagline">July 3 – 10, 2026 · A launch-heavy week where Washington was behind every headline</p>
+</header>
+<p class="intro">Frontier models dropped two days apart this week, but look closer and the real protagonist isn't a lab. GPT-5.6 shipped after a government pre-release review, OpenAI offered Washington a 5% stake, and Anthropic's top models came back online as export controls lifted. Frontier AI and the state have never been this entangled.</p>
+<section class="story-of-week">
+<div class="kicker">Story of the week</div>
+<h2>GPT-5.6 goes public - meet Sol, Terra, and Luna</h2>
+<p>OpenAI launched GPT-5.6 on July 9. Sol ($5 per million input tokens / $30 output) is the frontier-reasoning, long-horizon agent flagship; Terra ($2.50/$15) promises GPT-5.5-level performance at half the cost; Luna ($1/$6) is the fast, cheap sibling. Also new: GPT-Live-1, a full-duplex voice model that listens and speaks at the same time.</p>
+<p>The launch process is the bigger story. Under June's cybersecurity executive order, GPT-5.6 went through a 30-day government review before public release, and only got the green light after extra testing. It's the first frontier model to ship on Washington's clock - and possibly not the last.</p>
+<p><a href="https://openai.com/index/previewing-gpt-5-6-sol/">Read the source →</a></p>
+</section>
+<section class="theme">
+<h3>1. The frontier launch rush</h3>
+<ul>
+<li class="item">
+<div class="head">SpaceXAI (formerly xAI) ships Grok 4.5, built for coding and agents (Jul 8) <a href="https://x.ai/news/grok-4-5">↗</a></div>
+<div class="why">Musk calls it "an Opus-class model, but faster and cheaper." At $2/$6 it's strikingly token-efficient - about 14,000 output tokens per benchmark task where Opus 4.8 burns 67,000. One catch: no EU availability until mid-July.</div>
+</li>
+<li class="item">
+<div class="head">Anthropic's Sonnet 5: near-Opus 4.8 performance at $2/$10 (Jun 30, context) <a href="https://thursdai.news/releases/2026-07">↗</a></div>
+<div class="why">Intro pricing runs through August 31, and California signed a 50%-off deal covering every state agency. The price floor for frontier-class performance keeps dropping.</div>
+</li>
+<li class="item">
+<div class="head">GPT-Live-1: voice AI that doesn't wait its turn <a href="https://www.engadget.com/2210308/openai-rolls-out-gpt5-6-july-9/">↗</a></div>
+<div class="why">Full-duplex means it listens and responds continuously, like a person. A different generation from the "wait for the turn to end" voice modes we're used to.</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>2. The government steps into the room</h3>
+<ul>
+<li class="item">
+<div class="head">OpenAI proposes handing the US government a 5% stake (Jul 2) <a href="https://www.cnbc.com/2026/07/02/openai-proposes-us-government-own-5percent-stake-to-address-political-blowback.html">↗</a></div>
+<div class="why">Worth roughly $42.6B at the recent $852B valuation. The pitch: Washington holds 5% of every leading US lab via a sovereign wealth vehicle. Whether Anthropic, Google, or Meta would play along is anyone's guess.</div>
+</li>
+<li class="item">
+<div class="head">Anthropic's Fable 5 restored globally on July 1 as export controls lift <a href="https://www.anthropic.com/news/redeploying-fable-5">↗</a></div>
+<div class="why">Controls imposed June 12 over jailbreak-to-exploit concerns are gone. Fable 5 returns with added cybersecurity classifiers; big sibling Mythos 5 stays limited to approved US organizations.</div>
+</li>
+<li class="item">
+<div class="head">The pattern: pre-release review is becoming the norm</div>
+<div class="why">A vetted GPT-5.6, export-controlled Claude models, and an equity offer - in two weeks the governance map of frontier AI visibly shifted. Frontier launch calendars now come with a Washington column.</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>3. Regulation countdown: August 2</h3>
+<ul>
+<li class="item">
+<div class="head">EU AI Act fines for general-purpose AI switch on August 2 <a href="https://artificialintelligenceact.eu/">↗</a></div>
+<div class="why">The obligations have applied since last year, but the Commission's power to actually fine starts now. Transparency rules land in August too - July is the final prep window.</div>
+</li>
+<li class="item">
+<div class="head">EU publishes a Cybersecurity and AI action plan <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">↗</a></div>
+<div class="why">A coordinated approach to cyber risks from the most advanced models. It rhymes conspicuously with the US cyber executive order.</div>
+</li>
+<li class="item">
+<div class="head">Reminder: May's Omnibus deal extended high-risk deadlines - GPAI didn't move <a href="https://www.lw.com/en/insights/ai-act-update-eu-resolves-to-change-rules-and-extend-deadlines">↗</a></div>
+<div class="why">Don't trust the "EU softens AI rules" headlines. The GPAI enforcement and transparency provisions switching on in August didn't budge an inch.</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>4. Agent infrastructure grows up</h3>
+<ul>
+<li class="item">
+<div class="head">MCP's 2026-07-28 spec nears final: sessionless + OAuth 2.1 <a href="https://workos.com/blog/mcp-2026-spec-agent-authentication">↗</a></div>
+<div class="why">The session ID header is gone, so MCP servers can sit behind plain load balancers, and auth aligns with OAuth 2.1/OIDC. This is the protocol getting enterprise-ready.</div>
+</li>
+<li class="item">
+<div class="head">Apple ships a Safari MCP server (Jul 1) <a href="https://www.developersdigest.tech/blog/safari-mcp-server-developer-guide-2026">↗</a></div>
+<div class="why">The first official MCP integration from a major browser vendor. Agents driving browsers via protocol calls instead of screen clicks - that's the signal.</div>
+</li>
+<li class="item">
+<div class="head">SnapLogic MCP Builder hits general availability (Jul 1) <a href="https://aaif.io/blog/mcp-is-growing-up/">↗</a></div>
+<div class="why">Turns existing pipelines and APIs into governed MCP tools from templates. Building an MCP server is sliding from "dev project" to "config task."</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>5. The money flows to infrastructure</h3>
+<ul>
+<li class="item">
+<div class="head">Together AI raises an $800M Series C at an $8.3B valuation <a href="https://news.crunchbase.com/venture/biggest-funding-rounds-ai-energy-biotech-joulent/">↗</a></div>
+<div class="why">The open-source training-and-serving platform disclosed $1.15B in annual bookings and plans to grow cloud capacity 50x over five years.</div>
+</li>
+<li class="item">
+<div class="head">79% of this week's $9.9B in venture funding went to AI infrastructure <a href="https://www.startuphub.ai/ai-news/ai-news/2026/ai-infrastructure-week-july-6-2026">↗</a></div>
+<div class="why">The money isn't chasing models - it's chasing the land, power, and chips to run them. OpenAI also announced a $25B Texas data center with Oracle and Vantage.</div>
+</li>
+<li class="item">
+<div class="head">Physical AI rounds: humanoid startup Zeroth raises $73.6M, AI-wearable maker Even Realities $150M <a href="https://techstartups.com/2026/07/06/venture-capital-startup-funding-roundup-july-6-2026/">↗</a></div>
+<div class="why">Led by Ant Group, Meituan, and Tencent - Chinese big tech betting aggressively on robots and wearables.</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>6. People on the move (robots too)</h3>
+<ul>
+<li class="item">
+<div class="head">Back-to-back DeepMind exits: Shazeer to OpenAI, Nobel laureate Jumper to Anthropic <a href="https://fortune.com/2026/06/23/google-deepmind-ai-researcher-departures-raise-doubts-about-ability-to-win-the-ai-race-shazeer-jumper-eye-on-ai/">↗</a></div>
+<div class="why">The Gemini co-lead and the face of AlphaFold left a day apart. Hard not to ask whether DeepMind can stay at the front of the race.</div>
+</li>
+<li class="item">
+<div class="head">NVIDIA unveils a full healthcare-robotics stack: Open-H, Cosmos-H, GR00T-H, Rheo <a href="https://yesilscience.com/the-brief-2026-07-06/">↗</a></div>
+<div class="why">Surgical video datasets to hospital digital twins - selling the entire "training material" layer for medical robots, while safety guardrails still trail the tech.</div>
+</li>
+</ul>
+</section>
+<section class="keywords">
+<div class="label">Keywords of the week</div>
+<span class="kw kw-lg">GPT-5.6 Sol</span>
+<span class="kw kw-md">pre-release review</span>
+<span class="kw kw-lg">Grok 4.5</span>
+<span class="kw kw-sm">full-duplex voice</span>
+<span class="kw kw-md">export controls lifted</span>
+<span class="kw kw-lg">MCP</span>
+<span class="kw kw-md">5% government stake</span>
+<span class="kw kw-sm">OAuth 2.1</span>
+<span class="kw kw-md">EU AI Act</span>
+<span class="kw kw-sm">token efficiency</span>
+<span class="kw kw-md">AI infrastructure</span>
+<span class="kw kw-sm">humanoids</span>
+<span class="kw kw-md">talent wars</span>
+<span class="kw kw-sm">agentic coding</span>
+</section>
+<section class="watch">
+<div class="kicker">Watch next week</div>
+<p>The MCP spec finalizes July 28, and the EU AI Act's enforcement powers switch on August 2 - expect a flurry of last-minute compliance moves. Also on the radar: an unconfirmed rumor of a DeepSeek V4 flagship landing mid-July, and Grok 4.5's EU rollout.</p>
+</section>
+<footer class="foot">
+<h4>Sources</h4>
+<ol>
+<li>OpenAI - Previewing GPT-5.6 Sol — <a href="https://openai.com/index/previewing-gpt-5-6-sol/">https://openai.com/index/previewing-gpt-5-6-sol/</a></li>
+<li>Engadget - OpenAI rolls out GPT-5.6 July 9 — <a href="https://www.engadget.com/2210308/openai-rolls-out-gpt5-6-july-9/">https://www.engadget.com/2210308/openai-rolls-out-gpt5-6-july-9/</a></li>
+<li>SpaceXAI - Introducing Grok 4.5 — <a href="https://x.ai/news/grok-4-5">https://x.ai/news/grok-4-5</a></li>
+<li>TechCrunch - SpaceXAI releases Grok 4.5 — <a href="https://techcrunch.com/2026/07/08/spacexai-releases-grok-4-5-which-elon-describes-as-an-opus-class-model/">https://techcrunch.com/2026/07/08/spacexai-releases-grok-4-5-which-elon-describes-as-an-opus-class-model/</a></li>
+<li>Anthropic - Redeploying Claude Fable 5 — <a href="https://www.anthropic.com/news/redeploying-fable-5">https://www.anthropic.com/news/redeploying-fable-5</a></li>
+<li>CNBC - OpenAI proposes US government 5% stake — <a href="https://www.cnbc.com/2026/07/02/openai-proposes-us-government-own-5percent-stake-to-address-political-blowback.html">https://www.cnbc.com/2026/07/02/openai-proposes-us-government-own-5percent-stake-to-address-political-blowback.html</a></li>
+<li>EU AI Act tracker — <a href="https://artificialintelligenceact.eu/">https://artificialintelligenceact.eu/</a></li>
+<li>WorkOS - MCP 2026-07-28 spec — <a href="https://workos.com/blog/mcp-2026-spec-agent-authentication">https://workos.com/blog/mcp-2026-spec-agent-authentication</a></li>
+<li>Crunchbase News - Biggest funding rounds — <a href="https://news.crunchbase.com/venture/biggest-funding-rounds-ai-energy-biotech-joulent/">https://news.crunchbase.com/venture/biggest-funding-rounds-ai-energy-biotech-joulent/</a></li>
+<li>StartupHub - AI infrastructure week — <a href="https://www.startuphub.ai/ai-news/ai-news/2026/ai-infrastructure-week-july-6-2026">https://www.startuphub.ai/ai-news/ai-news/2026/ai-infrastructure-week-july-6-2026</a></li>
+<li>Fortune - DeepMind departures — <a href="https://fortune.com/2026/06/23/google-deepmind-ai-researcher-departures-raise-doubts-about-ability-to-win-the-ai-race-shazeer-jumper-eye-on-ai/">https://fortune.com/2026/06/23/google-deepmind-ai-researcher-departures-raise-doubts-about-ability-to-win-the-ai-race-shazeer-jumper-eye-on-ai/</a></li>
+<li>Yesil Science - Health AI Brief (Jul 6) — <a href="https://yesilscience.com/the-brief-2026-07-06/">https://yesilscience.com/the-brief-2026-07-06/</a></li>
+</ol>
+<div>Generated July 10, 2026 · This Week in AI is auto-assembled from public sources.</div>
+</footer>
+</div>
+</body>
+</html>

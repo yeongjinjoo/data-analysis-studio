@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="다층 퍼셉트론과 순방향 신경망, 회귀·분류 예측과 소프트맥스, 오류 역전파와 학습 중단 시점을 비전공자 눈높이에서 비유로 풀어낸 인터랙티브 학습 노트. yeongjinjoo AI 시리즈 2편." name="description"/>
+<title>혼자선 못 푸는 문제 — 인공신경망 2편, 다층 퍼셉트론</title>
+<style>
+/* ===== 기본 색·글꼴 설정 ===== */
+:root{
+  --bg:#f4f6f9;         /* 페이지 배경 */
+  --card:#ffffff;       /* 본문 카드 */
+  --ink:#2b3340;        /* 본문 글자 */
+  --sub:#5b6675;        /* 보조 글자 */
+  --accent:#3563e9;     /* 포인트 파랑 */
+  --accent-dark:#2a4fc0;
+  --accent-soft:#eef3fe;/* 요약 박스 배경 */
+  --accent-border:#c9d8f8;
+  --amber-bg:#fff8e9;   /* 심화 박스 */
+  --amber-border:#f0dfb2;
+  --line:#e6eaf1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+  font-size:17px;line-height:1.85;
+  -webkit-text-size-adjust:100%;
+}
+/* ===== 읽기 진행률 바 ===== */
+.progress{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(53,99,233,.12);z-index:50}
+.progress-bar{height:100%;width:0%;background:var(--accent);transition:width .1s}
+/* ===== 레이아웃 ===== */
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 26px;margin-bottom:22px;box-shadow:0 1px 3px rgba(20,30,60,.05)}
+/* ===== 헤더 ===== */
+.overline{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.4px;margin-bottom:10px}
+h1{font-size:25px;line-height:1.45;margin-bottom:12px;word-break:keep-all}
+.intro{color:var(--sub);font-size:16px;margin-bottom:18px;word-break:keep-all}
+.learn{background:#f7f9fc;border-radius:10px;padding:16px 18px}
+.learn-title{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:8px}
+.learn ul{list-style:none}
+.learn li{font-size:15px;padding:3px 0 3px 26px;position:relative;word-break:keep-all}
+.learn li::before{content:"✓";position:absolute;left:4px;color:var(--accent);font-weight:700}
+/* ===== 본문 섹션 ===== */
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{flex:none;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;border-radius:8px;padding:3px 9px}
+h2{font-size:19px;line-height:1.5;word-break:keep-all}
+section p{margin-bottom:13px;word-break:keep-all}
+section p:last-child{margin-bottom:0}
+/* ===== 시리즈 로드맵 칩 ===== */
+.roadmap{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.chip{font-size:13px;color:var(--sub);background:#f1f4f9;border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.chip.now{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent);font-weight:700}
+/* ===== 이미지 블록 ===== */
+figure{margin:18px 0 6px}
+figure img{width:100%;display:block;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}
+figcaption{font-size:14px;color:var(--sub);text-align:center;margin-top:9px;line-height:1.7;word-break:keep-all}
+figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#fbfcfe}
+figure svg text{font-family:inherit}
+/* ===== 체험 링크 박스 ===== */
+.linkbox{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin:14px 0 0;font-size:15px;word-break:keep-all}
+.linkbox a{color:var(--accent);font-weight:700}
+/* ===== 심화(조금 더 깊이) 박스 ===== */
+.deep{background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:12px;padding:14px 17px;margin:14px 0;font-size:15.5px;word-break:keep-all}
+.deep-label{font-weight:700;margin-bottom:4px;display:block}
+/* ===== 수식 박스 ===== */
+.formula{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:15px 12px;text-align:center;font-size:19px;margin:14px 0 8px;letter-spacing:.5px;line-height:2}
+.formula .sigma{font-size:23px;vertical-align:-2px}
+.formula-read{text-align:center;font-size:14px;color:var(--sub);margin-bottom:14px}
+/* ===== 지난 편 복습 박스 ===== */
+.recap{background:#f7f9fc;border-left:4px solid var(--accent-border);border-radius:0 10px 10px 0;padding:13px 17px;margin:4px 0 14px;font-size:15.5px;color:var(--sub);word-break:keep-all}
+/* ===== 요약 토글 버튼 & 요약 박스 ===== */
+.sum-btn{
+  display:inline-block;margin-top:16px;cursor:pointer;
+  background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);
+  border-radius:999px;padding:9px 20px;font-size:15px;font-weight:700;font-family:inherit;
+  transition:background .15s;
+}
+.sum-btn:hover{background:#e0eafd}
+.sum-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sum-box{display:none;background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:12px;padding:17px 19px;margin-top:12px}
+.sum-box.open{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.sum-item{margin-bottom:12px}
+.sum-item:last-child{margin-bottom:0}
+.sum-label{display:block;font-size:14px;font-weight:700;color:var(--accent-dark);margin-bottom:3px}
+.sum-item p{font-size:15.5px;line-height:1.75;margin:0;word-break:keep-all}
+/* ===== 용어 미니사전 ===== */
+.dict dl{display:grid;grid-template-columns:auto 1fr;gap:0}
+.dict dt{font-weight:700;font-size:15.5px;padding:10px 16px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.dict dd{color:var(--sub);font-size:15.5px;padding:10px 0;border-bottom:1px solid var(--line);word-break:keep-all}
+.dict dt:last-of-type,.dict dd:last-of-type{border-bottom:none}
+/* ===== O/X 퀴즈 ===== */
+.q-item{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.q-text{font-size:16px;font-weight:600;margin-bottom:12px;word-break:keep-all}
+.q-btn{cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;border-radius:10px;border:1px solid var(--line);background:#f7f9fc;color:var(--ink);padding:8px 26px;margin-right:8px;transition:background .15s}
+.q-btn:hover{background:#eef1f7}
+.q-btn.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.q-feedback{display:none;margin-top:12px;font-size:15px;border-radius:10px;padding:11px 14px;word-break:keep-all}
+.q-feedback.show{display:block}
+.q-feedback.good{background:#e9f7ef;border:1px solid #bfe5cf;color:#1a6b43}
+.q-feedback.bad{background:#fdeeec;border:1px solid #f2c8c2;color:#a33c2e}
+/* ===== 전체 요약 ===== */
+.final-card{text-align:center}
+.final-card .sum-btn{margin-top:0;padding:12px 28px;font-size:16px}
+.final-box{text-align:left;margin-top:16px}
+.expert{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:13px 16px;font-size:14.5px;color:var(--sub);line-height:1.8;word-break:keep-all}
+/* ===== 푸터 ===== */
+footer{text-align:center;font-size:13px;color:var(--sub);line-height:1.9;padding:8px 12px}
+/* ===== 이미지 확대(라이트박스) ===== */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(15,20,30,.93);z-index:100;cursor:zoom-out;overflow:auto;padding:20px}
+.lightbox.open{display:flex;align-items:flex-start;justify-content:center}
+.lightbox img{max-width:min(96vw,900px);height:auto;border-radius:8px;margin:auto}
+/* ===== 모바일 ===== */
+@media (max-width:560px){
+  body{font-size:16.5px}
+  .wrap{padding:22px 12px 60px}
+  .card{padding:22px 17px;border-radius:12px}
+  h1{font-size:21.5px}
+  h2{font-size:18px}
+  .formula{font-size:16.5px}
+}
+</style>
+</head>
+<body>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+<div class="wrap">
+<!-- ═══════════ 헤더 ═══════════ -->
+<header class="card">
+<p class="overline">yeongjinjoo · AI 쉽게 알기 시리즈 2편</p>
+<h1>혼자선 못 푸는 문제<br/>인공신경망 2편 — 다층 퍼셉트론</h1>
+<p class="intro">전 과목을 혼자 붙들면 점수가 안 나옵니다. AI도 똑같아서, 결국 사람을 더 불렀어요.</p>
+<div class="learn">
+<p class="learn-title">이 글에서 배우는 것</p>
+<ul>
+<li>퍼셉트론 하나로는 못 푸는 "비선형 문제"가 무엇인지</li>
+<li>다층 퍼셉트론의 기본 아이디어 — 쪼개서 해결하기</li>
+<li>순방향 신경망의 구조와 은닉 노드의 역할</li>
+<li>회귀 예측과 분류 예측, 그리고 소프트맥스</li>
+<li>오차를 거꾸로 되돌려 배우는 방법과, 학습을 멈추는 3가지 기준</li>
+</ul>
+</div>
+</header>
+<!-- ═══════════ 들어가며 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">들어가며</span><h2>지난 편 요약부터, 30초만</h2></div>
+<p>안녕하세요, AI를 처음부터 아주 쉽게 풀어 보는 yeongjinjoo입니다. 2편으로 다시 찾아왔어요.</p>
+<div class="recap">지난 1편에서는 퍼셉트론 한 개를 뜯어봤습니다. 입력에 가중치를 곱해 전부 더하고(가중합), 활성화 함수로 한 번 다듬어 예측값을 내고, 손실 함수로 얼마나 틀렸는지 재고, 경사하강법으로 가중치를 조금씩 고쳤죠.
+<p>그런데 그 똑똑한 분석관에게도 한계가 있습니다. 혼자거든요. 오늘은 그 한계를 넘는 방법, <strong>다층 퍼셉트론</strong>입니다. 시리즈 전체 순서는 이렇게 갑니다.</p>
+<div class="roadmap">
+<span class="chip now">인공신경망 1·2</span>
+<span class="chip">인공신경망 학습전략 1·2</span>
+<span class="chip">VAE 1·2</span>
+<span class="chip">GAN 1·2</span>
+<span class="chip">Sequence 모델</span>
+<span class="chip">Transformer</span>
+<span class="chip">BERT &amp; GPT</span>
+<span class="chip">대규모 언어모델</span>
+<span class="chip">Diffusion 모델</span>
+</div>
+<p>오늘도 비유 하나만 챙겨 가시면 됩니다. <strong>다층 퍼셉트론은 전 과목을 혼자 붙들고 있던 학생 대신, 과목별 전문 선생님을 여러 명 부른 스터디 팀</strong>입니다. 국어는 국어 선생님, 수학은 수학 선생님. 이 한 줄로 끝까지 갑니다.</p>
+</div></section>
+<!-- ═══════════ 01 비선형이라는 벽 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">01</span><h2>왜 한 명으론 안 될까 — 비선형이라는 벽</h2></div>
+<p>1편의 퍼셉트론은 단층 퍼셉트론, 그러니까 가장 기본적인 구조였습니다. 문제는 이 세상이 그렇게 기본적이지 않다는 거예요.</p>
+<p>편의점에서 물건 하나 사는 상황을 떠올려 볼까요. 지금 지갑에 얼마 있는지, 계절에 맞는지, 정말 지금 필요한지, 나를 위한 건지 남을 위한 건지, 이것보다 나은 대안은 없는지(이른바 가성비)까지. 3천 원짜리 하나 고르는 데도 이렇게 많은 요인이 얽힙니다.</p>
+<p>연습 문제집처럼 깔끔하게 정리되는 관계를 <strong>선형</strong>이라고 합니다. 반대로 여러 요인이 서로 얽혀 불규칙하게 변하는 관계를 <strong>비선형</strong>이라고 해요. 그림으로 보면 차이가 확 옵니다.</p>
+<figure>
+<svg aria-label="왼쪽은 직선 하나로 두 무리가 깔끔히 나뉘는 선형 데이터, 오른쪽은 같은 무리가 대각선으로 마주 보고 있어 직선 하나로는 나눌 수 없는 비선형 데이터" role="img" viewbox="0 0 700 262" xmlns="http://www.w3.org/2000/svg">
+<text fill="var(--ink)" font-size="14.5" font-weight="700" text-anchor="middle" x="175" y="30">선형 — 직선 한 줄이면 끝</text>
+<rect fill="#ffffff" height="170" rx="8" stroke="var(--line)" width="230" x="60" y="46"></rect>
+<line stroke="#e8833a" stroke-width="2.5" x1="72" x2="278" y1="196" y2="72"></line>
+<circle cx="100" cy="95" fill="var(--accent)" r="9"></circle>
+<circle cx="135" cy="80" fill="var(--accent)" r="9"></circle>
+<circle cx="120" cy="125" fill="var(--accent)" r="9"></circle>
+<circle cx="158" cy="103" fill="var(--accent)" r="9"></circle>
+<rect fill="#e8833a" height="16" rx="3" width="16" x="197" y="162"></rect>
+<rect fill="#e8833a" height="16" rx="3" width="16" x="232" y="144"></rect>
+<rect fill="#e8833a" height="16" rx="3" width="16" x="212" y="185"></rect>
+<rect fill="#e8833a" height="16" rx="3" width="16" x="247" y="168"></rect>
+<text fill="var(--sub)" font-size="13.5" text-anchor="middle" x="175" y="240">선 하나 긋고 "위는 A, 아래는 B" 끝</text>
+<text fill="var(--ink)" font-size="14.5" font-weight="700" text-anchor="middle" x="525" y="30">비선형 — 직선 한 줄로는 불가능</text>
+<rect fill="#ffffff" height="170" rx="8" stroke="var(--line)" width="230" x="410" y="46"></rect>
+<line stroke="#c3cbd8" stroke-dasharray="6 5" stroke-width="2" x1="420" x2="630" y1="152" y2="112"></line>
+<line stroke="#c3cbd8" stroke-dasharray="6 5" stroke-width="2" x1="500" x2="548" y1="56" y2="206"></line>
+<circle cx="455" cy="188" fill="var(--accent)" r="9"></circle>
+<circle cx="595" cy="80" fill="var(--accent)" r="9"></circle>
+<rect fill="#e8833a" height="16" rx="3" width="16" x="447" y="72"></rect>
+<rect fill="#e8833a" height="16" rx="3" width="16" x="587" y="180"></rect>
+<text fill="var(--sub)" font-size="13.5" text-anchor="middle" x="525" y="240">같은 편이 대각선으로 마주 봄 → 어떻게 그어도 실패</text>
+</svg>
+<figcaption>그림 1. 같은 모양끼리 한 편입니다. 왼쪽은 직선 하나로 갈리지만, 오른쪽은 아무리 그어 봐도 한 줄로는 안 나뉘어요.</figcaption>
+</figure>
+<p>오른쪽 배치가 바로 비선형 문제의 대표 주자, <strong>XOR 문제</strong>입니다. 다층 퍼셉트론은 이렇게 단층 퍼셉트론으로는 손도 못 대는 문제를 풀려고 등장했어요.</p>
+<div class="deep"><span class="deep-label">💡 조금 더 깊이</span>XOR(exclusive OR)는 "둘 중 하나만 참일 때 참"이라는 규칙이에요. 둘 다 참이면 거짓, 둘 다 거짓이어도 거짓. 참·거짓 조합 네 개를 찍어 보면 같은 답끼리 대각선으로 마주 보게 되고, 그래서 직선 한 줄로는 절대 갈라낼 수 없습니다.</div>
+<button aria-controls="sum1" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum1',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum1">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>단층 퍼셉트론은 직선 하나로 갈리는 선형 문제까지만 풀 수 있고, 현실의 문제는 대부분 비선형이다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>편의점에서 3천 원짜리 하나 고르는 데도 예산·계절·필요·대안이 뒤엉킨다. 그게 비선형.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>대표적인 비선형 문제 = XOR 문제.</p></div>
+</div>
+</section>
+<!-- ═══════════ 02 기본 아이디어 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">02</span><h2>기본 아이디어 — 어려우면 쪼갠다</h2></div>
+<p>다층 퍼셉트론이라고 해서 대단히 새로운 물건은 아닙니다. <strong>단층 퍼셉트론 여러 개를 나란히 세운 것</strong>이라고 생각하시면 딱 맞아요.</p>
+<p>혼자 국어, 수학, 과학, 영어를 다 붙들고 있으면 어떻게 되죠? 과목마다 점수가 어중간해집니다. 그래서 사람을 더 부르는 거예요. 한 명은 국어, 한 명은 수학, 한 명은 과학. 각자 자기 몫만 확실히 잡고, 마지막에 결과를 합칩니다.</p>
+<p>다층 퍼셉트론의 원리가 정확히 이겁니다. <strong>어려운 문제를 한 번에 풀기 어려우니, 단순한 문제로 쪼개고 쪼개서 해결한다.</strong> 그림에서는 "선을 여러 개 그어 합치기"로 나타납니다.</p>
+<figure>
+<svg aria-label="XOR 문제를 두 개의 선으로 나눠 푸는 과정: 첫 은닉 노드가 하나의 선을, 두 번째 은닉 노드가 다른 선을 긋고, 출력 노드가 두 조건을 모두 통과한 영역만 남긴다" role="img" viewbox="0 0 700 258" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clippath id="pA"><rect height="130" rx="8" width="180" x="30" y="55"></rect></clippath>
+<clippath id="pB"><rect height="130" rx="8" width="180" x="255" y="55"></rect></clippath>
+<clippath id="pC"><rect height="130" rx="8" width="180" x="480" y="55"></rect></clippath>
+<marker id="arG" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#b3bccb"></path></marker>
+</defs>
+<g clip-path="url(#pA)">
+<polygon fill="var(--accent-soft)" points="30,110.6 130.7,185 210,185 210,55 30,55"></polygon>
+<line stroke="var(--accent)" stroke-width="2.5" x1="30" x2="130.7" y1="110.6" y2="185"></line>
+</g>
+<rect fill="none" height="130" rx="8" stroke="var(--line)" width="180" x="30" y="55"></rect>
+<circle cx="65" cy="155" fill="var(--accent)" r="8"></circle>
+<circle cx="175" cy="85" fill="var(--accent)" r="8"></circle>
+<rect fill="#e8833a" height="16" rx="3" width="16" x="57" y="77"></rect>
+<rect fill="#e8833a" height="16" rx="3" width="16" x="167" y="147"></rect>
+<text fill="var(--accent-dark)" font-size="13.5" font-weight="700" text-anchor="middle" x="120" y="40">은닉 노드 h₁</text>
+<text fill="var(--sub)" font-size="13" text-anchor="middle" x="120" y="207">"적어도 하나는 1이야?"</text>
+<g clip-path="url(#pB)">
+<polygon fill="var(--accent-soft)" points="255,55 313.2,55 435,145 435,185 255,185"></polygon>
+<line stroke="var(--accent)" stroke-width="2.5" x1="313.2" x2="435" y1="55" y2="145"></line>
+</g>
+<rect fill="none" height="130" rx="8" stroke="var(--line)" width="180" x="255" y="55"></rect>
+<circle cx="290" cy="155" fill="var(--accent)" r="8"></circle>
+<circle cx="400" cy="85" fill="var(--accent)" r="8"></circle>
+<rect fill="#e8833a" height="16" rx="3" width="16" x="282" y="77"></rect>
+<rect fill="#e8833a" height="16" rx="3" width="16" x="392" y="147"></rect>
+<text fill="var(--accent-dark)" font-size="13.5" font-weight="700" text-anchor="middle" x="345" y="40">은닉 노드 h₂</text>
+<text fill="var(--sub)" font-size="13" text-anchor="middle" x="345" y="207">"둘 다 1은 아니지?"</text>
+<g clip-path="url(#pC)">
+<polygon fill="#fdf0e4" points="480,110.6 580.7,185 660,185 660,145 538.2,55 480,55"></polygon>
+<line stroke="#e8833a" stroke-dasharray="5 4" stroke-width="2" x1="480" x2="580.7" y1="110.6" y2="185"></line>
+<line stroke="#e8833a" stroke-dasharray="5 4" stroke-width="2" x1="538.2" x2="660" y1="55" y2="145"></line>
+</g>
+<rect fill="none" height="130" rx="8" stroke="var(--line)" width="180" x="480" y="55"></rect>
+<circle cx="515" cy="155" fill="var(--accent)" r="8"></circle>
+<circle cx="625" cy="85" fill="var(--accent)" r="8"></circle>
+<rect fill="#e8833a" height="16" rx="3" width="16" x="507" y="77"></rect>
+<rect fill="#e8833a" height="16" rx="3" width="16" x="617" y="147"></rect>
+<text fill="#a65420" font-size="13.5" font-weight="700" text-anchor="middle" x="570" y="40">출력 노드 y</text>
+<text fill="var(--sub)" font-size="13" text-anchor="middle" x="570" y="207">둘 다 통과한 것만 정답!</text>
+<line marker-end="url(#arG)" stroke="#b3bccb" stroke-width="2" x1="216" x2="248" y1="120" y2="120"></line>
+<line marker-end="url(#arG)" stroke="#b3bccb" stroke-width="2" x1="441" x2="473" y1="120" y2="120"></line>
+<text fill="var(--sub)" font-size="13.5" text-anchor="middle" x="350" y="240">선 한 줄로는 못 나눴지만, 두 줄을 겹치니 네모만 정확히 남았습니다</text>
+</svg>
+<figcaption>그림 2. 은닉 노드 두 개가 각자 쉬운 질문 하나씩만 맡습니다. 그 답을 출력 노드가 합치면, 아까 못 풀던 XOR이 풀려요.</figcaption>
+</figure>
+<p>실제 계산식은 이렇게 생겼습니다. σ는 1편에 나온 시그모이드예요. 값을 0과 1 사이로 눌러 담는 그 활성화 함수 맞습니다.</p>
+<div class="formula">
+      h₁ = σ(20·x₁ + 20·x₂ − 10)<br/>
+      h₂ = σ(−20·x₁ − 20·x₂ + 30)<br/>
+      y = σ(20·h₁ + 20·h₂ − 30)
+    </div>
+<p class="formula-read">읽는 법: h₁과 h₂가 각자 선을 하나씩 긋고, y는 그 둘의 답을 다시 한 번 판단합니다.</p>
+<p>숫자는 안 외우셔도 됩니다. 요점은 하나예요. <strong>혼자서는 못 넘던 문제가, 쉬운 질문 두 개로 쪼개니 넘어갔다</strong>는 것.</p>
+<button aria-controls="sum2" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum2',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum2">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>다층 퍼셉트론은 단층 퍼셉트론을 여러 개 나란히 세워, 어려운 문제를 단순한 문제로 쪼개 푸는 구조다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>전 과목을 혼자 붙들지 말고, 과목별 선생님을 불러 각자 자기 몫만 확실히 맡기기.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>선 하나로 안 되면 선 여러 개를 그어 합친다.</p></div>
+</div>
+</section>
+<!-- ═══════════ 03 구조 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">03</span><h2>구조 — 순방향 신경망과 은닉 노드</h2></div>
+<p>구조는 1편과 똑같습니다. 입력층, 은닉층, 출력층. 딱 하나만 달라져요.</p>
+<p>단층 퍼셉트론은 은닉층 하나에 <strong>은닉 노드가 1개</strong>였습니다. 다층 퍼셉트론부터는 은닉층 하나에 <strong>은닉 노드가 2개 이상</strong> 들어갑니다. 아래 그림에서 은닉층에 노드가 P개 있는 게 그것이에요.</p>
+<p>그리고 이 구조에 이름이 붙어 있습니다. <strong>순방향 신경망(feed-forward neural network)</strong>. 신호가 입력층에서 출력층으로 한 방향으로만, 되돌아오지 않고 쭉 흐른다는 뜻이에요. 은닉 노드 하나하나가 개별 퍼셉트론 역할을 하고, 출력 노드는 그 퍼셉트론들을 전부 통과한 값의 조합입니다.</p>
+<figure>
+<svg aria-label="순방향 신경망 구조도: 입력층의 여러 노드가 은닉층의 여러 은닉 노드로 연결되고, 은닉 노드들이 하나의 출력 노드로 모인다" role="img" viewbox="0 0 700 330" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arH" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"></path></marker></defs>
+<text fill="var(--accent)" font-size="14" font-weight="700" text-anchor="middle" x="85" y="30">입력층</text>
+<text fill="var(--accent)" font-size="14" font-weight="700" text-anchor="middle" x="340" y="30">은닉층</text>
+<text fill="var(--accent)" font-size="14" font-weight="700" text-anchor="middle" x="600" y="30">출력층</text>
+<g stroke="#cdd7ea" stroke-width="1.3">
+<line x1="109" x2="298" y1="80" y2="80"></line><line x1="109" x2="298" y1="80" y2="145"></line><line x1="109" x2="298" y1="80" y2="210"></line>
+<line x1="109" x2="298" y1="145" y2="80"></line><line x1="109" x2="298" y1="145" y2="145"></line><line x1="109" x2="298" y1="145" y2="210"></line>
+<line x1="109" x2="298" y1="210" y2="80"></line><line x1="109" x2="298" y1="210" y2="145"></line><line x1="109" x2="298" y1="210" y2="210"></line>
+<line x1="105" x2="298" y1="272" y2="80"></line><line x1="105" x2="298" y1="272" y2="145"></line><line x1="105" x2="298" y1="272" y2="210"></line>
+</g>
+<g stroke="#e8b98f" stroke-width="1.6">
+<line x1="382" x2="570" y1="80" y2="150"></line><line x1="382" x2="570" y1="145" y2="150"></line>
+<line x1="382" x2="570" y1="210" y2="150"></line><line x1="374" x2="570" y1="272" y2="150"></line>
+</g>
+<circle cx="85" cy="80" fill="#ffffff" r="24" stroke="var(--accent)" stroke-width="2.5"></circle>
+<text fill="var(--ink)" font-size="15" font-weight="700" text-anchor="middle" x="85" y="86">x₁</text>
+<circle cx="85" cy="145" fill="#ffffff" r="24" stroke="var(--accent)" stroke-width="2.5"></circle>
+<text fill="var(--ink)" font-size="15" font-weight="700" text-anchor="middle" x="85" y="151">x₂</text>
+<circle cx="85" cy="210" fill="#ffffff" r="24" stroke="var(--accent)" stroke-width="2.5"></circle>
+<text fill="var(--ink)" font-size="15" font-weight="700" text-anchor="middle" x="85" y="216">x_d</text>
+<circle cx="85" cy="272" fill="#f1f4f9" r="20" stroke="#b3bccb" stroke-width="2"></circle>
+<text fill="var(--sub)" font-size="14" font-weight="700" text-anchor="middle" x="85" y="278">1</text>
+<ellipse cx="340" cy="80" fill="var(--accent-soft)" rx="42" ry="25" stroke="var(--accent)" stroke-width="2.5"></ellipse>
+<text fill="var(--accent-dark)" font-size="14" font-weight="700" text-anchor="middle" x="340" y="86">a₁ | h₁</text>
+<ellipse cx="340" cy="145" fill="var(--accent-soft)" rx="42" ry="25" stroke="var(--accent)" stroke-width="2.5"></ellipse>
+<text fill="var(--accent-dark)" font-size="14" font-weight="700" text-anchor="middle" x="340" y="151">a₂ | h₂</text>
+<ellipse cx="340" cy="210" fill="var(--accent-soft)" rx="42" ry="25" stroke="var(--accent)" stroke-width="2.5"></ellipse>
+<text fill="var(--accent-dark)" font-size="14" font-weight="700" text-anchor="middle" x="340" y="216">a_P | h_P</text>
+<ellipse cx="340" cy="272" fill="#f1f4f9" rx="34" ry="20" stroke="#b3bccb" stroke-width="2"></ellipse>
+<text fill="var(--sub)" font-size="13.5" font-weight="700" text-anchor="middle" x="340" y="278">| h₀</text>
+<line marker-end="url(#arH)" stroke="var(--accent)" stroke-width="2.5" x1="530" x2="562" y1="150" y2="150"></line>
+<circle cx="600" cy="150" fill="#ffffff" r="32" stroke="#e8833a" stroke-width="2.5"></circle>
+<text fill="var(--ink)" font-size="18" font-weight="700" text-anchor="middle" x="600" y="157">y</text>
+<rect fill="#ffffff" height="24" rx="12" stroke="var(--accent-border)" width="48" x="176" y="90"></rect>
+<text fill="var(--accent-dark)" font-size="13" font-weight="700" text-anchor="middle" x="200" y="107">w⁽¹⁾</text>
+<rect fill="#ffffff" height="24" rx="12" stroke="#e8b98f" width="48" x="456" y="85"></rect>
+<text fill="#a65420" font-size="13" font-weight="700" text-anchor="middle" x="480" y="102">w⁽²⁾</text>
+<rect fill="#fff8e9" height="30" rx="14" stroke="#f0dfb2" width="250" x="400" y="252"></rect>
+<text fill="#8a6d1f" font-size="13" font-weight="700" text-anchor="middle" x="525" y="272">은닉 노드 하나 = 퍼셉트론 하나</text>
+<text fill="var(--sub)" font-size="13" text-anchor="middle" x="200" y="316">w⁽¹⁾ : 입력층 → 은닉층 가중치</text>
+<text fill="var(--sub)" font-size="13" text-anchor="middle" x="510" y="316">w⁽²⁾ : 은닉층 → 출력층 가중치</text>
+</svg>
+<figcaption>그림 3. 순방향 신경망. 은닉 노드가 여러 개로 늘어난 것이 단층 퍼셉트론과의 유일한 차이입니다. 맨 아래 회색 노드는 1편에서 만난 편향(bias)이에요.</figcaption>
+</figure>
+<!-- 이미지 원본: KakaoTalk_20260811_200930229.jpg (회전 + 배경 백색화 + 대비/채도 보정, 글씨는 원본 그대로) -->
+
+<p>은닉 노드 안이 <span style="white-space:nowrap">a │ h</span> 로 반 갈라져 있는 것도 보이시죠? 왼쪽 <strong>a는 가중합</strong>, 오른쪽 <strong>h는 그 값이 활성화 함수를 지나고 나온 값</strong>입니다. 1편에서 "입력×가중치를 다 더하고(가중합), 활성화 함수로 다듬는다"고 했던 그 두 단계를 노드 하나 안에 나눠 그린 거예요. 새로운 게 아니라, 1편 내용이 그대로 들어앉아 있는 겁니다.</p>
+<p>가중치에 붙은 작은 숫자도 한 번만 짚고 갈게요. 위첨자 <strong>(1)은 입력층에서 은닉층으로</strong> 가는 가중치, <strong>(2)는 은닉층에서 출력층으로</strong> 가는 가중치입니다. 앞으로 수식에서 이 숫자만 보면 "아, 어느 구간 이야기구나"를 바로 알 수 있어요.</p>
+<div class="deep"><span class="deep-label">💡 조금 더 깊이</span>은닉 노드의 개수는 곧 모델의 복잡도입니다. 같은 데이터라도 은닉 노드가 3개일 때는 경계선이 큼직하게 두어 번 꺾이는 정도인데, 6개가 되면 더 구불구불해지고, 20개쯤 되면 손가락처럼 여러 갈래로 뻗어 나가요. 그럼 무조건 많이 두면 좋을까요? 그게 또 아닙니다. 그 얘기는 다음다음 편(과적합)에서 만나요. 참고로 은닉층 자체를 여러 겹 쌓아 올리면, 그게 흔히 말하는 딥러닝(깊은 신경망)입니다.</div>
+<button aria-controls="sum3" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum3',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum3">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>층 구성은 1편과 같고, 은닉층 안의 은닉 노드가 2개 이상으로 늘어난 것이 다층 퍼셉트론이다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>은닉 노드 하나 = 전문 선생님 한 명. 출력 노드는 그 답안들을 모아 최종 결론을 내는 사람.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>순방향 = 한 방향으로만 흐름. 가중치 위첨자 (1)은 입력→은닉, (2)는 은닉→출력.</p></div>
+</div>
+</section>
+<!-- ═══════════ 04 출력층의 두 갈래 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">04</span><h2>출력층의 두 갈래 — 숫자냐, 종류냐</h2></div>
+<p>출력층이 내놓는 답은 크게 두 종류로 갈립니다. 숫자를 맞히는 <strong>회귀 예측</strong>과, 종류를 고르는 <strong>분류 예측</strong>이에요.</p>
+<figure>
+<svg aria-label="회귀 예측은 출력 노드 하나에서 숫자 하나를 내보내고, 분류 예측은 범주 수만큼 출력 노드를 두어 각각의 확률을 내보내며 그 합은 1이 된다" role="img" viewbox="0 0 700 268" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arI" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#b3bccb"></path></marker></defs>
+<text fill="var(--ink)" font-size="14.5" font-weight="700" text-anchor="middle" x="175" y="30">① 회귀 예측 · 숫자 하나</text>
+<circle cx="80" cy="80" fill="var(--accent-soft)" r="17" stroke="var(--accent)" stroke-width="2"></circle>
+<text fill="var(--accent-dark)" font-size="12.5" font-weight="700" text-anchor="middle" x="80" y="86">h₁</text>
+<circle cx="80" cy="135" fill="var(--accent-soft)" r="17" stroke="var(--accent)" stroke-width="2"></circle>
+<text fill="var(--accent-dark)" font-size="12.5" font-weight="700" text-anchor="middle" x="80" y="141">h₂</text>
+<circle cx="80" cy="190" fill="var(--accent-soft)" r="17" stroke="var(--accent)" stroke-width="2"></circle>
+<text fill="var(--accent-dark)" font-size="12.5" font-weight="700" text-anchor="middle" x="80" y="196">h₃</text>
+<line marker-end="url(#arI)" stroke="#b3bccb" stroke-width="1.6" x1="100" x2="205" y1="84" y2="128"></line>
+<line marker-end="url(#arI)" stroke="#b3bccb" stroke-width="1.6" x1="100" x2="205" y1="135" y2="135"></line>
+<line marker-end="url(#arI)" stroke="#b3bccb" stroke-width="1.6" x1="100" x2="205" y1="186" y2="142"></line>
+<circle cx="252" cy="135" fill="#ffffff" r="38" stroke="#e8833a" stroke-width="2.5"></circle>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="252" y="129">예측값</text>
+<text fill="var(--ink)" font-size="17" font-weight="700" text-anchor="middle" x="252" y="151">87.4</text>
+<text fill="var(--sub)" font-size="13" text-anchor="middle" x="175" y="222">은닉 노드 값 × 가중치를 전부 더한 값</text>
+<text fill="var(--sub)" font-size="13" text-anchor="middle" x="175" y="243">예) 내일 주가, 자동차 가격</text>
+<line stroke="var(--line)" stroke-dasharray="5 5" x1="350" x2="350" y1="46" y2="250"></line>
+<text fill="var(--ink)" font-size="14.5" font-weight="700" text-anchor="middle" x="525" y="30">② 분류 예측 · 범주별 확률</text>
+<text fill="var(--ink)" font-size="13.5" font-weight="700" text-anchor="end" x="497" y="76">A형</text>
+<rect fill="var(--accent)" height="17" rx="4" width="74" x="505" y="63"></rect>
+<text fill="var(--sub)" font-size="13" x="587" y="76">0.62</text>
+<text fill="var(--ink)" font-size="13.5" font-weight="700" text-anchor="end" x="497" y="112">B형</text>
+<rect fill="var(--accent)" height="17" opacity="0.75" rx="4" width="25" x="505" y="99"></rect>
+<text fill="var(--sub)" font-size="13" x="538" y="112">0.21</text>
+<text fill="var(--ink)" font-size="13.5" font-weight="700" text-anchor="end" x="497" y="148">O형</text>
+<rect fill="var(--accent)" height="17" opacity="0.6" rx="4" width="14" x="505" y="135"></rect>
+<text fill="var(--sub)" font-size="13" x="527" y="148">0.12</text>
+<text fill="var(--ink)" font-size="13.5" font-weight="700" text-anchor="end" x="497" y="184">AB형</text>
+<rect fill="var(--accent)" height="17" opacity="0.45" rx="3" width="7" x="505" y="171"></rect>
+<text fill="var(--sub)" font-size="13" x="520" y="184">0.05</text>
+<line stroke="var(--line)" x1="440" x2="655" y1="200" y2="200"></line>
+<text fill="#a65420" font-size="13.5" font-weight="700" text-anchor="middle" x="525" y="222">모두 더하면 = 1.00</text>
+<text fill="var(--sub)" font-size="13" text-anchor="middle" x="525" y="243">범주 4개 → 출력 노드 4개 (소프트맥스)</text>
+</svg>
+<figcaption>그림 5. 왼쪽은 숫자 하나, 오른쪽은 범주별 확률. 오른쪽 막대를 전부 더하면 정확히 1이 되는 게 소프트맥스의 일입니다.</figcaption>
+</figure>
+<p><strong>회귀 예측</strong>은 결과가 수치형으로 나옵니다. 은닉층에서 출력층으로 가는 모든 노드의 값에 각자의 가중치를 곱해서, 그걸 전부 더한 값이 예측값이에요.</p>
+<div class="formula">y = <span class="sigma">Σ</span><sub>p=0..P</sub> w<sub>p</sub><sup>(2)</sup> · h<sub>p</sub></div>
+<p class="formula-read">읽는 법: 은닉 노드 h를 하나씩 꺼내 은닉층→출력층 가중치를 곱하고, 처음부터 끝까지 전부 더한다.</p>
+<p><strong>분류 예측</strong>은 조금 다릅니다. <strong>맞혀야 할 범주 수만큼 출력 노드를 만들어요.</strong> 혈액형을 예측한다면 A형, B형, O형, AB형 해서 출력 노드가 4개가 됩니다.</p>
+<p>그리고 여기에 <strong>소프트맥스(softmax)</strong> 함수를 씌웁니다. 오늘은 딱 한 줄만 기억해 주세요. <strong>소프트맥스는 모든 출력 노드의 합을 1로 만들어 주는 함수</strong>입니다. 합이 1이 되니 각 값을 "이 범주일 확률"로 읽을 수 있게 되죠.</p>
+<div class="formula">z<sub>j</sub> = <span class="sigma">Σ</span><sub>p=0..P</sub> w<sub>jp</sub><sup>(2)</sup> · h<sub>p</sub>   →   y<sub>j</sub> = e<sup>z<sub>j</sub></sup> ⁄ <span class="sigma">Σ</span><sub>k</sub> e<sup>z<sub>k</sub></sup></div>
+<p class="formula-read">읽는 법: 각 범주의 점수 z를 먼저 구하고, 그 점수들을 서로 비교해 합이 1인 비율로 바꾼다.</p>
+<div class="deep"><span class="deep-label">💡 조금 더 깊이</span>소프트맥스는 다음 편 "인공신경망 학습전략 1"에서 제대로 다룹니다. 오늘은 "합을 1로 만들어 준다" 이 한 줄이면 충분해요.</div>
+<button aria-controls="sum4" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum4',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum4">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>회귀 예측은 출력 노드 하나에서 숫자를, 분류 예측은 범주 수만큼의 출력 노드에서 확률을 내놓는다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>"몇 점?"이라고 물으면 숫자 하나, "무슨 형?"이라고 물으면 후보마다 몇 퍼센트인지.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>소프트맥스 = 출력값 전부를 더하면 1로 만들어 주는 함수.</p></div>
+</div>
+</section>
+<!-- ═══════════ 05 학습 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">05</span><h2>어떻게 배우나 — 오차를 거꾸로 되돌리기</h2></div>
+<p>다층 퍼셉트론도 배우는 방식은 1편과 같습니다. 예측이 끝나면 <strong>거꾸로 돌아가며 가중치를 고쳐요.</strong> 학습의 목적은 처음부터 끝까지 하나입니다. <strong>가장 좋은 예측을 내놓는 가중치를 찾는 것.</strong></p>
+<p>고치는 양은 오차 크기가 정합니다. 출력층에서 실제 값과 예측 값의 차이가 크면 가중치를 많이 조정하고, 차이가 작으면 조금만 조정해요.</p>
+<p>손가락 위에 젓가락 하나를 세워 균형 잡는다고 생각해 보세요. 얹자마자 우수수 떨어지면 손 위치를 확 바꾸죠. 반대로 넘어질랑 말랑 하다가 겨우 떨어지면, 아주 조금씩만 수정하면서 균형점에 다가갑니다. 가중치 조정이 딱 이 감각이에요.</p>
+<figure>
+<svg aria-label="학습의 순환 구조: 예측을 내놓고, 정답과 비교해 오차를 구하고, 오차를 거꾸로 되돌려 가중치를 고친 뒤 다시 예측한다" role="img" viewbox="0 0 700 252" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arJ" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"></path></marker>
+<marker id="arK" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#e8833a"></path></marker>
+</defs>
+<rect fill="var(--accent-soft)" height="54" rx="12" stroke="var(--accent-border)" width="185" x="55" y="42"></rect>
+<text fill="var(--accent-dark)" font-size="13.5" font-weight="700" text-anchor="middle" x="147" y="65">입력 → 은닉 → 출력</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="147" y="84">예측값 내놓기</text>
+<rect fill="var(--accent-soft)" height="54" rx="12" stroke="var(--accent-border)" width="185" x="435" y="42"></rect>
+<text fill="var(--accent-dark)" font-size="13.5" font-weight="700" text-anchor="middle" x="527" y="65">정답과 비교</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="527" y="84">얼마나 틀렸나?</text>
+<rect fill="#fdf0e4" height="54" rx="12" stroke="#e8b98f" width="185" x="435" y="152"></rect>
+<text fill="#a65420" font-size="13.5" font-weight="700" text-anchor="middle" x="527" y="175">오차를 거꾸로</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="527" y="194">출력층 → 은닉층 → 입력층</text>
+<rect fill="#fdf0e4" height="54" rx="12" stroke="#e8b98f" width="185" x="55" y="152"></rect>
+<text fill="#a65420" font-size="13.5" font-weight="700" text-anchor="middle" x="147" y="175">가중치 수정</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="147" y="194">많이? 조금?</text>
+<line marker-end="url(#arJ)" stroke="var(--accent)" stroke-width="2.5" x1="246" x2="428" y1="69" y2="69"></line>
+<line marker-end="url(#arK)" stroke="#e8833a" stroke-width="2.5" x1="527" x2="527" y1="102" y2="146"></line>
+<line marker-end="url(#arK)" stroke="#e8833a" stroke-width="2.5" x1="428" x2="247" y1="179" y2="179"></line>
+<line marker-end="url(#arJ)" stroke="var(--accent)" stroke-width="2.5" x1="147" x2="147" y1="146" y2="102"></line>
+<rect fill="#fff8e9" height="44" rx="12" stroke="#f0dfb2" width="164" x="268" y="103"></rect>
+<text fill="#8a6d1f" font-size="13" font-weight="700" text-anchor="middle" x="350" y="122">오차가 크면 크게</text>
+<text fill="#8a6d1f" font-size="13" font-weight="700" text-anchor="middle" x="350" y="140">작으면 작게</text>
+<text fill="var(--sub)" font-size="13" text-anchor="middle" x="350" y="234">차이가 거의 사라질 때까지 이 바퀴를 계속 돕니다</text>
+</svg>
+<figcaption>그림 6. 예측하고, 채점하고, 거꾸로 되돌려 고치고, 다시 예측. 이 바퀴를 수천 번 돌리는 게 학습입니다.</figcaption>
+</figure>
+<p>그래서 새로 조정된 가중치를 들고 다시 입력층부터 은닉층을 지나 출력층까지 갑니다. 예측값을 다시 확인하고, 실제 값과의 차이를 다시 계산하고. 이 과정을 예측값과 실제 값의 차이가 거의 없어질 때까지 반복해요.</p>
+<div class="deep"><span class="deep-label">💡 조금 더 깊이</span>출력층의 오차를 뒤쪽 층으로 거슬러 보내며 가중치를 고치는 이 방법을 <strong>오류 역전파(error back-propagation)</strong>라고 부릅니다. 고치는 양은 정답과 예측값의 차이에 비례하고, 입력층–은닉층 가중치는 여기에 그 노드로 들어온 입력값까지 곱해 비례해요. "많이 틀리게 만든 책임이 큰 쪽이 크게 반성한다"는 1편의 원칙 그대로입니다.</div>
+<div class="linkbox">🖱️ <strong>직접 만져 보기</strong> — 은닉 노드를 늘렸다 줄였다 하면서 결정 경계가 어떻게 구부러지는지 볼 수 있는 <a href="https://playground.tensorflow.org/" rel="noopener" target="_blank">텐서플로 플레이그라운드</a>를 추천해요. 데이터 모양을 XOR처럼 생긴 것으로 바꿔 놓고 노드를 하나씩 늘려 보시면, 오늘 내용이 눈으로 들어옵니다.</div>
+<button aria-controls="sum5" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum5',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum5">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>학습의 목적은 최적의 예측을 내는 가중치를 찾는 것이고, 오차를 거꾸로 되돌려 가중치를 고치는 과정을 반복한다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>손가락 위 젓가락 균형 잡기 — 확 떨어지면 크게, 아슬아슬하면 아주 조금만 움직인다.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>큰 오차 → 큰 수정, 작은 오차 → 작은 수정.</p></div>
+</div>
+</section>
+<!-- ═══════════ 06 학습 중단 시점 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">06</span><h2>언제 멈추나 — 학습 중단 3가지 기준</h2></div>
+<p>"차이가 거의 없어질 때까지"라고 했는데, 그 '거의'가 애매하죠. 그래서 보통 세 가지 기준 중 하나로 멈출 시점을 정합니다.</p>
+<figure>
+<svg aria-label="학습을 멈추는 세 가지 기준: 가중치 변화가 거의 없을 때, 예측 성능이 목표 수준을 넘었을 때, 미리 정한 학습 횟수를 다 썼을 때" role="img" viewbox="0 0 700 205" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="160" rx="12" stroke="var(--line)" width="205" x="25" y="30"></rect>
+<circle cx="127" cy="55" fill="var(--accent-soft)" r="14" stroke="var(--accent-border)"></circle>
+<text fill="var(--accent-dark)" font-size="13" font-weight="700" text-anchor="middle" x="127" y="60">1</text>
+<text fill="var(--ink)" font-size="14" font-weight="700" text-anchor="middle" x="127" y="90">변화가 거의 없을 때</text>
+<path d="M50,107 L75,107 L75,124 L100,124 L100,136 L125,136 L125,143 L150,143 L150,146 L175,146 L175,147 L207,147" fill="none" stroke="var(--accent)" stroke-width="2.5"></path>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="127" y="175">5 → 3 → 2.1 → 2.000…1</text>
+<rect fill="#ffffff" height="160" rx="12" stroke="var(--line)" width="205" x="247" y="30"></rect>
+<circle cx="349" cy="55" fill="var(--accent-soft)" r="14" stroke="var(--accent-border)"></circle>
+<text fill="var(--accent-dark)" font-size="13" font-weight="700" text-anchor="middle" x="349" y="60">2</text>
+<text fill="var(--ink)" font-size="14" font-weight="700" text-anchor="middle" x="349" y="90">성능이 기준을 넘을 때</text>
+<line stroke="#e8b98f" stroke-dasharray="5 4" stroke-width="2" x1="268" x2="432" y1="143" y2="143"></line>
+<text fill="#a65420" font-size="11" text-anchor="end" x="430" y="137">목표 오차</text>
+<polyline fill="none" points="270,106 300,120 330,132 360,140 390,148 428,152" stroke="var(--accent)" stroke-width="2.5"></polyline>
+<circle cx="372" cy="143" fill="#e8833a" r="6"></circle>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="349" y="175">오차가 목표선 아래로</text>
+<rect fill="#ffffff" height="160" rx="12" stroke="var(--line)" width="205" x="469" y="30"></rect>
+<circle cx="571" cy="55" fill="var(--accent-soft)" r="14" stroke="var(--accent-border)"></circle>
+<text fill="var(--accent-dark)" font-size="13" font-weight="700" text-anchor="middle" x="571" y="60">3</text>
+<text fill="var(--ink)" font-size="14" font-weight="700" text-anchor="middle" x="571" y="90">정한 횟수를 다 썼을 때</text>
+<rect fill="var(--accent-soft)" height="40" rx="10" stroke="var(--accent-border)" width="106" x="518" y="108"></rect>
+<text fill="var(--accent-dark)" font-size="19" font-weight="700" text-anchor="middle" x="571" y="135">20 / 20</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="571" y="175">횟수 끝 → 무조건 종료</text>
+</svg>
+<figcaption>그림 7. 멈추는 이유는 셋 중 하나입니다. 더 고칠 게 없거나, 충분히 잘하거나, 시간이 다 됐거나.</figcaption>
+</figure>
+<p><strong>① 가중치 변화량이 매우 작을 때.</strong> 정답 가중치가 2라고 해 볼게요. 처음엔 5였다가 3, 2.5, 2.2, 2.1, 2.09… 이렇게 다가갑니다. 이걸 무수히 반복하면 나중엔 2.00000000000000002에서 2.00000000000000001로 가는 수준이 돼요. 이쯤 되면 더 돌려 봐야 얻는 게 없으니 멈춥니다.</p>
+<p><strong>② 예측 성능이 필요한 수준을 넘었을 때.</strong> 예측값과 실제 값의 차이가 10에서 7로, 다시 5로 줄어듭니다. 실험을 시작하기 전에 이렇게 정해 두는 거예요. "차이가 2 이하로 줄면 더 해 봐야 큰 의미 없으니 거기서 멈추자." 기준선을 먼저 긋고 출발하는 방식입니다.</p>
+<p><strong>③ 미리 정한 최대 학습 횟수에 도달했을 때.</strong> 차이가 크든 작든 상관없이 "최대 100번" 같은 제한을 걸어 두는 방식이에요. 20번으로 정했다면 20번째에 결과와 무관하게 끝냅니다. 어릴 적 엄마와 "게임 딱 한 시간" 약속한 것과 똑같아요. 60분이 되는 순간, 내가 한 판 중이든 아니든 본체 전원이 꺼집니다.</p>
+<button aria-controls="sum6" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum6',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum6">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>학습은 ① 가중치 변화량이 매우 작을 때 ② 예측 성능이 목표 수준을 넘었을 때 ③ 정해 둔 최대 학습 횟수에 도달했을 때 멈춘다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>③번은 "게임 한 시간" 약속 — 한 판 중이어도 시간이 되면 전원이 꺼진다.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>더 고칠 게 없거나, 충분히 잘하거나, 시간이 다 됐거나. 셋 중 하나.</p></div>
+</div>
+</section>
+<!-- ═══════════ 용어 미니사전 ═══════════ -->
+<section class="card dict">
+<div class="sec-head"><span class="sec-num">사전</span><h2>용어 미니사전</h2></div>
+<dl>
+<dt>다층 퍼셉트론</dt><dd>은닉 노드를 여러 개 두어, 복잡한 문제를 단순한 문제로 쪼개 푸는 인공신경망</dd>
+<dt>비선형</dt><dd>여러 요인이 얽혀 직선 하나로는 정리되지 않는 관계</dd>
+<dt>순방향 신경망</dt><dd>신호가 입력층에서 출력층으로 한 방향으로만 흐르는 신경망</dd>
+<dt>은닉 노드</dt><dd>은닉층 안에서 개별 퍼셉트론 역할을 하는 노드 하나</dd>
+<dt>소프트맥스</dt><dd>출력 노드들의 값을 모두 더하면 1이 되도록 바꿔 주는 함수</dd>
+<dt>오류 역전파</dt><dd>출력층의 오차를 거꾸로 되돌려 보내며 가중치를 고치는 방법</dd>
+</dl>
+</section>
+<!-- ═══════════ O/X 퀴즈 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">퀴즈</span><h2>오늘 내용, 내 것이 됐을까? O/X 3문제</h2></div>
+<div class="q-item" data-answer="X" data-explain="XOR은 같은 편이 대각선으로 마주 보고 있어서, 직선 한 줄로는 절대 나눌 수 없습니다. 그래서 선을 여러 개 그어 합치는 거예요.">
+<p class="q-text">1. XOR 문제는 직선 한 줄로 깔끔하게 나눌 수 있다.</p>
+<button class="q-btn" onclick="answerQuiz(this,'O')">O</button>
+<button class="q-btn" onclick="answerQuiz(this,'X')">X</button>
+<div class="q-feedback"></div>
+</div>
+<div class="q-item" data-answer="O" data-explain="단층은 은닉 노드가 1개, 다층부터는 2개 이상. 은닉 노드 하나하나가 퍼셉트론 하나 역할을 합니다.">
+<p class="q-text">2. 다층 퍼셉트론은 하나의 은닉층 안에 은닉 노드가 2개 이상 있다.</p>
+<button class="q-btn" onclick="answerQuiz(this,'O')">O</button>
+<button class="q-btn" onclick="answerQuiz(this,'X')">X</button>
+<div class="q-feedback"></div>
+</div>
+<div class="q-item" data-answer="O" data-explain="소프트맥스가 하는 일이 바로 그것! 합이 1이 되니 각 값을 확률처럼 읽을 수 있습니다.">
+<p class="q-text">3. 분류 예측에서 소프트맥스를 지난 출력값을 모두 더하면 1이 된다.</p>
+<button class="q-btn" onclick="answerQuiz(this,'O')">O</button>
+<button class="q-btn" onclick="answerQuiz(this,'X')">X</button>
+<div class="q-feedback"></div>
+</div>
+</section>
+<!-- ═══════════ 전체 요약 ═══════════ -->
+<section class="card final-card">
+<button aria-controls="finalSummary" aria-expanded="false" class="sum-btn" data-close="전체 요약 닫기 ▴" data-open="한눈에 보는 전체 요약 ▾" onclick="toggleSummary('finalSummary',this)">한눈에 보는 전체 요약 ▾</button>
+<div class="sum-box final-box" id="finalSummary">
+<div class="sum-item"><span class="sum-label">🎯 한 줄 정리</span><p>다층 퍼셉트론은 혼자서는 못 풀 문제를, 쉬운 문제 여러 개로 쪼개 나눠 푸는 신경망이다.</p></div>
+<div class="sum-item"><span class="sum-label">📌 오늘의 핵심 개념</span><p>현실의 문제는 대부분 직선 하나로 갈리지 않는 비선형(대표 주자: XOR). 그래서 은닉층에 은닉 노드를 2개 이상 두고, 각 노드가 쉬운 판단을 하나씩 맡은 뒤 출력층에서 합칩니다. 이 구조가 순방향 신경망이에요.</p></div>
+<div class="sum-item"><span class="sum-label">⚙️ 가장 중요한 작동 원리</span><p>출력은 두 갈래입니다. 회귀 예측은 은닉 노드 값과 가중치를 곱해 전부 더한 숫자 하나, 분류 예측은 범주 수만큼의 출력 노드에 소프트맥스를 씌운 확률. 학습은 오차를 거꾸로 되돌려 가중치를 고치는 반복이고, 크게 틀리면 크게 조정합니다. 멈추는 기준은 변화량·성능·횟수 셋 중 하나.</p></div>
+<div class="sum-item"><span class="sum-label">💡 비유로 한 번에</span><p>전 과목을 혼자 붙들던 학생이 과목별 선생님을 부른 셈입니다. 국어 선생님은 국어만, 수학 선생님은 수학만 확실히 잡고(은닉 노드), 마지막에 그 답안을 모아 최종 결론을 냅니다(출력층). 결과가 틀리면 어느 과목에서 얼마나 어긋났는지 거슬러 확인해(오류 역전파) 각자의 몫을 조정하죠. 그리고 더 고칠 게 없거나, 목표 점수를 넘었거나, 정해 둔 시간이 다 되면 수업 끝.</p></div>
+<div class="sum-item"><span class="sum-label">🎓 전공자·관심자용 요약</span>
+<div class="expert">다층 퍼셉트론(multi-layer perceptron, MLP)은 선형 모델로 포착할 수 없는 입출력 간 비선형 관계(대표 예: XOR 문제)를 다루기 위해, 은닉층에 복수의 은닉 노드를 배치한 순방향 신경망(feed-forward neural network)입니다. 각 은닉 노드는 개별 퍼셉트론으로서 결정 경계를 하나씩 형성하고, 출력 노드는 이들의 조합을 산출합니다. 가중치는 w<sup>(1)</sup>(입력층–은닉층)과 w<sup>(2)</sup>(은닉층–출력층)로 구분하며, 회귀 예측은 은닉층 출력의 선형 결합을, 분류 예측은 범주 수만큼의 출력 노드에 소프트맥스(softmax)를 적용한 확률을 출력합니다. 학습은 오류 역전파(error back-propagation)로 수행되며, gradient는 실제값과 예측값의 차이에 비례하고 입력층–은닉층 가중치의 경우 입력 변수값에도 비례합니다. 학습 중단은 가중치 변화량 임계값(e.g. &lt;1e-3), 성능 평가 지표 기준 충족, 최대 학습 횟수 도달 중 하나로 결정합니다.</div>
+</div>
+<div class="sum-item"><span class="sum-label">👉 다음 편 예고</span><p>다음 편은 "인공신경망 학습전략 1"입니다. 오늘 살짝 맛만 본 소프트맥스를 제대로 뜯어봐요. 오늘 나온 비유 중 가장 와닿은 것 하나만 댓글로 남겨 주세요. 다음 글이 더 쉬워집니다 :)</p></div>
+</div>
+</section>
+<footer><a href="https://blog.naver.com/study_611/224375504050">네이버 원문 읽기</a> · <a id="lesson-index" href="index.html">전체 수업 목차로 돌아가기</a><br>
+    이 글은 수업 내용을 제 필기 노트로 다시 정리해 재구성한 학습 노트입니다.<br/>
+    ⓒ yeongjinjoo · AI 쉽게 알기 시리즈
+  </footer>
+</div>
+
+<script>
+// 요약 박스 열고 닫기: 버튼이 가리키는 id의 박스만 토글
+function toggleSummary(id, btn){
+  var box = document.getElementById(id);
+  var opened = box.classList.toggle('open');
+  btn.textContent = opened ? btn.dataset.close : btn.dataset.open;
+  btn.setAttribute('aria-expanded', opened);
+}
+
+// O/X 퀴즈: 정답 여부와 해설 표시
+function answerQuiz(btn, choice){
+  var q = btn.closest('.q-item');
+  var buttons = q.querySelectorAll('.q-btn');
+  for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('sel');
+  btn.classList.add('sel');
+  var ok = (choice === q.dataset.answer);
+  var fb = q.querySelector('.q-feedback');
+  fb.textContent = (ok ? '⭕ 정답! ' : '❌ 아쉬워요. 정답은 ' + q.dataset.answer + '. ') + q.dataset.explain;
+  fb.className = 'q-feedback show ' + (ok ? 'good' : 'bad');
+}
+
+// 읽기 진행률 바
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  document.getElementById('progressBar').style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+});
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>This Week in AI — 2026年9月14-20日</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#6b6b6b; --accent:#d4541b; --bg:#fafaf7; --card:#fff; --rule:#e8e6df; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system, "Microsoft YaHei", "PingFang SC", sans-serif; line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:720px; margin:0 auto; padding:48px 24px 80px; }
+  header.masthead { border-bottom:2px solid var(--ink); padding-bottom:16px; margin-bottom:32px; }
+  .kicker { font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  h1.title { font-size:34px; line-height:1.2; margin:6px 0 4px; letter-spacing:-0.01em; }
+  .tagline { color:var(--muted); font-size:15px; margin:0; }
+  .intro { font-size:17px; margin:0 0 40px; }
+  .story-of-week { background:var(--card); border-left:4px solid var(--accent); padding:24px 28px; margin:0 0 40px; border-radius:4px; box-shadow:0 1px 0 rgba(0,0,0,0.03); }
+  .story-of-week h2 { font-size:23px; margin:6px 0 12px; line-height:1.3; }
+  .story-of-week p { margin:0 0 10px; font-size:16px; }
+  .theme { margin:0 0 32px; }
+  .theme h3 { font-size:20px; margin:0 0 12px; padding-bottom:6px; border-bottom:1px solid var(--rule); }
+  .theme ul { list-style:none; padding:0; margin:0; }
+  .theme .item { padding:10px 0; border-bottom:1px dashed var(--rule); }
+  .theme .item:last-child { border-bottom:none; }
+  .theme .item .head { font-weight:600; }
+  .theme .item .why { color:var(--muted); font-size:15px; margin-top:2px; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid transparent; }
+  a:hover { border-bottom-color:var(--accent); }
+  .keywords { background:var(--card); padding:28px; border-radius:6px; text-align:center; margin:40px 0; border:1px solid var(--rule); }
+  .keywords .label { font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:16px; }
+  .kw { display:inline-block; margin:4px 8px; }
+  .kw-lg { font-size:25px; font-weight:700; }
+  .kw-md { font-size:18px; font-weight:600; color:var(--accent); }
+  .kw-sm { font-size:14px; color:var(--muted); }
+  .watch { background:var(--card); border:1px dashed var(--accent); padding:20px 24px; border-radius:4px; margin:0 0 40px; }
+  .watch p { margin:6px 0 0; }
+  footer.foot { border-top:1px solid var(--rule); padding-top:20px; margin-top:40px; color:var(--muted); font-size:13px; }
+  footer.foot h4 { color:var(--ink); margin:0 0 8px; font-size:14px; }
+  footer.foot ol { padding-left:18px; margin:0 0 16px; }
+  footer.foot ol li { margin-bottom:4px; word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+<div class="kicker">This Week in AI · 2026年9月20日刊</div>
+<h1 class="title">四家实验室，一周之内，彻底的模型疲劳</h1>
+<p class="tagline">2026年9月14-20日 · 发布跑步机撞上墙的一周</p>
+</header>
+<p class="intro">本周被一个故事全部吞没：Anthropic、OpenAI、Google 和 Meta 在几天之内相继发布前沿模型，而真正采购 AI 的人已经精疲力竭。在喧嚣之下，资金与监管也在持续推进。</p>
+<section class="story-of-week">
+<div class="kicker">本周头条</div>
+<h2>一周四款前沿模型 —— 于是出现了「模型疲劳」</h2>
+<p>9月初，Anthropic（Claude Fable 5.1 与 Mythos 5.1）、OpenAI（Astra）、Google（Gemini 3.8 Flash）和 Meta（Muse Spark 1.3）在数天内相继发布。CNBC 报道称，主要模型发布的间隔中位数已从2023年的37.5天压缩到2026年的约11天。</p>
+<p>结果就是企业采购方所说的「模型疲劳」：团队刚勉强部署完一个版本，下一个就来了，旧版本随即被弃用。7月已有超过1,000名实验室员工联署请愿，呼吁更稳健的开发节奏。当一切都是飞跃时，就没有什么再像飞跃了。</p>
+<p><a href="https://www.cnbc.com/2026/09/06/meta-google-openai-anthropic-ai-model-fatigue.html">查看来源 →</a></p>
+</section>
+<section class="theme">
+<h3>模型本身</h3>
+<ul>
+<li class="item">
+<div class="head">Anthropic 发布 Fable 5.1 + Mythos 5.1 <a href="https://startupfortune.com/anthropic-openai-meta-and-google-all-shipped-new-ai-models-in-one-week/">↗</a></div>
+<div class="why">被称为编程与知识工作领域全球最先进的模型。Fable 5.1 将缓存输入读取成本从每百万 tokens 1美元降到0.25美元 —— 常规工作约便宜25%，重度智能体任务最高便宜45%。</div>
+</li>
+<li class="item">
+<div class="head">OpenAI 推出 Astra <a href="https://techcrunch.com/2026/09/03/openai-launches-astra-its-powerful-and-controversial-new-model/">↗</a></div>
+<div class="why">定位为「计算机与浏览器使用的新前沿」，宣称在速度、准确性和安全性上无可匹敌 —— 也伴随着争议。</div>
+</li>
+<li class="item">
+<div class="head">Gemini 3.1 Pro 抬高推理门槛 <a href="https://www.labellerr.com/blog/compare-reasoning-models/">↗</a></div>
+<div class="why">在 ARC-AGI-2 上从三个月前的31.1%跃升至77.1%，并取得94.3%的 GPQA Diamond 成绩。抽象推理进展迅速。</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>追踪资金流向</h3>
+<ul>
+<li class="item">
+<div class="head">英伟达投资达约9,650亿美元 <a href="https://www.cnbc.com/2026/09/04/nvidia-ai-investments-99-billion.html">↗</a></div>
+<div class="why">一年前约为70亿美元。这家芯片巨头如今是采购其芯片的 AI 公司的最大出资方之一。</div>
+</li>
+<li class="item">
+<div class="head">逾5,000亿美元的融资机器 <a href="https://www.cnbc.com/2026/08/10/nvidia-wall-street-asset-managers-500-billion-ai-push.html">↗</a></div>
+<div class="why">英伟达正联合 Apollo、BlackRock、Blackstone、Brookfield、Goldman Sachs 和 KKR，筹措超过5,000亿美元的第三方资本用于数据中心扩建。</div>
+</li>
+<li class="item">
+<div class="head">OpenAI 的俄亥俄数据中心 —— 但有个星号 <a href="https://fortune.com/2026/08/18/openai-data-center-deal-with-nvidia-comes-in-145-billion-lower-than-reportedsignaling-concerns-of-artificial-demand-for-chips/">↗</a></div>
+<div class="why">英伟达将为10GW 的 OpenAI 扩建提供最高1,050亿美元融资，但 Fortune 报道该交易规模远低于此前数字，加剧了对循环、人为需求的担忧。</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>智能体走向成熟</h3>
+<ul>
+<li class="item">
+<div class="head">MCP 成为真正的基础设施 <a href="https://workos.com/blog/everything-your-team-needs-to-know-about-mcp-in-2026">↗</a></div>
+<div class="why">现已归入 Linux 基金会的 Agentic AI Foundation，公开服务器超过1万个，SDK 月下载量超9,700万次。受访组织中41%已在某种程度上将 MCP 投入生产。</div>
+</li>
+<li class="item">
+<div class="head">企业级 MCP 平台上线 <a href="https://workos.com/blog/everything-your-team-needs-to-know-about-mcp-in-2026">↗</a></div>
+<div class="why">Workato 与 Alteryx 均推出工具，将现有工作流转化为受治理的自主智能体 —— 无需工程团队。</div>
+</li>
+<li class="item">
+<div class="head">OpenAI Agents API 进入公测 <a href="https://agentic.ai/news">↗</a></div>
+<div class="why">一项托管服务，支持托管型、客户自管型和合作伙伴沙箱，数据保留在美国境内。</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>监管发力</h3>
+<ul>
+<li class="item">
+<div class="head">欧盟《AI法案》执法启动 <a href="https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act">↗</a></div>
+<div class="why">自8月2日起，AI 办公室可要求提交文档、评估模型、责令整改并对通用 AI 处以罚款。</div>
+</li>
+<li class="item">
+<div class="head">首批信息索取函送达大厂 <a href="https://tokenstead.ai/guides/eu-ai-act-first-enforcement-security-rfis">↗</a></div>
+<div class="why">AI 办公室就安全、评估与监控发出首批正式信息索取函 —— 据报对象为 OpenAI、Anthropic 和 Google。</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>真正落地的 AI</h3>
+<ul>
+<li class="item">
+<div class="head">医疗系统全面投入 <a href="https://www.fiercehealthcare.com/ai-and-machine-learning/75-us-healthcare-systems-use-plan-use-ai-platform-2026">↗</a></div>
+<div class="why">75%的美国医疗系统正在使用或计划使用 AI 平台，能衡量 ROI 的机构中过半报告至少2倍回报。</div>
+</li>
+<li class="item">
+<div class="head">从试点到受治理的智能体 <a href="https://blogs.nvidia.com/blog/ai-in-healthcare-survey-2026/">↗</a></div>
+<div class="why">诊断、影像与环境式临床记录正从试验走向企业级的智能体工作流。</div>
+</li>
+</ul>
+</section>
+<section class="keywords">
+<div class="label">本周关键词</div>
+<span class="kw kw-lg">模型疲劳</span>
+<span class="kw kw-md">Claude Fable 5.1</span>
+<span class="kw kw-lg">Astra</span>
+<span class="kw kw-sm">Gemini 3.8 Flash</span>
+<span class="kw kw-md">MCP</span>
+<span class="kw kw-lg">英伟达5000亿美元</span>
+<span class="kw kw-md">欧盟AI法案</span>
+<span class="kw kw-sm">智能体</span>
+<span class="kw kw-md">循环融资</span>
+<span class="kw kw-lg">ARC-AGI-2</span>
+<span class="kw kw-sm">弃用</span>
+<span class="kw kw-md">推理(inference)</span>
+<span class="kw kw-sm">2倍ROI</span>
+<span class="kw kw-md">数据中心</span>
+<span class="kw kw-sm">Muse Spark 1.3</span>
+</section>
+<section class="watch">
+<div class="kicker">下周看点</div>
+<p>前沿实验室对欧盟 AI 办公室首批信息索取函的答复，是通用 AI 执法的首次真正考验 —— 关注它们会披露多少。经历疲劳反弹后，也要看是否真有实验室放慢发布节奏。</p>
+</section>
+<footer class="foot">
+<h4>来源</h4>
+<ol>
+<li>CNBC - 'Model fatigue' sets in as AI labs roll out new versions — <a href="https://www.cnbc.com/2026/09/06/meta-google-openai-anthropic-ai-model-fatigue.html">https://www.cnbc.com/2026/09/06/meta-google-openai-anthropic-ai-model-fatigue.html</a></li>
+<li>Startup Fortune - Four labs shipped new models in one week — <a href="https://startupfortune.com/anthropic-openai-meta-and-google-all-shipped-new-ai-models-in-one-week/">https://startupfortune.com/anthropic-openai-meta-and-google-all-shipped-new-ai-models-in-one-week/</a></li>
+<li>TechCrunch - OpenAI launches Astra — <a href="https://techcrunch.com/2026/09/03/openai-launches-astra-its-powerful-and-controversial-new-model/">https://techcrunch.com/2026/09/03/openai-launches-astra-its-powerful-and-controversial-new-model/</a></li>
+<li>Labellerr - Best AI reasoning models 2026 — <a href="https://www.labellerr.com/blog/compare-reasoning-models/">https://www.labellerr.com/blog/compare-reasoning-models/</a></li>
+<li>CNBC - Nvidia's investments grow to $99 billion — <a href="https://www.cnbc.com/2026/09/04/nvidia-ai-investments-99-billion.html">https://www.cnbc.com/2026/09/04/nvidia-ai-investments-99-billion.html</a></li>
+<li>CNBC - Nvidia lines up $500 billion in financing — <a href="https://www.cnbc.com/2026/08/10/nvidia-wall-street-asset-managers-500-billion-ai-push.html">https://www.cnbc.com/2026/08/10/nvidia-wall-street-asset-managers-500-billion-ai-push.html</a></li>
+<li>Fortune - OpenAI data center deal came in lower than reported — <a href="https://fortune.com/2026/08/18/openai-data-center-deal-with-nvidia-comes-in-145-billion-lower-than-reportedsignaling-concerns-of-artificial-demand-for-chips/">https://fortune.com/2026/08/18/openai-data-center-deal-with-nvidia-comes-in-145-billion-lower-than-reportedsignaling-concerns-of-artificial-demand-for-chips/</a></li>
+<li>WorkOS - Everything about MCP in 2026 — <a href="https://workos.com/blog/everything-your-team-needs-to-know-about-mcp-in-2026">https://workos.com/blog/everything-your-team-needs-to-know-about-mcp-in-2026</a></li>
+<li>Agentic.ai - September 2026 launches — <a href="https://agentic.ai/news">https://agentic.ai/news</a></li>
+<li>European Commission - Enforcement of the AI Act — <a href="https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act">https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act</a></li>
+<li>Tokenstead - EU AI Act first enforcement RFIs — <a href="https://tokenstead.ai/guides/eu-ai-act-first-enforcement-security-rfis">https://tokenstead.ai/guides/eu-ai-act-first-enforcement-security-rfis</a></li>
+<li>Fierce Healthcare - Health system AI adoption surges — <a href="https://www.fiercehealthcare.com/ai-and-machine-learning/75-us-healthcare-systems-use-plan-use-ai-platform-2026">https://www.fiercehealthcare.com/ai-and-machine-learning/75-us-healthcare-systems-use-plan-use-ai-platform-2026</a></li>
+<li>NVIDIA - AI delivering clear ROI in healthcare — <a href="https://blogs.nvidia.com/blog/ai-in-healthcare-survey-2026/">https://blogs.nvidia.com/blog/ai-in-healthcare-survey-2026/</a></li>
+</ol>
+<div>生成于2026年9月20日 - This Week in AI 根据公开来源自动汇编。</div>
+</footer>
+</div>
+</body>
+</html>

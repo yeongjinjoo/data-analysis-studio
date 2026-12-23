@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>This Week in AI — 2026年9月4日</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #d4541b;
+    --bg: #fafaf7;
+    --card: #ffffff;
+    --rule: #e8e6df;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  header.masthead {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 16px;
+    margin-bottom: 32px;
+  }
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  h1.title {
+    font-size: 36px;
+    line-height: 1.15;
+    margin: 6px 0 4px;
+    letter-spacing: -0.01em;
+  }
+  .tagline {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0;
+  }
+  .intro {
+    font-size: 17px;
+    color: var(--ink);
+    margin: 0 0 40px;
+  }
+  .story-of-week {
+    background: var(--card);
+    border-left: 4px solid var(--accent);
+    padding: 24px 28px;
+    margin: 0 0 40px;
+    border-radius: 4px;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+  }
+  .story-of-week .kicker { color: var(--accent); }
+  .story-of-week h2 {
+    font-size: 24px;
+    margin: 6px 0 12px;
+    line-height: 1.25;
+  }
+  .story-of-week p {
+    margin: 0 0 10px;
+    font-size: 16px;
+  }
+  .theme {
+    margin: 0 0 32px;
+  }
+  .theme h3 {
+    font-size: 20px;
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .theme ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .theme .item {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .theme .item:last-child { border-bottom: none; }
+  .theme .item .head {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .theme .item .why {
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 2px;
+  }
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  a:hover { border-bottom-color: var(--accent); }
+  .keywords {
+    background: var(--card);
+    padding: 28px;
+    border-radius: 6px;
+    text-align: center;
+    margin: 40px 0;
+    border: 1px solid var(--rule);
+  }
+  .keywords .label {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .kw {
+    display: inline-block;
+    margin: 4px 8px;
+    color: var(--ink);
+  }
+  .kw-lg { font-size: 26px; font-weight: 700; }
+  .kw-md { font-size: 18px; font-weight: 600; color: var(--accent); }
+  .kw-sm { font-size: 14px; color: var(--muted); }
+  .watch {
+    background: var(--card);
+    border: 1px dashed var(--accent);
+    padding: 20px 24px;
+    border-radius: 4px;
+    margin: 0 0 40px;
+  }
+  .watch .kicker { color: var(--accent); }
+  .watch p { margin: 6px 0 0; }
+  footer.foot {
+    border-top: 1px solid var(--rule);
+    padding-top: 20px;
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer.foot h4 {
+    color: var(--ink);
+    margin: 0 0 8px;
+    font-size: 14px;
+  }
+  footer.foot ol {
+    padding-left: 18px;
+    margin: 0 0 16px;
+  }
+  footer.foot ol li {
+    margin-bottom: 4px;
+    word-break: break-all;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+<div class="kicker">This Week in AI · Issue 2026-W36</div>
+<h1 class="title">网络安全 AI 时刻：前沿实验室同时亮剑</h1>
+<p class="tagline">2026年9月4日 · 过去七天的 AI 大事，配你的早咖啡</p>
+</header>
+<p class="intro">这一周毫无冷场。谷歌、Anthropic、OpenAI 在几天之内相继发布面向网络安全的前沿模型与安全防护，把整个行业指向同一方向。再加上 Cognition 的巨额融资、EU AI Act 正式执法，以及编码智能体走进企业。</p>
+<section class="story-of-week">
+<div class="kicker">本周头条</div>
+<h2>谷歌、Anthropic、OpenAI 同期推出「网络安全 AI」模型</h2>
+<p>三家前沿实验室在同一周把网络安全能力摆到台前。谷歌 Gemini 3.8 Flash Cyber 在自主漏洞发现上超越更大的模型；Anthropic 则推出安全等级不同的 Claude Fable 5.1 与 Mythos 5.1，后者仅通过可信访问计划提供。</p>
+<p>OpenAI 透露即将发布的 Astra 模型已达到其 Preparedness Framework 中的「Critical（关键）」网络安全能力阈值。当既可攻也可守的能力达到前沿水平，访问控制与安全防护比以往任何时候都更重要。</p>
+<p><a href="https://thehackernews.com/2026/09/google-anthropic-and-openai-unveil.html">查看原文 →</a></p>
+</section>
+<section class="theme">
+<h3>模型与发布</h3>
+<ul>
+<li class="item">
+<div class="head">Claude Fable 5.1 正式上线（$10/$50，缓存读取 $0.25） <a href="https://pricepertoken.com/news/model-releases">↗</a></div>
+<div class="why">自报 Terminal-Bench-Science 得分 52.6。价格与缓存优化降低了实际使用门槛。</div>
+</li>
+<li class="item">
+<div class="head">Gemini 3.8 Flash Cyber 领跑自主漏洞发现 <a href="https://thehackernews.com/2026/09/google-anthropic-and-openai-unveil.html">↗</a></div>
+<div class="why">更小的专用模型跑赢了更大的前沿模型。</div>
+</li>
+<li class="item">
+<div class="head">Claude Code 默认切换到 Opus 5，上下文 100 万 token <a href="https://www.buildfastwithai.com/blogs/7-ai-tools-changed-developer-workflow-august-2026">↗</a></div>
+<div class="why">整个代码库现在能塞进一个窗口。</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>融资与商业</h3>
+<ul>
+<li class="item">
+<div class="head">Cognition 拟以约 470 亿美元估值融资 10 亿美元 <a href="https://www.bloomberg.com/news/articles/2026-09-02/ai-startup-cognition-set-to-raise-around-1-billion-at-a-47-billion-value">↗</a></div>
+<div class="why">投资者兴趣接近 100 亿美元——资金正涌向编码智能体。</div>
+</li>
+<li class="item">
+<div class="head">2026 上半年全球创业投资创下 5,100 亿美元纪录 <a href="https://news.crunchbase.com/venture/global-startup-exits-ipo-ma-soar-ai-q2-h1-2026/">↗</a></div>
+<div class="why">AI 持续把整个风投市场推回历史高点。</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>编码智能体走进企业</h3>
+<ul>
+<li class="item">
+<div class="head">Coder 推出自托管执行环境「Agent Relay」（SpaceXAI 为合作伙伴） <a href="https://www.globenewswire.com/news-release/2026/09/02/3355399/0/en/coder-and-spacexai-collaborate-to-bring-agentic-coding-inside-the-world-s-most-regulated-enterprises.html">↗</a></div>
+<div class="why">Cursor Cloud 智能体在客户自有网络运行——源码与密钥不外泄。</div>
+</li>
+<li class="item">
+<div class="head">微软发布 Agent Lightning v1.0，面向智能体的开源强化学习框架 <a href="https://www.buildfastwithai.com/blogs/7-ai-tools-changed-developer-workflow-august-2026">↗</a></div>
+<div class="why">把智能体从实验推向生产的工具越来越多。</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>政策与监管</h3>
+<ul>
+<li class="item">
+<div class="head">EU AI Act 正式开始执法（自 8 月 2 日起） <a href="https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august">↗</a></div>
+<div class="why">聊天机器人告知、深度伪造标注、机器可读标识成为强制要求。</div>
+</li>
+<li class="item">
+<div class="head">高风险违规最高处 3,500 万欧元或营业额 7% 罚款 <a href="https://www.euronews.com/my-europe/2026/08/02/eu-rules-on-ai-models-become-enforceable-whats-going-to-change">↗</a></div>
+<div class="why">监管从宣示进入真正的执法阶段。</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>物理 AI 与世界模型</h3>
+<ul>
+<li class="item">
+<div class="head">亚马逊部署第 100 万台机器人，由 DeepFleet AI 统一调度 <a href="https://www.deloitte.com/us/en/insights/topics/technology-management/tech-trends/2026/physical-ai-humanoid-robots.html">↗</a></div>
+<div class="why">在仓库现场，机器人正从可选变为默认。</div>
+</li>
+<li class="item">
+<div class="head">世界模型成为自动驾驶仿真的核心 <a href="https://en.wikipedia.org/wiki/World_model_(artificial_intelligence)">↗</a></div>
+<div class="why">Waymo 基于 Genie 3 构建了驾驶仿真世界模型。</div>
+</li>
+</ul>
+</section>
+<section class="keywords">
+<div class="label">本周关键词</div>
+<span class="kw kw-lg">Fable 5.1</span>
+<span class="kw kw-md">网络安全 AI</span>
+<span class="kw kw-lg">Mythos 5.1</span>
+<span class="kw kw-sm">Astra</span>
+<span class="kw kw-md">Cognition</span>
+<span class="kw kw-sm">EU AI Act</span>
+<span class="kw kw-lg">Cursor Cloud</span>
+<span class="kw kw-md">世界模型</span>
+<span class="kw kw-sm">Opus 5</span>
+<span class="kw kw-md">DeepFleet</span>
+<span class="kw kw-sm">MCP</span>
+<span class="kw kw-md">470亿美元</span>
+</section>
+<section class="watch">
+<div class="kicker">下周看点</div>
+<p>最大看点是 OpenAI Astra 是否发布、以何种条件发布——它将是首个被评为网络安全「Critical」的商用模型。三季度融资轮预计也会持续落地。</p>
+</section>
+<footer class="foot">
+<h4>Sources</h4>
+<ol>
+<li>The Hacker News - Cyber AI models — <a href="https://thehackernews.com/2026/09/google-anthropic-and-openai-unveil.html">https://thehackernews.com/2026/09/google-anthropic-and-openai-unveil.html</a></li>
+<li>Price Per Token - model releases — <a href="https://pricepertoken.com/news/model-releases">https://pricepertoken.com/news/model-releases</a></li>
+<li>Bloomberg - Cognition raise — <a href="https://www.bloomberg.com/news/articles/2026-09-02/ai-startup-cognition-set-to-raise-around-1-billion-at-a-47-billion-value">https://www.bloomberg.com/news/articles/2026-09-02/ai-startup-cognition-set-to-raise-around-1-billion-at-a-47-billion-value</a></li>
+<li>Crunchbase - H1 2026 funding — <a href="https://news.crunchbase.com/venture/global-startup-exits-ipo-ma-soar-ai-q2-h1-2026/">https://news.crunchbase.com/venture/global-startup-exits-ipo-ma-soar-ai-q2-h1-2026/</a></li>
+<li>GlobeNewswire - Coder x SpaceXAI — <a href="https://www.globenewswire.com/news-release/2026/09/02/3355399/0/en/coder-and-spacexai-collaborate-to-bring-agentic-coding-inside-the-world-s-most-regulated-enterprises.html">https://www.globenewswire.com/news-release/2026/09/02/3355399/0/en/coder-and-spacexai-collaborate-to-bring-agentic-coding-inside-the-world-s-most-regulated-enterprises.html</a></li>
+<li>EU Commission - AI Act enforcement — <a href="https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august">https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august</a></li>
+<li>Deloitte - Physical AI &amp; humanoids — <a href="https://www.deloitte.com/us/en/insights/topics/technology-management/tech-trends/2026/physical-ai-humanoid-robots.html">https://www.deloitte.com/us/en/insights/topics/technology-management/tech-trends/2026/physical-ai-humanoid-robots.html</a></li>
+</ol>
+<div>Generated 2026-09-04 · This Week in AI 由公开来源自动整理。</div>
+</footer>
+</div>
+</body>
+</html>

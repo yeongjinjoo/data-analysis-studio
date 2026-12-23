@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="GAN(Generative Adversarial Network)을 위조지폐범과 경찰 비유로 풀어낸 인터랙티브 학습 노트. 생성자와 판별자, 내쉬 균형, 학습 5단계, 손실 함수, mode collapse까지. yeongjinjoo AI 시리즈 7편." name="description"/>
+<title>위조지폐범과 경찰은 같이 성장한다 — GAN</title>
+<style>
+/* ===== 기본 색·글꼴 설정 ===== */
+:root{
+  --bg:#f4f6f9;         /* 페이지 배경 */
+  --card:#ffffff;       /* 본문 카드 */
+  --ink:#2b3340;        /* 본문 글자 */
+  --sub:#5b6675;        /* 보조 글자 */
+  --accent:#3563e9;     /* 포인트 파랑 */
+  --accent-dark:#2a4fc0;
+  --accent-soft:#eef3fe;/* 요약 박스 배경 */
+  --accent-border:#c9d8f8;
+  --amber-bg:#fff8e9;   /* 심화 박스 */
+  --amber-border:#f0dfb2;
+  --line:#e6eaf1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+  font-size:17px;line-height:1.85;
+  -webkit-text-size-adjust:100%;
+}
+/* ===== 읽기 진행률 바 ===== */
+.progress{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(53,99,233,.12);z-index:50}
+.progress-bar{height:100%;width:0%;background:var(--accent);transition:width .1s}
+/* ===== 레이아웃 ===== */
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 26px;margin-bottom:22px;box-shadow:0 1px 3px rgba(20,30,60,.05)}
+/* ===== 헤더 ===== */
+.overline{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.4px;margin-bottom:10px}
+h1{font-size:25px;line-height:1.45;margin-bottom:12px;word-break:keep-all}
+.intro{color:var(--sub);font-size:16px;margin-bottom:18px;word-break:keep-all}
+.learn{background:#f7f9fc;border-radius:10px;padding:16px 18px}
+.learn-title{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:8px}
+.learn ul{list-style:none}
+.learn li{font-size:15px;padding:3px 0 3px 26px;position:relative;word-break:keep-all}
+.learn li::before{content:"✓";position:absolute;left:4px;color:var(--accent);font-weight:700}
+/* ===== 본문 섹션 ===== */
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{flex:none;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;border-radius:8px;padding:3px 9px}
+h2{font-size:19px;line-height:1.5;word-break:keep-all}
+section p{margin-bottom:13px;word-break:keep-all}
+section p:last-child{margin-bottom:0}
+/* ===== 시리즈 로드맵 칩 ===== */
+.roadmap{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.chip{font-size:13px;color:var(--sub);background:#f1f4f9;border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.chip.now{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent);font-weight:700}
+/* ===== 이미지 블록 ===== */
+figure{margin:18px 0 6px}
+figure img{width:100%;display:block;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}
+figcaption{font-size:14px;color:var(--sub);text-align:center;margin-top:9px;line-height:1.7;word-break:keep-all}
+figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#fbfcfe}
+figure svg text{font-family:inherit}
+/* ===== 심화(조금 더 깊이) 박스 ===== */
+.deep{background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:12px;padding:14px 17px;margin:14px 0;font-size:15.5px;word-break:keep-all}
+.deep-label{font-weight:700;margin-bottom:4px;display:block}
+/* ===== 건너뛰어도 되는 선택 섹션 ===== */
+.optional{border:1px dashed var(--amber-border);background:#fffdf7}
+.skip{background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:10px;padding:11px 15px;margin-bottom:14px;font-size:15px;color:#8a6b28;font-weight:700;word-break:keep-all}
+/* ===== 지난 편 복습 박스 ===== */
+.recap{background:#f7f9fc;border-left:4px solid var(--accent-border);border-radius:0 10px 10px 0;padding:13px 17px;margin:4px 0 14px;font-size:15.5px;color:var(--sub);word-break:keep-all}
+/* ===== 본문 표 ===== */
+.tbl{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:15.5px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:11px 10px;text-align:left;vertical-align:top;word-break:keep-all}
+.tbl th{background:#f7f9fc;font-weight:700;white-space:nowrap;width:1%}
+.tbl tr:last-child th,.tbl tr:last-child td{border-bottom:none}
+/* ===== 수식 한 줄 ===== */
+.eq{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;text-align:center;font-size:16px;font-weight:700;color:var(--ink);word-break:keep-all;line-height:1.9}
+.eq .re{color:#c2410c}
+.eq .kl{color:var(--accent-dark)}
+/* ===== 요약 토글 버튼 & 요약 박스 ===== */
+.sum-btn{
+  display:inline-block;margin-top:16px;cursor:pointer;
+  background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);
+  border-radius:999px;padding:9px 20px;font-size:15px;font-weight:700;font-family:inherit;
+  transition:background .15s;
+}
+.sum-btn:hover{background:#e0eafd}
+.sum-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sum-box{display:none;background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:12px;padding:17px 19px;margin-top:12px}
+.sum-box.open{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.sum-item{margin-bottom:12px}
+.sum-item:last-child{margin-bottom:0}
+.sum-label{display:block;font-size:14px;font-weight:700;color:var(--accent-dark);margin-bottom:3px}
+.sum-item p{font-size:15.5px;line-height:1.75;margin:0;word-break:keep-all}
+/* ===== 용어 미니사전 ===== */
+.dict dl{display:grid;grid-template-columns:auto 1fr;gap:0}
+.dict dt{font-weight:700;font-size:15.5px;padding:10px 16px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.dict dd{color:var(--sub);font-size:15.5px;padding:10px 0;border-bottom:1px solid var(--line);word-break:keep-all}
+.dict dt:last-of-type,.dict dd:last-of-type{border-bottom:none}
+/* ===== O/X 퀴즈 ===== */
+.q-item{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.q-text{font-size:16px;font-weight:600;margin-bottom:12px;word-break:keep-all}
+.q-btn{cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;border-radius:10px;border:1px solid var(--line);background:#f7f9fc;color:var(--ink);padding:8px 26px;margin-right:8px;transition:background .15s}
+.q-btn:hover{background:#eef1f7}
+.q-btn.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.q-feedback{display:none;margin-top:12px;font-size:15px;border-radius:10px;padding:11px 14px;word-break:keep-all}
+.q-feedback.show{display:block}
+.q-feedback.good{background:#e9f7ef;border:1px solid #bfe5cf;color:#1a6b43}
+.q-feedback.bad{background:#fdeeec;border:1px solid #f2c8c2;color:#a33c2e}
+/* ===== 전체 요약 ===== */
+.final-card{text-align:center}
+.final-card .sum-btn{margin-top:0;padding:12px 28px;font-size:16px}
+.final-box{text-align:left;margin-top:16px}
+.expert{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:13px 16px;font-size:14.5px;color:var(--sub);line-height:1.8;word-break:keep-all}
+/* ===== 푸터 ===== */
+footer{text-align:center;font-size:13px;color:var(--sub);line-height:1.9;padding:8px 12px}
+/* ===== 이미지 확대(라이트박스) ===== */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(15,20,30,.93);z-index:100;cursor:zoom-out;overflow:auto;padding:20px}
+.lightbox.open{display:flex;align-items:flex-start;justify-content:center}
+.lightbox img{max-width:min(96vw,900px);height:auto;border-radius:8px;margin:auto}
+/* ===== 모바일 ===== */
+@media (max-width:560px){
+  body{font-size:16.5px}
+  .wrap{padding:22px 12px 60px}
+  .card{padding:22px 17px;border-radius:12px}
+  h1{font-size:21.5px}
+  h2{font-size:18px}
+  .tbl{font-size:14.5px}
+  .tbl th,.tbl td{padding:9px 7px}
+  .eq{font-size:14.5px;padding:11px 10px}
+}
+</style>
+</head>
+<body>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+<div class="wrap">
+<!-- ═══════════ 헤더 ═══════════ -->
+<header class="card">
+<p class="overline">yeongjinjoo · AI 쉽게 알기 시리즈 7편</p>
+<h1>위조지폐범과 경찰은 같이 성장한다<br/>GAN(Generative Adversarial Network)</h1>
+<p class="intro">지난 편 마지막에 예고했던 그 이야기입니다. 혼자 그리고 혼자 채점하던 VAE와 달리, 오늘은 <strong>둘이 서로 속고 속이며</strong> 실력을 올립니다.</p>
+<div class="learn">
+<p class="learn-title">이 글에서 배우는 것</p>
+<ul>
+<li>GAN의 이름에 왜 "적대적"이 들어가는가</li>
+<li>생성자와 판별자 — 위조지폐범과 경찰</li>
+<li>학습의 종착지, 내쉬 균형과 "정확도 50%"의 진짜 의미</li>
+<li>GAN의 학습 5단계와, 첫 단계가 하필 랜덤 노이즈인 이유</li>
+<li>판별자와 생성자가 각각 어떻게 학습하는지</li>
+<li>GAN의 장점과 단점 — 학습 난이도, mode collapse</li>
+</ul>
+</div>
+</header>
+<!-- ═══════════ 들어가며 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">들어가며</span><h2>오늘은 좀 쉬어 가셔도 됩니다</h2></div>
+<p>안녕하세요, AI를 쉽게 배우는 블로거 yeongjinjoo입니다.</p>
+<div class="recap">지난 시간까지 생성형 AI의 가장 기본 구조인 <strong>AE(오토인코더)</strong>와 <strong>VAE</strong>를 배웠습니다. 인코더가 데이터를 압축해 잠재 벡터를 만들고, 디코더가 그것만 보고 원본을 되살리는 구조였죠. VAE는 그 잠재 벡터를 점 하나가 아니라 <strong>확률 분포</strong>로 적어 두는 진화 버전이었고요.
+<p>AE와 VAE를 제대로 이해하고 계신다면, 이번 회차부터 다루는 <strong>GAN</strong>은 쉽고 금방 이해하실 수 있으실 거라 생각합니다. 진짜입니다. 오늘은 확률 기호도 거의 안 나와요.</p>
+<div class="roadmap">
+<span class="chip">인공신경망 1·2</span>
+<span class="chip">인공신경망 학습전략 1·2</span>
+<span class="chip">VAE 1·2</span>
+<span class="chip now">GAN 1·2</span>
+<span class="chip">Sequence 모델</span>
+<span class="chip">Transformer</span>
+<span class="chip">BERT &amp; GPT</span>
+<span class="chip">대규모 언어모델</span>
+<span class="chip">Diffusion 모델</span>
+</div>
+<p>우선 GAN이 <strong>뭐 하는 친구</strong>인지부터 알아봐야겠죠? GAN은 <strong>이미지를 생성하는 데 강점</strong>이 있는 친구입니다. 그럼 자세히 다뤄 보겠습니다.</p>
+</div></section>
+<!-- ═══════════ 01 정의 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">01</span><h2>이름부터 뜯어봅시다 — 왜 "적대적"인가</h2></div>
+<p><strong>GAN(Generative Adversarial Network)</strong>을 한국어로 직역하면 <strong>적대적 생성 신경망</strong>입니다.</p>
+<p>이름에서 벌써 <strong>적대적</strong>이라는 표현이 나오죠. 이건 <strong>서로 다른 두 개의 신경망이 적대적인 관계가 되어, 실제와 구분하기 어려운 데이터를 생성하도록 학습시킨다</strong>는 뜻입니다.</p>
+<p>그리고 하나 더. GAN에는 <strong>정해진 정답(레이블)이 없습니다.</strong> 그래서 <strong>비지도 학습</strong> 기반 생성 모델로 분류됩니다.</p>
+<div class="recap">3편에서 배웠던 비지도 학습, 기억나시나요? 정답지 없이 문제만 잔뜩 받아서 비슷한 유형끼리 스스로 묶는 공부법이었죠. GAN도 "이게 정답이야"라고 알려 주는 사람이 없습니다. 대신 <strong>원본 데이터의 확률 분포를 스스로 추정</strong>해서, 그 분포에서 진짜 같은 새 데이터를 만들어 냅니다.</div>
+<p>말로만 설명하면 어렵습니다. 그러니 제가 쉽게 이어 가 볼게요.</p>
+<button aria-controls="sum1" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum1',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum1">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>GAN은 서로 다른 두 개의 신경망을 적대적으로 학습시켜, 실제와 구분하기 어려운 데이터를 생성하는 모델이다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>이름 그대로 "싸우면서 크는" 신경망 두 개.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>정답 레이블이 없으므로 비지도 학습. 원본 데이터의 확률 분포를 스스로 추정한다.</p></div>
+</div>
+</section>
+<!-- ═══════════ 02 생성자와 판별자 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">02</span><h2>생성자와 판별자 — 위조지폐범과 경찰</h2></div>
+<p>앞서 AE와 VAE는 <strong>인코더와 디코더</strong>로 이루어져 있었습니다. 그것과 역할이 비슷하게, GAN에는 <strong>생성자(generator)</strong>와 <strong>판별자(discriminator)</strong>가 있습니다.</p>
+<table class="tbl">
+<tr><th>생성자</th><td>랜덤한 노이즈 벡터를 입력받아 <strong>실제와 유사한 데이터를 생성</strong><br/><span style="color:var(--sub);font-size:14.5px">하는 일이 VAE의 디코더와 아주 비슷합니다</span></td></tr>
+<tr><th>판별자</th><td>데이터를 입력받아 <strong>생성자가 만든 것인지 실제 데이터인지 구분</strong><br/><span style="color:var(--sub);font-size:14.5px">둘 중 하나를 고르는 문제, 즉 4편에서 배운 이진 분류입니다</span></td></tr>
+</table>
+<p>쉬운 예시를 하나 들어 보겠습니다. <strong>위조지폐범과 경찰</strong>이 있습니다.</p>
+<p>위조지폐범은 경찰이 구분하지 못할 정도로 그럴듯한 위조지폐를 만들겠죠? 이때 <strong>위조지폐범이 생성자</strong>라고 이해하시면 되겠습니다.</p>
+<p>그럼 경찰은 위조지폐범이 만든 돈과 실제 돈을 잘 구분해야겠죠? 위조지폐가 시장에 돌면 화폐의 가치가 흔들리고 부당한 돈이 유통되는 거니까요. 이때 <strong>경찰의 역할이 판별자</strong>입니다.</p>
+<figure>
+<svg aria-label="랜덤 노이즈 벡터가 생성자로 들어가 가짜 데이터를 만들고, 진짜 데이터와 함께 판별자에 입력되어 진짜인지 가짜인지 판별된 뒤, 그 결과가 다시 두 신경망을 수정하는 데 쓰이는 GAN의 전체 구조" role="img" viewbox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="g1" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="3.2"><path d="M0,0 L7,3.2 L0,6.4 z" fill="var(--accent)"></path></marker>
+<marker id="g2" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="3.2"><path d="M0,0 L7,3.2 L0,6.4 z" fill="#c2410c"></path></marker></defs>
+<text fill="var(--ink)" font-size="14.5" font-weight="700" text-anchor="middle" x="350" y="26">GAN의 구조 — 만드는 쪽과 잡아내는 쪽</text>
+<!-- 랜덤 노이즈 벡터 -->
+<rect fill="#ffffff" height="104" rx="6" stroke="var(--accent)" stroke-width="2" width="42" x="20" y="96"></rect>
+<line stroke="var(--accent-border)" x1="20" x2="62" y1="122" y2="122"></line>
+<line stroke="var(--accent-border)" x1="20" x2="62" y1="148" y2="148"></line>
+<line stroke="var(--accent-border)" x1="20" x2="62" y1="174" y2="174"></line>
+<text fill="var(--accent-dark)" font-size="11.5" font-weight="700" text-anchor="middle" x="41" y="82">랜덤 노이즈</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="41" y="218">매번 새 숫자</text>
+<!-- 생성자 -->
+<rect fill="var(--accent-soft)" height="60" rx="10" stroke="var(--accent)" stroke-width="2" width="98" x="92" y="118"></rect>
+<text fill="var(--accent-dark)" font-size="13" font-weight="700" text-anchor="middle" x="141" y="144">생성자</text>
+<text fill="var(--accent-dark)" font-size="11.5" text-anchor="middle" x="141" y="164">Generator</text>
+<text fill="#c2410c" font-size="12" font-weight="700" text-anchor="middle" x="141" y="197">= 위조지폐범</text>
+<!-- 가짜 데이터 -->
+<rect fill="#fff5f0" height="52" rx="9" stroke="#c2410c" stroke-dasharray="6 4" stroke-width="2" width="92" x="218" y="150"></rect>
+<text fill="#c2410c" font-size="12.5" font-weight="700" text-anchor="middle" x="264" y="173">가짜 데이터</text>
+<text fill="#c2410c" font-size="11.5" text-anchor="middle" x="264" y="192">(합성 데이터)</text>
+<!-- 진짜 데이터 -->
+<rect fill="#eaf6ef" height="52" rx="9" stroke="#2f7d55" stroke-width="2" width="92" x="218" y="66"></rect>
+<text fill="#1a6b43" font-size="12.5" font-weight="700" text-anchor="middle" x="264" y="89">진짜 데이터</text>
+<text fill="#1a6b43" font-size="11.5" text-anchor="middle" x="264" y="108">(실제 이미지)</text>
+<!-- 섞임 -->
+<circle cx="352" cy="134" fill="#ffffff" r="18" stroke="var(--sub)" stroke-width="1.8"></circle>
+<text fill="var(--sub)" font-size="12" font-weight="700" text-anchor="middle" x="352" y="139">섞기</text>
+<!-- 판별자 -->
+<rect fill="var(--accent-soft)" height="60" rx="10" stroke="var(--accent)" stroke-width="2" width="104" x="406" y="104"></rect>
+<text fill="var(--accent-dark)" font-size="13" font-weight="700" text-anchor="middle" x="458" y="130">판별자</text>
+<text fill="var(--accent-dark)" font-size="11.5" text-anchor="middle" x="458" y="150">Discriminator</text>
+<text fill="#1a6b43" font-size="12" font-weight="700" text-anchor="middle" x="458" y="183">= 경찰</text>
+<!-- 결과 -->
+<rect fill="#ffffff" height="60" rx="10" stroke="var(--ink)" stroke-width="2" width="118" x="556" y="104"></rect>
+<text fill="var(--ink)" font-size="13" font-weight="700" text-anchor="middle" x="615" y="128">진짜? 가짜?</text>
+<text fill="var(--sub)" font-size="12" text-anchor="middle" x="615" y="150">Real / Fake</text>
+<!-- 화살표 -->
+<line marker-end="url(#g1)" stroke="var(--accent)" stroke-width="2" x1="66" x2="86" y1="148" y2="148"></line>
+<line marker-end="url(#g1)" stroke="var(--accent)" stroke-width="2" x1="194" x2="212" y1="160" y2="171"></line>
+<path d="M314 176 L336 148" fill="none" marker-end="url(#g1)" stroke="var(--accent)" stroke-width="2"></path>
+<path d="M314 92 L336 122" fill="none" marker-end="url(#g1)" stroke="var(--accent)" stroke-width="2"></path>
+<line marker-end="url(#g1)" stroke="var(--accent)" stroke-width="2" x1="372" x2="400" y1="134" y2="134"></line>
+<line marker-end="url(#g1)" stroke="var(--accent)" stroke-width="2" x1="514" x2="550" y1="134" y2="134"></line>
+<!-- 되먹임 -->
+<path d="M615 168 L615 250 L458 250" fill="none" marker-end="url(#g2)" stroke="#c2410c" stroke-width="2"></path>
+<path d="M560 250 L560 276 L141 276 L141 182" fill="none" marker-end="url(#g2)" stroke="#c2410c" stroke-dasharray="6 4" stroke-width="2"></path>
+<text fill="#c2410c" font-size="11.5" font-weight="700" text-anchor="middle" x="536" y="243">판별자 수정</text>
+<text fill="#c2410c" font-size="11.5" font-weight="700" text-anchor="middle" x="300" y="269">생성자 수정</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="350" y="308">판별 결과 하나가 두 신경망을 동시에 키웁니다.</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="350" y="328">경찰이 잡아낼수록 위조지폐범이 정교해지고, 정교해질수록 경찰이 매서워집니다.</text>
+</svg>
+<figcaption>그림 1. 왼쪽 끝의 랜덤 노이즈에서 출발해, 오른쪽 끝의 판정으로 끝납니다. 그리고 그 판정이 다시 왼쪽으로 돌아옵니다.</figcaption>
+</figure>
+<p>그렇기 때문에 생성자는 판별자를 속이기 위해 더 원본 같은 데이터를 만들 것이고, 판별자는 생성자가 만든 데이터와 진짜 원본 데이터를 구분하기 위해 더 주의 깊게 살펴보겠죠?</p>
+<p><strong>생성자는 판별자를 속이기 위해 학습하고, 판별자는 생성자의 속임수에 넘어가지 않기 위해 더 학습합니다.</strong> 이 과정을 두고 서로 경쟁하며 학습한다고 해서 <strong>적대적 생성 신경망, GAN</strong>이라고 부릅니다.</p>
+<p>사실 GAN의 원리는 <strong>이것이 전부입니다.</strong> 여기까지 이해하셨다면 오늘 글의 절반은 끝났어요. 이제 조금 더 세부적인 내용을 다뤄 보겠습니다.</p>
+<div class="deep"><span class="deep-label">💡 조금 더 깊이</span>GAN은 2014년 <strong>이안 굿펠로우(Ian Goodfellow)</strong>가 처음 제안했습니다. 지금 우리가 쓰는 이미지 생성 AI들의 출발점 중 하나가 이 아이디어예요. 참고로 생성자가 하는 일은 <strong>VAE의 디코더</strong>와 거의 같습니다. 짧은 숫자 묶음 하나를 받아서 그럴듯한 데이터를 뽑아내는 일이죠. 다르다면, VAE의 디코더는 원본과 얼마나 닮았는지로 채점받고, GAN의 생성자는 <strong>판별자를 속였는지</strong>로 채점받는다는 점입니다.</div>
+<button aria-controls="sum2" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum2',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum2">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>생성자는 랜덤 노이즈를 받아 진짜 같은 데이터를 만들고, 판별자는 그것이 진짜인지 가짜인지를 구분한다. 둘은 서로 경쟁하며 함께 학습한다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>위조지폐범(생성자)과 경찰(판별자). 서로를 이기려다 둘 다 실력이 는다.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>생성자는 VAE의 디코더와 비슷하고, 판별자가 하는 일은 이진 분류다.</p></div>
+</div>
+</section>
+<!-- ═══════════ 03 내쉬 균형 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">03</span><h2>학습의 종착지 — 내쉬 균형</h2></div>
+<p>그럼 GAN의 학습 과정을 더 자세히 알아보겠습니다.</p>
+<p>위에서 생성자와 판별자가 서로 경쟁하며 학습해서, <strong>진짜와 가짜를 구분하기 어려운 수준</strong>으로 데이터를 생성한다고 말했죠? 이 상태를 <strong>내쉬 균형(Nash equilibrium)</strong>이라고 합니다.</p>
+<p>아… 용어가 어렵습니다. 하지만 어려운 걸 어렵지 않게, 누구나 이해 가능한 수준으로 이해시키는 것이 저 yeongjinjoo의 강점. 설명 들어가겠습니다.</p>
+<p><strong>생성자를 딸, 판별자를 엄마</strong>라고 가정해 봅시다. 딸아이가 남자친구와 외박을 하고 싶은데, 솔직하게 말하면 허락을 안 해 줄 것 같아 거짓말을 하기로 마음먹었다고 해 보죠. <span style="color:var(--sub);font-size:14.5px">(어디까지나 가정입니다…!)</span></p>
+<p>딸이 잔머리를 굴려 그럴듯한 상황과 핑계를 만들어 엄마에게 갑니다. 하지만 엄마도 왕년에 <strong>엄마의 엄마</strong>에게 해 본 전적이 있어, 우리 딸의 속임수를 이미 다 알고 있습니다. 그렇게 첫 시도가 막힙니다.</p>
+<p>시간이 흐릅니다. 딸은 이 방법 저 방법 써 보면서 속임수와 사전 준비가 점점 교묘해지고, 대응 매뉴얼까지 체계적으로 갖춰 놓습니다. 그러면 아무리 왕년에 좀 날아다니신 엄마라도, 딸이 진짜 친구들이랑 밤을 보내는 건지 남자친구랑 보내는 건지 <strong>헷갈리기 시작합니다.</strong></p>
+<p>더 시간이 흘러, 딸의 전략이 청산유수가 됩니다. 이제 엄마는 딸의 말이 진짜인지 가짜인지 <strong>구분할 수가 없습니다.</strong> 이때 엄마의 정확도는 <strong>50 대 50, 즉 반반</strong>이 됩니다.</p>
+<p>이 상태를 GAN에서는 <strong>내쉬 균형</strong>이라고 부릅니다. 생성자가 너무 진짜 같이 데이터를 생성해서, <strong>판별자가 더 이상 판별하는 게 의미가 없어지는 순간</strong>인 거죠.</p>
+<table class="tbl">
+<tr><th>생성자</th><td>판별자를 <strong>완벽히 속일 수 있는</strong> 데이터를 생성한다 <span style="color:#c2410c;font-weight:700">← GAN의 궁극적 목표</span></td></tr>
+<tr><th>판별자</th><td>실제 데이터를 <strong>0.5의 확률로</strong> 판별한다</td></tr>
+</table>
+<figure>
+<svg aria-label="학습 시간이 지날수록 판별자의 정확도가 처음의 높은 값에서 점점 내려와 50퍼센트 선에 수렴하는 그래프" role="img" viewbox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+<text fill="var(--ink)" font-size="14.5" font-weight="700" text-anchor="middle" x="350" y="26">판별자의 정확도는 어디로 가는가</text>
+<!-- 축 -->
+<line stroke="var(--sub)" stroke-width="1.6" x1="70" x2="70" y1="60" y2="212"></line>
+<line stroke="var(--sub)" stroke-width="1.6" x1="70" x2="646" y1="212" y2="212"></line>
+<text fill="var(--sub)" font-size="11.5" text-anchor="end" x="60" y="66">100%</text>
+<text fill="#c2410c" font-size="11.5" font-weight="700" text-anchor="end" x="60" y="141">50%</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="end" x="60" y="216">0%</text>
+<!-- 50% 기준선 -->
+<line stroke="#c2410c" stroke-dasharray="7 5" stroke-width="1.6" x1="70" x2="646" y1="136" y2="136"></line>
+<!-- 곡선 -->
+<path d="M70 78 C150 70 190 96 240 92 C300 88 330 118 380 122 C440 127 470 132 520 134 C570 136 610 136 640 136" fill="none" stroke="var(--accent)" stroke-width="2.6"></path>
+<circle cx="640" cy="136" fill="var(--accent)" r="5.5"></circle>
+<!-- 라벨 -->
+<text fill="var(--accent-dark)" font-size="12" font-weight="700" x="130" y="60">처음엔 잘 잡아낸다</text>
+<text fill="var(--sub)" font-size="12" x="300" y="98">생성자가 정교해질수록…</text>
+<text fill="#c2410c" font-size="12.5" font-weight="700" text-anchor="end" x="640" y="118">내쉬 균형 — 반반</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="358" y="240">학습 시간 →</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="350" y="266">0%로 떨어지는 게 아니라, 50%에서 멈춥니다. 이유는 바로 아래에 있어요.</text>
+</svg>
+<figcaption>그림 2. 엄마의 촉이 무뎌지는 게 아닙니다. 딸의 실력이 엄마의 촉을 따라잡은 거예요.</figcaption>
+</figure>
+<p>그럼 여기서 한 가지 의문이 들 수 있습니다.</p>
+<div class="recap"><strong>"생성자가 판별자를 완전히 속이게 학습하는 것이 GAN의 목적이면, 판별자의 정확도는 50%가 아니라 0%인 거 아닌가요?"</strong></div>
+<p>아주 좋은 발상입니다. 답을 드릴게요.</p>
+<p>판별자가 더 이상 진짜인지 가짜인지 <strong>모르는</strong> 수준까지 학습이 진행되면, 판별자는 <strong>찍기</strong>에 들어갑니다. 마치 여러분이 시험에서 O/X를 고를 때 답을 모르겠으면 둘 중 하나를 찍잖아요.</p>
+<p>이때 여러분은 속으로 <strong>"확률 50%"</strong>라고 생각하지, <strong>"찍었으니 0%"</strong>라고 생각하지 않죠. 판별자도 똑같습니다. 0%는 <strong>거꾸로 다 맞히고 있다</strong>는 뜻이라 오히려 실력이 있는 상태예요. 진짜 아무것도 모르는 상태는 <strong>동전 던지기, 50%</strong>입니다.</p>
+<button aria-controls="sum3" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum3',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum3">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>생성자가 판별자를 완벽히 속이고, 판별자는 실제 데이터를 0.5의 확률로만 판별하게 되는 상태를 내쉬 균형이라고 한다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>딸의 외박 핑계가 청산유수가 되어, 엄마가 진짜인지 가짜인지 반반으로밖에 못 찍는 순간.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>0%가 아니라 50%인 이유 — 모르면 찍고, 찍으면 확률은 반반이기 때문.</p></div>
+</div>
+</section>
+<!-- ═══════════ 04 a~d 그래프 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">04</span><h2>그림 네 컷으로 보는 내쉬 균형</h2></div>
+
+<p>보실 것은 딱 세 가지입니다.</p>
+<table class="tbl">
+<tr><th>⚪ 동그라미</th><td><strong>실제 데이터</strong>가 어디에 얼마나 몰려 있는지</td></tr>
+<tr><th><span style="color:#c2410c">빨간 곡선</span></th><td><strong>생성자</strong>가 만들어 내는 데이터의 분포</td></tr>
+<tr><th><span style="color:var(--accent-dark)">파란 곡선</span></th><td><strong>판별자</strong>의 판단 — 위로 솟으면 "진짜 같다", 아래로 내려가면 "가짜 같다"</td></tr>
+</table>
+<figure>
+<svg aria-label="a부터 d까지 네 단계에 걸쳐 생성자의 분포가 실제 데이터의 분포에 점점 가까워지고, 판별자의 곡선은 요동치다가 마지막에 완전히 평평한 직선이 되는 과정을 나타낸 그림" role="img" viewbox="0 0 700 470" xmlns="http://www.w3.org/2000/svg">
+<text fill="var(--ink)" font-size="14.5" font-weight="700" text-anchor="middle" x="350" y="24">시간이 흐를수록 빨강은 겹쳐 가고, 파랑은 평평해진다</text>
+<!-- 범례 -->
+<circle cx="196" cy="44" fill="none" r="4.5" stroke="var(--ink)" stroke-width="1.6"></circle>
+<text fill="var(--sub)" font-size="11.5" x="208" y="49">실제 데이터</text>
+<line stroke="#c2410c" stroke-width="2.4" x1="292" x2="320" y1="44" y2="44"></line>
+<text fill="var(--sub)" font-size="11.5" x="326" y="49">생성자</text>
+<line stroke="var(--accent)" stroke-width="2.4" x1="392" x2="420" y1="44" y2="44"></line>
+<text fill="var(--sub)" font-size="11.5" x="426" y="49">판별자</text>
+<!-- (a) -->
+<text fill="var(--ink)" font-size="13" font-weight="700" x="34" y="118">(a)</text>
+<line stroke="#d5dae3" stroke-width="1.3" x1="70" x2="330" y1="140" y2="140"></line>
+<path d="M70 132 C96 96 122 150 148 112 C174 78 200 138 226 104 C252 76 278 128 304 100 C316 90 324 96 330 92" fill="none" stroke="var(--accent)" stroke-width="2.2"></path>
+<path d="M70 136 C110 134 150 124 190 116 C230 108 270 112 330 126" fill="none" stroke="#c2410c" stroke-width="2.4"></path>
+<circle cx="88" cy="136" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="112" cy="133" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="150" cy="127" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="196" cy="118" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="236" cy="112" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="278" cy="115" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<text fill="var(--accent-dark)" font-size="12" font-weight="700" x="352" y="112">판별자도 확신이 없어</text>
+<text fill="var(--accent-dark)" font-size="12" font-weight="700" x="352" y="130">분포가 흔들립니다</text>
+<text fill="#c2410c" font-size="12" x="352" y="150">생성자는 실제와 한참 다릅니다</text>
+<!-- (b) -->
+<text fill="var(--ink)" font-size="13" font-weight="700" x="34" y="222">(b)</text>
+<line stroke="#d5dae3" stroke-width="1.3" x1="70" x2="330" y1="244" y2="244"></line>
+<path d="M70 232 C120 230 150 208 200 204 C250 200 290 224 330 234" fill="none" stroke="var(--accent)" stroke-width="2.2"></path>
+<path d="M70 240 C120 238 150 200 200 196 C250 192 290 226 330 238" fill="none" stroke="#c2410c" stroke-width="2.4"></path>
+<circle cx="96" cy="238" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="128" cy="228" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="164" cy="210" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="206" cy="200" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="246" cy="208" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="286" cy="228" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<text fill="var(--sub)" font-size="12" x="352" y="216">판별자가 매끈해졌습니다.</text>
+<text fill="var(--sub)" font-size="12" x="352" y="236">이제 제대로 잡아내기 시작해요.</text>
+<!-- (c) -->
+<text fill="var(--ink)" font-size="13" font-weight="700" x="34" y="326">(c)</text>
+<line stroke="#d5dae3" stroke-width="1.3" x1="70" x2="330" y1="348" y2="348"></line>
+<path d="M70 336 C120 334 154 318 200 314 C250 310 292 330 330 342" fill="none" stroke="var(--accent)" stroke-width="2.2"></path>
+<path d="M70 344 C118 342 156 302 200 300 C248 298 292 330 330 342" fill="none" stroke="#c2410c" stroke-width="2.4"></path>
+<circle cx="100" cy="343" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="136" cy="330" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="172" cy="310" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="208" cy="302" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="248" cy="312" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="288" cy="332" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<text fill="var(--sub)" font-size="12" x="352" y="320">빨강이 동그라미와</text>
+<text fill="var(--sub)" font-size="12" x="352" y="340">거의 겹쳐 갑니다.</text>
+<!-- (d) -->
+<text fill="var(--ink)" font-size="13" font-weight="700" x="34" y="430">(d)</text>
+<line stroke="#d5dae3" stroke-width="1.3" x1="70" x2="330" y1="452" y2="452"></line>
+<line stroke="var(--accent)" stroke-width="2.6" x1="70" x2="330" y1="418" y2="418"></line>
+<path d="M70 448 C118 446 156 402 200 400 C248 398 292 434 330 448" fill="none" stroke="#c2410c" stroke-width="2.4"></path>
+<circle cx="100" cy="447" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="136" cy="434" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="172" cy="410" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="208" cy="401" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="248" cy="412" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="288" cy="436" fill="none" r="4" stroke="var(--ink)" stroke-width="1.5"></circle>
+<text fill="#c2410c" font-size="12" font-weight="700" x="352" y="410">빨강이 동그라미와 완전히 일치</text>
+<text fill="var(--accent-dark)" font-size="12" font-weight="700" x="352" y="430">파랑은 그냥 일직선 — 내쉬 균형</text>
+<text fill="var(--sub)" font-size="12" x="352" y="450">더 이상 판단의 의미가 없습니다</text>
+<!-- 시간 화살표 -->
+<line stroke="var(--sub)" stroke-width="1.4" x1="18" x2="18" y1="90" y2="452"></line>
+<path d="M14 444 L18 456 L22 444" fill="none" stroke="var(--sub)" stroke-width="1.4"></path>
+<text fill="var(--sub)" font-size="11" text-anchor="middle" x="18" y="80">시간</text>
+</svg>
+<figcaption>그림 3. (a)에서는 판별자마저 갈피를 못 잡아 곡선이 요동칩니다. (d)에서 파란 선이 그냥 <strong>일직선</strong>이 된 게 오늘의 하이라이트예요.</figcaption>
+</figure>
+<p>첫 번째 <strong>(a)</strong>부터 보시면, 판별자도 판단이 흔들리고 생성자의 그래프도 원본 데이터와 유사하지 않다는 것을 볼 수 있습니다.</p>
+<p>시간이 점점 흘러 <strong>(c)</strong>를 보시면 생성자는 원본 데이터 그래프와 비슷해지고, <strong>(d)</strong>에서는 완전히 일치하게 됩니다.</p>
+<p>이때 (d)의 판별자 그래프를 보시면 <strong>그냥 일직선</strong>이죠? 이건 <strong>더 이상 판단의 의미가 없다</strong>, 즉 확률이 50%인 <strong>내쉬 균형</strong>에 이르렀음을 알려 줍니다. 정말 간단하죠?</p>
+<button aria-controls="sum4" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum4',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum4">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>(a)에서 (d)로 갈수록 생성자의 분포는 실제 데이터와 겹쳐 가고, 판별자의 곡선은 평평한 직선이 된다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>파란 선이 일직선 = 엄마가 더 이상 캐물을 이유가 없어진 상태.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>빨강이 동그라미와 겹치는 순간이 곧 파랑이 평평해지는 순간이다.</p></div>
+</div>
+</section>
+<!-- ═══════════ 05 학습 5단계 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">05</span><h2>GAN의 학습 단계, 딱 다섯 개</h2></div>
+<p>그럼 GAN의 학습 단계에 대해 알아보겠습니다.</p>
+<figure>
+<svg aria-label="랜덤 노이즈 생성, 가짜 데이터 생성, 진짜와 가짜 데이터 입력, 판별자 학습, 생성자 학습의 다섯 단계가 순서대로 이어지고 다시 처음으로 돌아가는 순환 그림" role="img" viewbox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="s1" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="3.2"><path d="M0,0 L7,3.2 L0,6.4 z" fill="var(--accent)"></path></marker></defs>
+<text fill="var(--ink)" font-size="14.5" font-weight="700" text-anchor="middle" x="350" y="26">한 바퀴 돌면 둘 다 조금씩 강해집니다</text>
+<g>
+<circle cx="86" cy="106" fill="var(--accent-soft)" r="30" stroke="var(--accent)" stroke-width="2"></circle>
+<text fill="var(--accent-dark)" font-size="17" font-weight="700" text-anchor="middle" x="86" y="112">1</text>
+<text fill="var(--ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="86" y="158">랜덤 노이즈</text>
+<text fill="var(--ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="86" y="176">생성</text>
+</g>
+<g>
+<circle cx="218" cy="106" fill="#fff5f0" r="30" stroke="#c2410c" stroke-width="2"></circle>
+<text fill="#c2410c" font-size="17" font-weight="700" text-anchor="middle" x="218" y="112">2</text>
+<text fill="var(--ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="218" y="158">가짜 데이터</text>
+<text fill="var(--ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="218" y="176">생성</text>
+<text fill="#c2410c" font-size="11.5" text-anchor="middle" x="218" y="196">생성자</text>
+</g>
+<g>
+<circle cx="350" cy="106" fill="var(--accent-soft)" r="30" stroke="var(--accent)" stroke-width="2"></circle>
+<text fill="var(--accent-dark)" font-size="17" font-weight="700" text-anchor="middle" x="350" y="112">3</text>
+<text fill="var(--ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="350" y="158">진짜·가짜</text>
+<text fill="var(--ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="350" y="176">함께 입력</text>
+<text fill="var(--accent-dark)" font-size="11.5" text-anchor="middle" x="350" y="196">판별자</text>
+</g>
+<g>
+<circle cx="482" cy="106" fill="var(--accent-soft)" r="30" stroke="var(--accent)" stroke-width="2"></circle>
+<text fill="var(--accent-dark)" font-size="17" font-weight="700" text-anchor="middle" x="482" y="112">4</text>
+<text fill="var(--ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="482" y="158">판별자</text>
+<text fill="var(--ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="482" y="176">학습</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="482" y="196">먼저</text>
+</g>
+<g>
+<circle cx="614" cy="106" fill="#fff5f0" r="30" stroke="#c2410c" stroke-width="2"></circle>
+<text fill="#c2410c" font-size="17" font-weight="700" text-anchor="middle" x="614" y="112">5</text>
+<text fill="var(--ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="614" y="158">생성자</text>
+<text fill="var(--ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="614" y="176">학습</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="614" y="196">그다음</text>
+</g>
+<line marker-end="url(#s1)" stroke="var(--accent)" stroke-width="2" x1="120" x2="182" y1="106" y2="106"></line>
+<line marker-end="url(#s1)" stroke="var(--accent)" stroke-width="2" x1="252" x2="314" y1="106" y2="106"></line>
+<line marker-end="url(#s1)" stroke="var(--accent)" stroke-width="2" x1="384" x2="446" y1="106" y2="106"></line>
+<line marker-end="url(#s1)" stroke="var(--accent)" stroke-width="2" x1="516" x2="578" y1="106" y2="106"></line>
+<path d="M614 68 L614 50 L86 50 L86 72" fill="none" marker-end="url(#s1)" stroke="var(--accent)" stroke-dasharray="6 4" stroke-width="2"></path>
+<text fill="var(--accent-dark)" font-size="11.5" font-weight="700" text-anchor="middle" x="350" y="44">다시 1단계로 — 수만 번 반복</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="350" y="238">순서가 중요합니다. 판별자가 먼저 배우고, 그 결과를 보고 생성자가 배웁니다.</text>
+</svg>
+<figcaption>그림 4. 경찰이 먼저 감별법을 익히고, 위조지폐범이 그 감별법을 뚫는 순서라고 보시면 됩니다.</figcaption>
+</figure>
+<p><strong>1단계, 랜덤 노이즈를 생성합니다.</strong></p>
+<p>왜 하필 랜덤 노이즈일까요? <strong>랜덤 노이즈가 없으면 생성자가 계속해서 같은 데이터만 생성하기 때문</strong>입니다.</p>
+<p>우리의 반복되는 매일을 돌이켜 보면, <strong>하루라도 똑같았던 날은 없습니다.</strong> 물론 출근하고 퇴근하고 집에 와서 저녁 먹고 씻고 자고, 이런 큰 틀은 반복되죠.</p>
+<p>그런데 그 반복되는 일상 속에서 어떤 날은 비가 오고, 어떤 날은 기쁜 소식이, 어떤 날은 슬픈 소식이 오고, 어떤 날은 컨디션이 좋고 어떤 날은 더 피곤하고. 반복되는 일상이지만 <strong>사실 단 하루도 똑같았던 날은 없었습니다.</strong></p>
+<p>이처럼 생성자가 만드는 데이터를 계속 새롭고 다르게 변형시키기 위해 노이즈를 넣어 줍니다. 그리고 이 노이즈마저도 <strong>학습되어 버릴 수 있기 때문에</strong> 랜덤으로 줍니다.</p>
+<div class="deep"><span class="deep-label">💡 조금 더 깊이</span>이 랜덤 노이즈 벡터는 아무 숫자나 막 뽑는 게 아니라 <strong>정규 분포를 따릅니다.</strong> 6편에서 본 그 종 모양 곡선이요. 가운데 근처 값이 자주 나오고 양 끝은 드물게 나오는, 그 규칙 있는 무작위입니다.</div>
+<p><strong>2단계, 가짜 데이터를 생성합니다.</strong> 이건 위에서 많이 설명했죠. 생성자는 진짜 데이터와 유사한 가짜 데이터를 만드는 역할을 수행합니다. 그래서 여기서 가짜 데이터가 나옵니다.</p>
+<p><strong>3단계, 생성자가 만든 가짜 데이터와 실제 진짜 데이터를 판별자에게 입력합니다.</strong></p>
+<p><strong>4단계, 판별자가 먼저 학습합니다.</strong> 두 종류의 데이터를 판단하고, 그 결과에 따라 피드백을 받아 학습을 수행해요.</p>
+<p><strong>5단계, 판별자의 결과를 보고 생성자도 피드백을 통해 학습을 수행합니다.</strong> 여기까지가 한 바퀴입니다.</p>
+<button aria-controls="sum5" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum5',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum5">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>랜덤 노이즈 생성 → 가짜 데이터 생성 → 진짜·가짜 함께 입력 → 판별자 학습 → 생성자 학습. 이 다섯 단계를 반복한다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>랜덤 노이즈는 "단 하루도 똑같지 않았던 우리의 일상". 큰 틀은 같아도 매일이 조금씩 다르다.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>노이즈가 없으면 생성자는 같은 것만 만든다. 그리고 노이즈마저 학습될 수 있어 매번 랜덤으로 준다.</p></div>
+</div>
+</section>
+<!-- ═══════════ 06 각자 어떻게 배우나 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">06</span><h2>판별자와 생성자는 각각 어떻게 배우나</h2></div>
+<p>그럼 <strong>판별자는 어떻게 학습할까요?</strong> 간단합니다.</p>
+<p>진짜와 가짜를 <strong>1대 1로 섞어</strong> 두고, <strong>진짜 데이터에는 1, 가짜 데이터에는 0</strong>을 출력하도록 학습합니다. 이렇게 미리 붙여 둔 답이 <strong>정답 레이블</strong>이에요.</p>
+<p>그럼 <strong>생성자는요?</strong> 여기가 오늘 글에서 가장 재미있는 부분입니다.</p>
+<p>생성자가 만든 <strong>가짜 데이터의 정답을 1(진짜)인 것으로 간주하고</strong> 학습합니다. 뻔뻔하죠? 자기가 만든 위조지폐를 놓고 <strong>"이건 진짜다"</strong>라고 우기면서 배우는 겁니다.</p>
+<p>그러면 생성자는 <strong>판별자가 1이라고 답할 만한 방향</strong>으로 조금씩 수정됩니다. 즉 <strong>판별자를 속이는 방향</strong>으로 학습이 진행돼요. 같은 데이터에 붙는 정답이 판별자 차례에는 0, 생성자 차례에는 1. 이 <strong>한 끗 차이</strong>가 GAN을 굴러가게 만듭니다.</p>
+<figure>
+<svg aria-label="판별자를 학습시킬 때는 가짜 데이터에 정답 0을 붙이고, 생성자를 학습시킬 때는 같은 가짜 데이터에 정답 1을 붙인다는 것을 나란히 비교한 그림" role="img" viewbox="0 0 700 330" xmlns="http://www.w3.org/2000/svg">
+<text fill="var(--ink)" font-size="14.5" font-weight="700" text-anchor="middle" x="350" y="26">같은 가짜 데이터, 붙이는 정답이 다르다</text>
+<!-- 왼쪽: 판별자 학습 -->
+<rect fill="#ffffff" height="238" rx="12" stroke="var(--accent-border)" stroke-width="2" width="326" x="18" y="44"></rect>
+<text fill="var(--accent-dark)" font-size="13.5" font-weight="700" text-anchor="middle" x="181" y="70">판별자를 학습시킬 때</text>
+<rect fill="#eaf6ef" height="48" rx="9" stroke="#2f7d55" stroke-width="1.8" width="120" x="46" y="90"></rect>
+<text fill="#1a6b43" font-size="12.5" font-weight="700" text-anchor="middle" x="106" y="120">진짜 데이터</text>
+<rect fill="#ffffff" height="48" rx="9" stroke="#2f7d55" stroke-width="1.8" width="120" x="196" y="90"></rect>
+<text fill="#1a6b43" font-size="19" font-weight="700" text-anchor="middle" x="256" y="121">1</text>
+<rect fill="#fff5f0" height="48" rx="9" stroke="#c2410c" stroke-dasharray="6 4" stroke-width="1.8" width="120" x="46" y="152"></rect>
+<text fill="#c2410c" font-size="12.5" font-weight="700" text-anchor="middle" x="106" y="182">가짜 데이터</text>
+<rect fill="#ffffff" height="48" rx="9" stroke="#c2410c" stroke-width="1.8" width="120" x="196" y="152"></rect>
+<text fill="#c2410c" font-size="19" font-weight="700" text-anchor="middle" x="256" y="183">0</text>
+<text fill="var(--sub)" font-size="12" text-anchor="middle" x="181" y="228">진짜와 가짜를 5 대 5로 섞어서 입력</text>
+<text fill="var(--accent-dark)" font-size="12.5" font-weight="700" text-anchor="middle" x="181" y="252">"잘 구분하게 되자"</text>
+<text fill="var(--sub)" font-size="12" text-anchor="middle" x="181" y="272">= 경찰의 감별 훈련</text>
+<!-- 오른쪽: 생성자 학습 -->
+<rect fill="#fffdf7" height="238" rx="12" stroke="var(--amber-border)" stroke-width="2" width="326" x="356" y="44"></rect>
+<text fill="#8a6b28" font-size="13.5" font-weight="700" text-anchor="middle" x="519" y="70">생성자를 학습시킬 때</text>
+<rect fill="#fff5f0" height="48" rx="9" stroke="#c2410c" stroke-dasharray="6 4" stroke-width="1.8" width="120" x="384" y="121"></rect>
+<text fill="#c2410c" font-size="12.5" font-weight="700" text-anchor="middle" x="444" y="151">가짜 데이터</text>
+<rect fill="#ffffff" height="48" rx="9" stroke="#2f7d55" stroke-width="2.4" width="120" x="534" y="121"></rect>
+<text fill="#1a6b43" font-size="19" font-weight="700" text-anchor="middle" x="594" y="152">1</text>
+<text fill="#c2410c" font-size="11.5" font-weight="700" text-anchor="middle" x="594" y="190">← 정답을 1이라고 우기기</text>
+<text fill="var(--sub)" font-size="12" text-anchor="middle" x="519" y="228">같은 데이터인데 정답만 바꿔 붙임</text>
+<text fill="#8a6b28" font-size="12.5" font-weight="700" text-anchor="middle" x="519" y="252">"진짜로 보이게 되자"</text>
+<text fill="var(--sub)" font-size="12" text-anchor="middle" x="519" y="272">= 위조지폐범의 기술 연마</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="350" y="312">목표가 정반대라서, 하나가 잘하면 다른 하나는 반드시 더 잘해야 합니다.</text>
+</svg>
+<figcaption>그림 5. 왼쪽에서는 0, 오른쪽에서는 1. 정답표 한 칸이 뒤집히는 것만으로 두 신경망의 목표가 정반대가 됩니다.</figcaption>
+</figure>
+<p>이 방법을 반복해서 생성자는 판별자를 완벽히 속일 수 있도록 학습하고, 판별자는 정확도가 떨어져 동전 던지기처럼 거의 찍어야 되는 수준인 50%가 됩니다. 이때를 우린 뭐라고 부르기로 했죠? <strong>내쉬 균형</strong>입니다.</p>
+<button aria-controls="sum6" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum6',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum6">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>판별자는 진짜와 가짜를 5 대 5로 섞어 진짜에는 1, 가짜에는 0을 출력하도록 학습한다. 생성자는 자기가 만든 가짜 데이터의 정답이 1인 것으로 간주하고 학습한다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>경찰은 감별 훈련을, 위조지폐범은 "이건 진짜다"라고 우기며 기술 연마를.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>같은 가짜 데이터에 붙는 정답이 0이냐 1이냐 — 이 한 끗이 두 신경망의 목표를 정반대로 만든다.</p></div>
+</div>
+</section>
+<!-- ═══════════ 07 손실 함수 (선택) ═══════════ -->
+<section class="card optional">
+<div class="sec-head"><span class="sec-num">07</span><h2>손실 함수 — 여기는 건너뛰셔도 됩니다</h2></div>
+<p class="skip">⏭ 이 섹션은 통째로 건너뛰셔도 글이 완결됩니다. 08번으로 바로 가세요.</p>
+<p>그다음으로 손실 함수가 나오는데, 이 부분은 넘어가셔도 무방합니다. 전공자도 아니고, 제 블로그는 AI를 간단하게 배우는 <strong>취미반</strong>이거든요. 수학·문자·영어가 나오면 글이 안 읽힙니다.</p>
+<p>그리고 무엇보다 <strong>손실 함수의 내용은 위에서 이미 다 설명했습니다.</strong> 여기는 그걸 수학으로 옮겨 적은 것뿐이에요. 그래도 궁금하신 분들을 위해 짧게 풀어 보겠습니다.</p>
+<p>손실 함수는 크게 <strong>두 개의 부분</strong>으로 이루어져 있습니다. 이미 눈치채셨겠지만, <strong>생성자 부분과 판별자 부분</strong>입니다.</p>
+<div class="eq">min<sub style="font-size:12px">G</sub>   max<sub style="font-size:12px">D</sub>   V(D, G)<br/><span style="font-size:13.5px;font-weight:400;color:var(--sub)">생성자는 최소로, 판별자는 최대로</span></div>
+<p><strong>생성자(Generator)</strong>는 판별자의 판단력, 즉 정확도를 최대한 떨어뜨리는 것이 목적이기 때문에 값이 <strong>최소</strong>가 되도록 해야 합니다. 그래서 <strong>min 밑에 G</strong>가 있죠.</p>
+<p>반대로 <strong>판별자(Discriminator)</strong>는 생성자의 야바위에 속지 않고 정답을 족족 뽑아내는 정확도가 높아야겠죠? 그래서 <strong>max 밑에 D</strong>가 있습니다.</p>
+<figure>
+<svg aria-label="GAN의 손실 함수가 실제 데이터에 대한 판별 결과 항과 가짜 데이터에 대한 판별 결과 항 두 부분으로 나뉘고, 판별자는 전체를 최대화하고 생성자는 최소화하려 한다는 것을 나타낸 그림" role="img" viewbox="0 0 700 250" xmlns="http://www.w3.org/2000/svg">
+<text fill="var(--ink)" font-size="14.5" font-weight="700" text-anchor="middle" x="350" y="26">식은 두 덩어리로 잘립니다</text>
+<rect fill="#eaf6ef" height="104" rx="12" stroke="#2f7d55" stroke-width="2" width="316" x="24" y="52"></rect>
+<text fill="#1a6b43" font-size="13" font-weight="700" text-anchor="middle" x="182" y="80">① 진짜 데이터를 봤을 때</text>
+<text fill="var(--ink)" font-size="14" font-weight="700" text-anchor="middle" x="182" y="108">log D(x)</text>
+<text fill="#1a6b43" font-size="12" text-anchor="middle" x="182" y="134">판별자가 1이라고 답하면 값이 커진다</text>
+<text fill="var(--sub)" font-size="20" font-weight="700" text-anchor="middle" x="352" y="110">+</text>
+<rect fill="#fff5f0" height="104" rx="12" stroke="#c2410c" stroke-width="2" width="316" x="364" y="52"></rect>
+<text fill="#c2410c" font-size="13" font-weight="700" text-anchor="middle" x="522" y="80">② 가짜 데이터를 봤을 때</text>
+<text fill="var(--ink)" font-size="14" font-weight="700" text-anchor="middle" x="522" y="108">log (1 − D(G(z)))</text>
+<text fill="#c2410c" font-size="12" text-anchor="middle" x="522" y="134">판별자가 0이라고 답하면 값이 커진다</text>
+<rect fill="var(--accent-soft)" height="52" rx="10" stroke="var(--accent)" stroke-width="1.8" width="316" x="24" y="176"></rect>
+<text fill="var(--accent-dark)" font-size="13" font-weight="700" text-anchor="middle" x="182" y="199">판별자 D → 이 값을 최대로</text>
+<text fill="var(--sub)" font-size="12" text-anchor="middle" x="182" y="218">둘 다 잘 맞히면 전체가 커진다</text>
+<rect fill="#fff5f0" height="52" rx="10" stroke="#c2410c" stroke-width="1.8" width="316" x="364" y="176"></rect>
+<text fill="#c2410c" font-size="13" font-weight="700" text-anchor="middle" x="522" y="199">생성자 G → 이 값을 최소로</text>
+<text fill="var(--sub)" font-size="12" text-anchor="middle" x="522" y="218">②를 무너뜨리는 것이 생성자가 할 수 있는 일</text>
+</svg>
+<figcaption>그림 6. 생성자가 손댈 수 있는 건 오른쪽 ②뿐입니다. 왼쪽 ①은 진짜 데이터라 생성자가 개입할 수 없어요.</figcaption>
+</figure>
+<p>이를 바탕으로 <strong>생성자는 V(D,G)가 최소가 되도록, 판별자는 V(D,G)가 최대가 되도록</strong> 하는 것이 목표이고, 이를 수학적으로 나타낸 식이 손실 함수입니다.</p>
+<div class="deep"><span class="deep-label">💡 기호 읽는 법</span><strong>z</strong>는 랜덤 노이즈 벡터, <strong>G(z)</strong>는 생성자가 그 노이즈로 만들어 낸 가짜 데이터입니다. <strong>D(x)</strong>는 판별자가 데이터 x를 보고 매긴 <strong>"진짜일 확률"</strong>이고요. 그래서 <strong>D(G(z))</strong>는 "가짜 데이터를 진짜라고 믿은 정도"가 됩니다. 이 값이 1에 가까워지면 생성자가 이긴 거예요.</div>
+</section>
+<!-- ═══════════ 08 보간·벡터 산술 (선택) ═══════════ -->
+<section class="card optional">
+<div class="sec-head"><span class="sec-num">08</span><h2>보너스 — GAN이 정말 "이해"하고 있다는 증거</h2></div>
+<p class="skip">⏭ 여기도 완전 선택입니다. 몰라도 다음 섹션 이해에 전혀 지장 없어요. 다만 오늘 글에서 가장 신기한 부분이긴 합니다.</p>
+<p>여기서 자연스러운 의문이 하나 생깁니다. GAN이 진짜 같은 걸 만들어 내는 건 알겠는데, <strong>진짜로 뭘 이해한 걸까요, 아니면 그냥 잘 베낀 걸까요?</strong></p>
+<p>이걸 확인하는 방법이 두 가지 있습니다.</p>
+<p><strong>① 보간(interpolation)</strong> — 6편에서 나왔던 그 단어 맞습니다. 웃는 얼굴에서 우는 얼굴로 자연스럽게 넘어가던 그거요.</p>
+<p>GAN에서는 <strong>랜덤 노이즈 벡터 z를 조금씩 바꿔 가며</strong> 이걸 확인합니다. 왼쪽을 보는 얼굴을 만드는 노이즈 벡터와 오른쪽을 보는 얼굴을 만드는 노이즈 벡터, 그 <strong>사이에 있는 벡터</strong>로 이미지를 만들어 보는 거예요.</p>
+<p>그러면 <strong>천천히 회전하는 얼굴</strong>이 나옵니다. 중간 얼굴들을 따로 학습시킨 적이 없는데도요. 이건 GAN이 "얼굴이 돌아간다"는 개념을 어느 정도 붙잡고 있다는 뜻입니다.</p>
+<p><strong>② 벡터 산술 연산</strong> — 이쪽이 더 놀랍습니다. 노이즈 벡터끼리 <strong>더하고 뺄 수</strong> 있어요.</p>
+<figure>
+<svg aria-label="안경 쓴 남자의 벡터에서 안경 안 쓴 남자의 벡터를 빼고 안경 안 쓴 여자의 벡터를 더하면 안경 쓴 여자가 나온다는 벡터 산술 연산을 나타낸 그림" role="img" viewbox="0 0 700 210" xmlns="http://www.w3.org/2000/svg">
+<text fill="var(--ink)" font-size="14.5" font-weight="700" text-anchor="middle" x="350" y="26">숫자 묶음끼리 더하고 뺐을 뿐인데</text>
+<!-- 1 -->
+<rect fill="#ffffff" height="88" rx="10" stroke="var(--accent)" stroke-width="2" width="116" x="20" y="52"></rect>
+<circle cx="78" cy="88" fill="none" r="19" stroke="var(--ink)" stroke-width="1.6"></circle>
+<circle cx="70" cy="84" fill="none" r="7" stroke="var(--accent-dark)" stroke-width="1.8"></circle>
+<circle cx="86" cy="84" fill="none" r="7" stroke="var(--accent-dark)" stroke-width="1.8"></circle>
+<line stroke="var(--accent-dark)" stroke-width="1.8" x1="77" x2="79" y1="84" y2="84"></line>
+<path d="M70 98 q8 6 16 0" fill="none" stroke="var(--ink)" stroke-width="1.5"></path>
+<text fill="var(--ink)" font-size="11.5" font-weight="700" text-anchor="middle" x="78" y="130">안경 쓴 남자</text>
+<text fill="var(--sub)" font-size="22" font-weight="700" text-anchor="middle" x="152" y="100">−</text>
+<!-- 2 -->
+<rect fill="#ffffff" height="88" rx="10" stroke="var(--line)" stroke-width="2" width="116" x="168" y="52"></rect>
+<circle cx="226" cy="88" fill="none" r="19" stroke="var(--ink)" stroke-width="1.6"></circle>
+<circle cx="219" cy="84" fill="var(--ink)" r="1.9"></circle>
+<circle cx="233" cy="84" fill="var(--ink)" r="1.9"></circle>
+<path d="M218 98 q8 6 16 0" fill="none" stroke="var(--ink)" stroke-width="1.5"></path>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="226" y="130">안경 안 쓴 남자</text>
+<text fill="var(--sub)" font-size="22" font-weight="700" text-anchor="middle" x="300" y="100">+</text>
+<!-- 3 -->
+<rect fill="#ffffff" height="88" rx="10" stroke="var(--line)" stroke-width="2" width="116" x="316" y="52"></rect>
+<circle cx="374" cy="88" fill="none" r="19" stroke="var(--ink)" stroke-width="1.6"></circle>
+<path d="M355 84 q6 -22 19 -22 q13 0 19 22" fill="none" stroke="var(--ink)" stroke-width="1.6"></path>
+<circle cx="367" cy="86" fill="var(--ink)" r="1.9"></circle>
+<circle cx="381" cy="86" fill="var(--ink)" r="1.9"></circle>
+<path d="M366 99 q8 6 16 0" fill="none" stroke="var(--ink)" stroke-width="1.5"></path>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="374" y="130">안경 안 쓴 여자</text>
+<text fill="var(--sub)" font-size="22" font-weight="700" text-anchor="middle" x="448" y="100">=</text>
+<!-- 4 -->
+<rect fill="#fff5f0" height="88" rx="10" stroke="#c2410c" stroke-width="2.4" width="116" x="464" y="52"></rect>
+<circle cx="522" cy="88" fill="none" r="19" stroke="var(--ink)" stroke-width="1.6"></circle>
+<path d="M503 82 q6 -22 19 -22 q13 0 19 22" fill="none" stroke="var(--ink)" stroke-width="1.6"></path>
+<circle cx="514" cy="86" fill="none" r="7" stroke="#c2410c" stroke-width="1.8"></circle>
+<circle cx="530" cy="86" fill="none" r="7" stroke="#c2410c" stroke-width="1.8"></circle>
+<line stroke="#c2410c" stroke-width="1.8" x1="521" x2="523" y1="86" y2="86"></line>
+<path d="M514 99 q8 6 16 0" fill="none" stroke="var(--ink)" stroke-width="1.5"></path>
+<text fill="#c2410c" font-size="11.5" font-weight="700" text-anchor="middle" x="522" y="130">안경 쓴 여자</text>
+<text fill="#c2410c" font-size="12" font-weight="700" text-anchor="middle" x="640" y="86">사람이</text>
+<text fill="#c2410c" font-size="12" font-weight="700" text-anchor="middle" x="640" y="104">생각하는</text>
+<text fill="#c2410c" font-size="12" font-weight="700" text-anchor="middle" x="640" y="122">그대로</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="350" y="172">"안경"이라는 개념이 벡터 위의 한 방향으로 자리 잡았다는 뜻입니다.</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="350" y="194">원하는 방향으로 결과를 조작할 수 있다는 가능성이 여기서 확인됐어요.</text>
+</svg>
+<figcaption>그림 7. 이미지를 더한 게 아니라 <strong>노이즈 벡터라는 숫자 묶음</strong>을 더하고 뺀 겁니다. 결과가 사람의 인식과 맞아떨어진다는 게 핵심이에요.</figcaption>
+</figure>
+<p>안경 쓴 남자에서 안경 안 쓴 남자를 빼면 <strong>"안경"만 남습니다.</strong> 거기에 안경 안 쓴 여자를 더하면? <strong>안경 쓴 여자</strong>가 나옵니다.</p>
+<p>단순한 뺄셈과 덧셈인데 결과가 <strong>사람의 인식과 똑같이</strong> 나옵니다. GAN이 데이터를 단순히 베끼는 게 아니라, 그 안의 <strong>의미</strong>를 어느 정도 붙잡고 있다는 증거예요.</p>
+</section>
+<!-- ═══════════ 09 장단점 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">09</span><h2>GAN의 장점과 단점</h2></div>
+<p>GAN의 장단점을 살펴보며 GAN-1을 마무리하겠습니다. 우선 장점부터 보겠습니다.</p>
+<p><strong>① 고품질 데이터 생성이 가능합니다.</strong> 매우 정교하고 현실적인 이미지를 만들어 낼 수 있어요. 방금 08번에서 보신 보간처럼, 학습한 적 없는 중간 지점도 그럴듯하게 채워 냅니다.</p>
+<p><strong>② 활용 영역이 다양합니다.</strong> 생성자에 들어가는 랜덤 노이즈 덕분에 매번 다른 결과가 나오거든요. 이미지를 생성하고, 그 이미지의 <strong>스타일을 변환</strong>하고, 부족한 학습 데이터를 불려 주는 <strong>데이터 증강</strong>까지. 여러 영역에서 쓰입니다.</p>
+<p>반대로 단점을 보겠습니다.</p>
+<p><strong>① 학습 난이도가 매우 높습니다.</strong> GAN은 서로 다른 두 개의 신경망을 적대적으로 학습시킨다고 말했죠. 만약 <strong>한쪽 신경망의 성능이 너무 월등하거나 너무 떨어진다면</strong> 학습이 올바르게 이루어지지 않겠죠?</p>
+<p>축구팀이 연습할 때도 <strong>국가대표와 초등학교 반 대표</strong>가 붙으면 어떨까요? 당연히 상대도 안 되고 연습도 안 되겠죠. 이런 것처럼 두 신경망의 성능 차이가 너무 크면 학습이 이루어지지 않습니다.</p>
+<p><strong>② Mode collapse입니다.</strong> 단어가 어렵습니다. 한국어로 직역하면 <strong>모드 붕괴</strong>. 아… 역시 어렵습니다.</p>
+<p>하지만 단어에 비해 뜻은 쉽습니다. <strong>생성자가 다양한 데이터를 만들지 못하고 비슷한 데이터만 반복해서 만드는 경우</strong>를 말합니다.</p>
+<p>이건 이전에 우리가 다루었던 <strong>과적합</strong>과 비슷하다고 생각하시면 됩니다. 시험 준비를 하는데 <strong>작년 수능 문제만</strong> 연습해서 간다면 올해 수능에서 좋은 성적을 거둘까요? 그렇지 않겠죠. 새로운 유형이나, 같은 유형인데 조금만 변형돼도 그대로 무너집니다.</p>
+<p><strong>③ 객관적인 성능 평가가 어렵습니다.</strong> "이 이미지가 얼마나 진짜 같은가"를 숫자 하나로 딱 잘라 말하기가 어렵거든요.</p>
+<div class="deep"><span class="deep-label">💡 잠깐, 이상하지 않나요?</span>1단계에서 <strong>랜덤 노이즈</strong>를 넣는 이유가 "같은 것만 만들지 않게 하려고"였죠. Mode collapse는 그 장치가 있는데도 <strong>결국 같은 것만 만들게 되는</strong> 상황입니다. 판별자를 확실히 속일 수 있는 답 하나를 찾아내면, 생성자 입장에서는 굳이 다른 걸 시도할 이유가 없어지거든요. 시험에 꼭 나오는 한 문제만 파고드는 것과 같습니다.</div>
+<button aria-controls="sum9" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum9',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum9">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>장점은 고품질 데이터 생성과 다양한 활용 영역. 단점은 매우 높은 학습 난이도, mode collapse, 객관적 성능 평가의 어려움.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>학습 난이도는 국가대표와 초등학교 반 대표의 연습 경기. Mode collapse는 작년 수능 문제만 외워 간 학생.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>두 신경망의 실력이 비슷하게 굴러가야 GAN이 학습된다.</p></div>
+</div>
+</section>
+<!-- ═══════════ 필기 노트 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">노트</span><h2>여기까지, 손으로 정리하면 이렇게</h2></div>
+
+
+
+
+
+</section>
+<!-- ═══════════ 용어 미니사전 ═══════════ -->
+<section class="card dict">
+<div class="sec-head"><span class="sec-num">사전</span><h2>용어 미니사전</h2></div>
+<dl>
+<dt>GAN</dt><dd>서로 다른 두 개의 신경망을 적대적으로 학습시켜, 실제와 구분하기 어려운 데이터를 생성하는 모델</dd>
+<dt>생성자</dt><dd>랜덤 노이즈 벡터를 입력받아 실제와 유사한 데이터를 생성하는 신경망</dd>
+<dt>판별자</dt><dd>데이터를 입력받아 생성자가 만들어낸 데이터인지 실제 데이터인지 구분하는 신경망</dd>
+<dt>적대적 학습</dt><dd>서로 반대되는 목표를 가진 두 신경망이 경쟁하며 함께 성능을 높여 가는 학습 방식</dd>
+<dt>내쉬 균형</dt><dd>생성자가 판별자를 완벽히 속이고, 판별자는 실제 데이터를 0.5의 확률로 판별하게 되는 상태</dd>
+<dt>랜덤 노이즈 벡터</dt><dd>정규 분포를 따르는 무작위 숫자들의 묶음으로, 생성자가 합성 데이터를 만들 때 쓰는 초기값</dd>
+<dt>합성 데이터</dt><dd>생성자가 랜덤 노이즈 벡터를 입력받아 만들어낸 가짜 데이터</dd>
+<dt>정답 레이블</dt><dd>판별자 학습을 위해 실제 데이터에 1, 합성 데이터에 0으로 붙여 둔 정답</dd>
+<dt>Mode collapse</dt><dd>생성자가 다양한 데이터를 만들지 못하고 비슷한 데이터만 반복해서 생성하는 현상</dd>
+<dt>벡터 산술 연산</dt><dd>랜덤 노이즈 벡터끼리의 덧셈·뺄셈 결과가 사람의 인식과 유사하게 나타나는 성질</dd>
+</dl>
+</section>
+<!-- ═══════════ O/X 퀴즈 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">퀴즈</span><h2>오늘 내용, 내 것이 됐을까? O/X 3문제</h2></div>
+<div class="q-item" data-answer="X" data-explain="0%가 아니라 50%입니다. 판별자가 아무것도 구분하지 못하면 찍기에 들어가고, 찍으면 확률은 동전 던지기처럼 반반이 됩니다. 0%는 오히려 거꾸로 다 맞히고 있다는 뜻이에요.">
+<p class="q-text">1. 내쉬 균형에 도달하면 판별자의 정확도는 0%가 된다.</p>
+<button class="q-btn" onclick="answerQuiz(this,'O')">O</button>
+<button class="q-btn" onclick="answerQuiz(this,'X')">X</button>
+<div class="q-feedback"></div>
+</div>
+<div class="q-item" data-answer="O" data-explain="맞습니다. 판별자를 학습시킬 때는 가짜 데이터에 0을 붙이지만, 생성자를 학습시킬 때는 같은 가짜 데이터의 정답을 1로 간주합니다. 그래야 판별자를 속이는 방향으로 학습이 진행돼요.">
+<p class="q-text">2. 생성자를 학습시킬 때는, 생성자가 만든 가짜 데이터의 정답을 1(진짜)인 것으로 간주한다.</p>
+<button class="q-btn" onclick="answerQuiz(this,'O')">O</button>
+<button class="q-btn" onclick="answerQuiz(this,'X')">X</button>
+<div class="q-feedback"></div>
+</div>
+<div class="q-item" data-answer="X" data-explain="반대입니다. 한쪽이 너무 월등하거나 너무 떨어지면 학습이 제대로 이루어지지 않습니다. 국가대표와 초등학교 반 대표가 붙으면 연습이 안 되는 것과 같아요.">
+<p class="q-text">3. 판별자가 생성자보다 압도적으로 뛰어날수록 GAN의 학습이 잘 된다.</p>
+<button class="q-btn" onclick="answerQuiz(this,'O')">O</button>
+<button class="q-btn" onclick="answerQuiz(this,'X')">X</button>
+<div class="q-feedback"></div>
+</div>
+</section>
+<!-- ═══════════ 전체 요약 ═══════════ -->
+<section class="card final-card">
+<button aria-controls="finalSummary" aria-expanded="false" class="sum-btn" data-close="전체 요약 닫기 ▴" data-open="한눈에 보는 전체 요약 ▾" onclick="toggleSummary('finalSummary',this)">한눈에 보는 전체 요약 ▾</button>
+<div class="sum-box final-box" id="finalSummary">
+<div class="sum-item"><span class="sum-label">🎯 한 줄 정리</span><p>GAN은 진짜 같은 걸 만드는 신경망과 그걸 잡아내는 신경망을 붙여 놓고, 서로 이기려다 둘 다 성장하게 만드는 모델이다.</p></div>
+<div class="sum-item"><span class="sum-label">📌 오늘의 핵심 개념</span><p>GAN은 서로 다른 두 신경망을 적대적으로 학습시켜 실제와 구분하기 어려운 데이터를 생성하는 모델입니다. 정답 레이블이 없어 비지도 학습으로 분류돼요. 생성자는 랜덤 노이즈 벡터를 받아 진짜 같은 데이터를 만들고, 판별자는 그것이 진짜인지 가짜인지 구분합니다.</p></div>
+<div class="sum-item"><span class="sum-label">⚙️ 가장 중요한 작동 원리</span><p>학습은 랜덤 노이즈 생성 → 가짜 데이터 생성 → 진짜·가짜 함께 입력 → 판별자 학습 → 생성자 학습의 다섯 단계로 돌아갑니다. 판별자는 진짜와 가짜를 5 대 5로 섞어 진짜에 1, 가짜에 0을 출력하도록 배우고, 생성자는 자기가 만든 가짜의 정답을 1로 간주하고 배웁니다. 이 경쟁이 끝까지 가면 생성자가 판별자를 완벽히 속이고 판별자는 0.5의 확률로만 판별하게 되는데, 이 상태가 내쉬 균형입니다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 비유로 한 번에</span><p>위조지폐범(생성자)은 경찰이 못 알아볼 지폐를 만들고, 경찰(판별자)은 그걸 잡아냅니다. 서로를 이기려다 둘 다 실력이 늘죠. 딸의 외박 핑계가 청산유수가 되어 엄마가 진짜인지 가짜인지 반반으로밖에 못 찍게 되는 순간, 그게 내쉬 균형입니다.</p></div>
+<div class="sum-item"><span class="sum-label">🎓 전공자·관심자용 요약</span>
+<div class="expert">GAN(Generative Adversarial Network, 적대적 생성 신경망)은 2014년 Ian Goodfellow가 제안한 모델로, 서로 다른 두 개의 신경망을 적대적(adversarial)으로 학습시켜 실제와 구분하기 어려운 데이터를 생성합니다. 데이터에 정해진 정답(레이블)이 없으므로 비지도 학습 기반 생성 모델로 분류되며, 두 신경망의 적대적 학습을 통해 원본 데이터의 확률 분포를 추정합니다. 생성자(generator)는 정규 분포를 따르는 랜덤 노이즈 벡터 z를 입력받아 합성 데이터 G(z)를 생성하고, 판별자(discriminator)는 입력된 데이터가 실제 데이터인지 합성 데이터인지를 구분하는 이진 분류를 수행합니다. 학습은 랜덤 노이즈 생성, 합성 데이터 생성, 실제·합성 데이터 입력, 판별자 학습, 생성자 학습의 5단계로 진행되며, 판별자는 실제 데이터와 합성 데이터를 5:5로 섞어 각각 1과 0을 출력하도록, 생성자는 자신이 생성한 합성 데이터의 정답이 1인 것으로 간주하여 판별자를 속이는 방향으로 학습됩니다. 손실 함수는 min<sub>G</sub> max<sub>D</sub> V(D,G) = E<sub>x~p_data(x)</sub>[log D(x)] + E<sub>z~p_z(z)</sub>[log(1 − D(G(z)))]로, 판별자는 이를 최대화하고 생성자는 최소화합니다. 학습 목표는 두 신경망이 내쉬 균형(Nash equilibrium)에 도달하는 것으로, 생성자가 판별자를 완벽히 속이고 판별자가 실제 데이터를 0.5의 확률로 판별하는 상태입니다. 랜덤 노이즈 벡터의 보간(interpolation)과 벡터 산술 연산이 사람의 인식과 유사한 결과를 보인다는 점에서 GAN이 데이터를 잘 이해하고 있음이 확인됩니다. 고품질 데이터 생성과 폭넓은 활용 영역이 장점이나, 매우 높은 학습 난이도, mode collapse, 객관적 성능 평가의 어려움이 한계로 지적됩니다.</div>
+</div>
+<div class="sum-item"><span class="sum-label">👉 다음 편 예고</span><p>다음 편은 <strong>GAN-2</strong>입니다. 오늘 배운 기본 GAN에서 뻗어 나온 파생 모델들과, 실제 활용 사례를 다룹니다. 오늘 나온 비유 중 가장 와닿은 것 하나만 댓글로 남겨 주세요. 다음 글이 더 쉬워집니다 :)</p></div>
+</div>
+</section>
+<footer><a href="https://blog.naver.com/study_611/224390733752">네이버 원문 읽기</a> · <a id="lesson-index" href="index.html">전체 수업 목차로 돌아가기</a><br>
+    이 글은 수업 내용을 제 필기 노트로 다시 정리해 재구성한 학습 노트입니다.<br/>
+    ⓒ yeongjinjoo · AI 쉽게 알기 시리즈
+  </footer>
+</div>
+
+<script>
+// 요약 박스 열고 닫기: 버튼이 가리키는 id의 박스만 토글
+function toggleSummary(id, btn){
+  var box = document.getElementById(id);
+  var opened = box.classList.toggle('open');
+  btn.textContent = opened ? btn.dataset.close : btn.dataset.open;
+  btn.setAttribute('aria-expanded', opened);
+}
+
+// O/X 퀴즈: 정답 여부와 해설 표시
+function answerQuiz(btn, choice){
+  var q = btn.closest('.q-item');
+  var buttons = q.querySelectorAll('.q-btn');
+  for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('sel');
+  btn.classList.add('sel');
+  var ok = (choice === q.dataset.answer);
+  var fb = q.querySelector('.q-feedback');
+  fb.textContent = (ok ? '⭕ 정답! ' : '❌ 아쉬워요. 정답은 ' + q.dataset.answer + '. ') + q.dataset.explain;
+  fb.className = 'q-feedback show ' + (ok ? 'good' : 'bad');
+}
+
+// 읽기 진행률 바
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  document.getElementById('progressBar').style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+});
+
+
+</script>
+</body>
+</html>

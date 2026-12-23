@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="어텐션(Attention)과 트랜스포머(Transformer)를 비전공자 눈높이로 풀어낸 인터랙티브 학습 노트. 닷-프로덕트 어텐션 4단계, 임베딩, 포지셔널 인코딩, 어텐션 메커니즘 세 가지까지. yeongjinjoo AI 시리즈 10편." name="description"/>
+<title>문제를 풀 때마다 오픈북을 다시 펴는 AI — 어텐션과 트랜스포머</title>
+<style>
+/* ===== 기본 색·글꼴 설정 ===== */
+:root{
+  --bg:#f4f6f9;         /* 페이지 배경 */
+  --card:#ffffff;       /* 본문 카드 */
+  --ink:#2b3340;        /* 본문 글자 */
+  --sub:#5b6675;        /* 보조 글자 */
+  --accent:#3563e9;     /* 포인트 파랑 */
+  --accent-dark:#2a4fc0;
+  --accent-soft:#eef3fe;/* 요약 박스 배경 */
+  --accent-border:#c9d8f8;
+  --amber-bg:#fff8e9;   /* 심화 박스 */
+  --amber-border:#f0dfb2;
+  --line:#e6eaf1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+  font-size:17px;line-height:1.85;
+  -webkit-text-size-adjust:100%;
+}
+/* ===== 읽기 진행률 바 ===== */
+.progress{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(53,99,233,.12);z-index:50}
+.progress-bar{height:100%;width:0%;background:var(--accent);transition:width .1s}
+/* ===== 레이아웃 ===== */
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 26px;margin-bottom:22px;box-shadow:0 1px 3px rgba(20,30,60,.05)}
+/* ===== 헤더 ===== */
+.overline{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.4px;margin-bottom:10px}
+h1{font-size:25px;line-height:1.45;margin-bottom:12px;word-break:keep-all}
+.intro{color:var(--sub);font-size:16px;margin-bottom:18px;word-break:keep-all}
+.learn{background:#f7f9fc;border-radius:10px;padding:16px 18px}
+.learn-title{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:8px}
+.learn ul{list-style:none}
+.learn li{font-size:15px;padding:3px 0 3px 26px;position:relative;word-break:keep-all}
+.learn li::before{content:"✓";position:absolute;left:4px;color:var(--accent);font-weight:700}
+/* ===== 본문 섹션 ===== */
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{flex:none;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;border-radius:8px;padding:3px 9px}
+h2{font-size:19px;line-height:1.5;word-break:keep-all}
+section p{margin-bottom:13px;word-break:keep-all}
+section p:last-child{margin-bottom:0}
+/* ===== 시리즈 로드맵 칩 ===== */
+.roadmap{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.chip{font-size:13px;color:var(--sub);background:#f1f4f9;border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.chip.now{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent);font-weight:700}
+/* ===== 이미지 블록 ===== */
+figure{margin:18px 0 6px}
+figure img{width:100%;display:block;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}
+figcaption{font-size:14px;color:var(--sub);text-align:center;margin-top:9px;line-height:1.7;word-break:keep-all}
+figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#fbfcfe}
+figure svg text{font-family:inherit}
+/* ===== 심화(조금 더 깊이) 박스 ===== */
+.deep{background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:12px;padding:14px 17px;margin:14px 0;font-size:15.5px;word-break:keep-all}
+.deep-label{font-weight:700;margin-bottom:4px;display:block}
+/* ===== 지난 편 복습 박스 ===== */
+.recap{background:#f7f9fc;border-left:4px solid var(--accent-border);border-radius:0 10px 10px 0;padding:13px 17px;margin:4px 0 14px;font-size:15.5px;color:var(--sub);word-break:keep-all}
+/* ===== 건너뛰기 안내 ===== */
+.skip{background:#f4f6f9;border:1px dashed #c3ccda;border-radius:10px;padding:11px 15px;margin:0 0 14px;font-size:15px;color:var(--sub);word-break:keep-all}
+/* ===== 수식 줄 ===== */
+.eq{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin:12px 0;font-size:16.5px;text-align:center;letter-spacing:.2px;word-break:keep-all;overflow-x:auto}
+.eq-list{text-align:left;line-height:2.2;font-size:16px}
+/* ===== 본문 표 ===== */
+.tbl{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:15.5px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:11px 10px;text-align:left;vertical-align:top;word-break:keep-all}
+.tbl th{background:#f7f9fc;font-weight:700;white-space:nowrap;width:1%}
+.tbl tr:last-child th,.tbl tr:last-child td{border-bottom:none}
+.tbl.grid th,.tbl.grid td{white-space:nowrap;width:auto;text-align:center}
+.tbl-scroll{overflow-x:auto}
+/* ===== 요약 토글 버튼 & 요약 박스 ===== */
+.sum-btn{
+  display:inline-block;margin-top:16px;cursor:pointer;
+  background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);
+  border-radius:999px;padding:9px 20px;font-size:15px;font-weight:700;font-family:inherit;
+  transition:background .15s;
+}
+.sum-btn:hover{background:#e0eafd}
+.sum-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sum-box{display:none;background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:12px;padding:17px 19px;margin-top:12px}
+.sum-box.open{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.sum-item{margin-bottom:12px}
+.sum-item:last-child{margin-bottom:0}
+.sum-label{display:block;font-size:14px;font-weight:700;color:var(--accent-dark);margin-bottom:3px}
+.sum-item p{font-size:15.5px;line-height:1.75;margin:0;word-break:keep-all}
+/* ===== 용어 미니사전 ===== */
+.dict dl{display:grid;grid-template-columns:auto 1fr;gap:0}
+.dict dt{font-weight:700;font-size:15.5px;padding:10px 16px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.dict dd{color:var(--sub);font-size:15.5px;padding:10px 0;border-bottom:1px solid var(--line);word-break:keep-all}
+.dict dt:last-of-type,.dict dd:last-of-type{border-bottom:none}
+/* ===== O/X 퀴즈 ===== */
+.q-item{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.q-text{font-size:16px;font-weight:600;margin-bottom:12px;word-break:keep-all}
+.q-btn{cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;border-radius:10px;border:1px solid var(--line);background:#f7f9fc;color:var(--ink);padding:8px 26px;margin-right:8px;transition:background .15s}
+.q-btn:hover{background:#eef1f7}
+.q-btn.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.q-feedback{display:none;margin-top:12px;font-size:15px;border-radius:10px;padding:11px 14px;word-break:keep-all}
+.q-feedback.show{display:block}
+.q-feedback.good{background:#e9f7ef;border:1px solid #bfe5cf;color:#1a6b43}
+.q-feedback.bad{background:#fdeeec;border:1px solid #f2c8c2;color:#a33c2e}
+/* ===== 전체 요약 ===== */
+.final-card{text-align:center}
+.final-card .sum-btn{margin-top:0;padding:12px 28px;font-size:16px}
+.final-box{text-align:left;margin-top:16px}
+.expert{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:13px 16px;font-size:14.5px;color:var(--sub);line-height:1.8;word-break:keep-all}
+/* ===== 푸터 ===== */
+footer{text-align:center;font-size:13px;color:var(--sub);line-height:1.9;padding:8px 12px}
+/* ===== 이미지 확대(라이트박스) ===== */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(15,20,30,.93);z-index:100;cursor:zoom-out;overflow:auto;padding:20px}
+.lightbox.open{display:flex;align-items:flex-start;justify-content:center}
+.lightbox img{max-width:min(96vw,900px);height:auto;border-radius:8px;margin:auto}
+/* ===== 모바일 ===== */
+@media (max-width:560px){
+  body{font-size:16.5px}
+  .wrap{padding:22px 12px 60px}
+  .card{padding:22px 17px;border-radius:12px}
+  h1{font-size:21.5px}
+  h2{font-size:18px}
+  .tbl{font-size:14.5px}
+  .tbl th,.tbl td{padding:9px 7px}
+  .eq{font-size:15px;padding:12px 12px}
+  .eq-list{font-size:14.5px}
+}
+</style>
+</head>
+<body>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+<div class="wrap">
+<!-- ═══════════ 헤더 ═══════════ -->
+<header class="card">
+<p class="overline">yeongjinjoo · AI 쉽게 알기 시리즈 10편</p>
+<h1>문제를 풀 때마다 오픈북을 다시 펴는 AI<br/>어텐션과 트랜스포머(Transformer)</h1>
+<p class="intro">오늘은 <strong>생성형 AI의 가장 기본 원리</strong>입니다. 수식은 거의 없어요. 대신 "어텐션 무엇무엇"이라는 이름이 네 개 나오는데, 한 섹션에 하나씩만 다룹니다.</p>
+<div class="learn">
+<p class="learn-title">이 글에서 배우는 것</p>
+<ul>
+<li>어텐션이라는 말의 뜻 — 오픈북 시험과 형광펜</li>
+<li>seq2seq에 남아 있던 두 가지 한계</li>
+<li>닷-프로덕트 어텐션 4단계 — 점수, 가중치, 값, 출력</li>
+<li>트랜스포머가 RNN을 버리고 얻은 것</li>
+<li>임베딩과 포지셔널 인코딩 — 단어에 번호표 붙이기</li>
+<li>어텐션이 들어가는 세 자리</li>
+</ul>
+</div>
+</header>
+<!-- ═══════════ 들어가며 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">들어가며</span><h2>긴 문장을 끝까지 읽고도 AI가 앞부분을 안 까먹는 비결</h2></div>
+<p>안녕하세요, AI를 쉽게 배우는 블로거 yeongjinjoo입니다.</p>
+<p>답은 <strong>"매번 처음부터 다시 읽는다"</strong>입니다. 지난 편에서 배운 AI는 들은 내용을 메모 한 장에 적고 그 메모만 보고 답했습니다. 오늘 배울 AI는 메모를 안 씁니다. 답을 한 글자 적을 때마다 원문을 처음부터 다시 봅니다.</p>
+<p>오픈북 시험을 떠올려 보세요. 1번 문제를 풀 때 책을 펴서 관련된 쪽에 형광펜을 긋고 읽습니다. 2번 문제를 풀 때 또 처음부터 펴서, 이번엔 다른 쪽에 형광펜을 긋고 읽고요. 그 형광펜이 오늘의 주인공 <strong>어텐션</strong>입니다.</p>
+<p><strong>오늘 글은 사실 이 한 문장이 전부입니다.</strong></p>
+<div class="recap">지난 9편을 안 보고 오셨어도 괜찮습니다. 필요한 배경지식은 딱 두 개, 바로 아래 00번에 다 담아 두었습니다.</div>
+<div class="roadmap">
+<span class="chip">인공신경망 1·2</span>
+<span class="chip">인공신경망 학습전략 1·2</span>
+<span class="chip">VAE 1·2</span>
+<span class="chip">GAN 1·2</span>
+<span class="chip">Sequence 모델</span>
+<span class="chip now">Transformer</span>
+<span class="chip">BERT &amp; GPT</span>
+<span class="chip">대규모 언어모델</span>
+<span class="chip">Diffusion 모델</span>
+</div>
+<p>9편보다 훨씬 수월하실 거예요. 수식은 딱 한 군데, 12번에만 나오고 거기는 통째로 건너뛰셔도 글이 완결되도록 표시해 두었습니다.</p>
+</section>
+<!-- ═══════════ 00 90초 요약 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">00</span><h2>9편 안 보고 오신 분을 위한 90초 요약</h2></div>
+<p><strong>하나. seq2seq는 말이 다 끝나야 입을 여는 통역사입니다.</strong></p>
+<p>"I love you"를 한국어로 옮긴다고 해 봅시다. 첫 단어 I를 듣자마자 "나는"이라고 뱉어 버리면 안 됩니다. 뒤에 무슨 말이 올지 아직 모르니까요.</p>
+<p>그래서 듣는 쪽과 말하는 쪽을 둘로 나눕니다. 입력을 끝까지 다 듣는 쪽이 <strong>인코더</strong>, 그걸 받아서 한 단어씩 뱉는 쪽이 <strong>디코더</strong>입니다.</p>
+<p><strong>둘. 그 통역사는 들은 내용을 메모 한 장에 적어 넘깁니다.</strong></p>
+<p>인코더가 문장을 끝까지 듣고 나면 그 내용을 숫자 묶음 하나로 압축합니다. 이 압축본을 <strong>맥락 벡터</strong>라고 부릅니다. 디코더는 원문을 보지 못하고 이 메모 한 장만 받아서 번역을 시작합니다.</p>
+<p>9편 마지막에 "통역사는 들은 말을 머릿속 어디에 담아 둘까요?"라고 여쭤봤었죠. 그 담아 두는 자리의 이름이 바로 맥락 벡터입니다.</p>
+<p>여기까지입니다. 90초 넘으셨나요?</p>
+</section>
+<!-- ═══════════ 01 어텐션이란 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">01</span><h2>어텐션이 뭔가요? — 오픈북 시험과 형광펜</h2></div>
+<p>트랜스포머를 알기 전에 <strong>어텐션</strong>부터 알아야 합니다. attention을 직역하면 "주목, 주의, 집중" 정도가 되겠죠. 뜻 그대로입니다.</p>
+<p>어텐션의 기본 아이디어는 이렇습니다. 디코더가 단어를 하나 출력할 때마다, <strong>인코더에 입력된 전체 시퀀스를 다시 한 번 참고</strong>하는 것입니다.</p>
+<p>오픈북 시험으로 생각해 봅시다. 1번을 풀고 오픈북을 처음부터 끝까지 다시 읽고, 2번을 풀고 또 처음부터 끝까지 다시 읽고. 다 풀 때까지 이걸 반복하는 겁니다.</p>
+<p>그런데 여기서 핵심이 하나 더 있습니다. 전체 입력 시퀀스를 전부 똑같은 비중으로 참고하는 게 아닙니다. <strong>지금 이 시점의 예측과 관련이 있는 부분에 주목해서(attention)</strong> 참고합니다.</p>
+<p>다시 오픈북 시험입니다. 손에 백과사전이 있어요. 1번은 파충류, 2번은 조류, 3번은 어류 문제입니다. 그럼 1번을 풀 때는 파충류 쪽에 더 집중해서 읽고, 2번을 풀 때는 조류 쪽에 더 집중해서 읽겠죠.</p>
+<figure>
+<svg aria-label="같은 백과사전을 펴 놓고, 1번 문제를 풀 때는 파충류 항목에, 2번 문제를 풀 때는 조류 항목에 형광펜이 그어지는 모습을 나란히 비교한 그림" role="img" viewbox="0 0 700 330" xmlns="http://www.w3.org/2000/svg">
+<line stroke="#e6eaf1" stroke-width="1.6" x1="350" x2="350" y1="18" y2="312"></line>
+<text fill="#2a4fc0" font-size="14.5" font-weight="700" text-anchor="middle" x="175" y="36">1번 문제를 풀 때</text>
+<text fill="#2a4fc0" font-size="14.5" font-weight="700" text-anchor="middle" x="525" y="36">2번 문제를 풀 때</text>
+<g>
+<rect fill="#ffffff" height="190" rx="8" stroke="#c3ccda" stroke-width="1.6" width="290" x="30" y="54"></rect>
+<line stroke="#e6eaf1" stroke-width="1.4" x1="175" x2="175" y1="54" y2="244"></line>
+<rect fill="#fff3b0" height="34" rx="5" stroke="#e0c64a" stroke-width="2" width="266" x="42" y="70"></rect>
+<text fill="#6b5a16" font-size="13.5" font-weight="700" x="56" y="92">파충류 — 비늘, 변온, 알을 낳는다</text>
+<text fill="#8d97a6" font-size="13.5" x="56" y="130">조류 — 깃털, 정온, 부리가 있다</text>
+<text fill="#8d97a6" font-size="13.5" x="56" y="162">어류 — 아가미, 지느러미</text>
+<text fill="#8d97a6" font-size="13.5" x="56" y="194">양서류 — 물과 뭍을 오간다</text>
+<text fill="#8d97a6" font-size="13.5" x="56" y="226">포유류 — 젖을 먹인다</text>
+<text fill="#5b6675" font-size="13" text-anchor="middle" x="175" y="278">책을 처음부터 끝까지 다시 봅니다</text>
+<text fill="#5b6675" font-size="13" text-anchor="middle" x="175" y="300">대신 파충류 줄만 진하게 봅니다</text>
+</g>
+<g>
+<rect fill="#ffffff" height="190" rx="8" stroke="#c3ccda" stroke-width="1.6" width="290" x="380" y="54"></rect>
+<line stroke="#e6eaf1" stroke-width="1.4" x1="525" x2="525" y1="54" y2="244"></line>
+<text fill="#8d97a6" font-size="13.5" x="406" y="92">파충류 — 비늘, 변온, 알을 낳는다</text>
+<rect fill="#fff3b0" height="34" rx="5" stroke="#e0c64a" stroke-width="2" width="266" x="392" y="108"></rect>
+<text fill="#6b5a16" font-size="13.5" font-weight="700" x="406" y="130">조류 — 깃털, 정온, 부리가 있다</text>
+<text fill="#8d97a6" font-size="13.5" x="406" y="162">어류 — 아가미, 지느러미</text>
+<text fill="#8d97a6" font-size="13.5" x="406" y="194">양서류 — 물과 뭍을 오간다</text>
+<text fill="#8d97a6" font-size="13.5" x="406" y="226">포유류 — 젖을 먹인다</text>
+<text fill="#5b6675" font-size="13" text-anchor="middle" x="525" y="278">또 처음부터 끝까지 다시 봅니다</text>
+<text fill="#5b6675" font-size="13" text-anchor="middle" x="525" y="300">이번엔 조류 줄만 진하게 봅니다</text>
+</g>
+</svg>
+<figcaption>그림 1. 매번 전체를 다시 보되, 지금 필요한 곳에만 형광펜을 긋습니다. 이게 어텐션입니다.</figcaption>
+</figure>
+<p>우리가 공부할 때 책에 형광펜으로 칠하거나 펜으로 밑줄을 긋는 그 행동. 사실상 어텐션 메커니즘과 같은 원리라고 생각해 주시면 됩니다.</p>
+<button aria-controls="sum1" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum1',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum1">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>어텐션은 전체 입력 시퀀스를 동일한 가중치로 참고하는 것이 아니라, 해당 시점의 예측과 관련이 있는 부분에 주목하여 참고하는 메커니즘이다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>문제를 풀 때마다 오픈북을 처음부터 다시 펴되, 그 문제와 관련된 쪽에 형광펜을 긋고 읽는 것.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>"다시 본다"와 "골라서 본다", 두 가지가 동시에 들어 있다.</p></div>
+</div>
+</section>
+<!-- ═══════════ 02 왜 나왔나 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">02</span><h2>왜 갑자기 어텐션이 나왔나요? — 통역사의 메모 한 장</h2></div>
+<p>어텐션은 그냥 좋아 보여서 만든 게 아닙니다. 지난 편 seq2seq에 뚜렷한 한계가 있었기 때문이에요. 한계는 두 가지이고, <strong>이 두 가지가 오늘 글 전체의 뼈대</strong>입니다.</p>
+<p><strong>첫 번째, 고정된 크기의 맥락 벡터에 모든 정보를 압축해야 합니다.</strong></p>
+<p>앞에서 본 메모 한 장 이야기입니다. 문장이 세 단어든 서른 단어든, 인코더는 그걸 똑같은 크기의 메모 한 장에 다 적어야 합니다. 당연히 정보가 샙니다.</p>
+<p>A4 한 장짜리 양식에 오늘 하루를 요약해 적는다고 생각해 보세요. 평범한 하루는 넉넉하지만, 사건이 열 개쯤 있었던 날은 절반도 못 적습니다. 칸이 안 늘어나니까요.</p>
+<figure>
+<svg aria-label="인코더가 네 단어를 받아 고정 크기의 맥락 벡터 하나로 압축하고, 디코더는 원문을 보지 못한 채 그 벡터 하나만 받아 번역을 만들어 내는 구조를 그린 그림" role="img" viewbox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="ma" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="3.2"><path d="M0,0 L7,3.2 L0,6.4 z" fill="#3563e9"></path></marker>
+</defs>
+<text fill="#5b6675" font-size="14" font-weight="700" text-anchor="middle" x="120" y="34">인코더 (듣는 쪽)</text>
+<text fill="#5b6675" font-size="14" font-weight="700" text-anchor="middle" x="580" y="34">디코더 (말하는 쪽)</text>
+<g fill="#2b3340" font-size="13.5">
+<rect fill="#eef3fe" height="34" rx="6" stroke="#c9d8f8" width="80" x="34" y="52"></rect><text text-anchor="middle" x="74" y="74">나는</text>
+<rect fill="#eef3fe" height="34" rx="6" stroke="#c9d8f8" width="80" x="34" y="94"></rect><text text-anchor="middle" x="74" y="116">너를</text>
+<rect fill="#eef3fe" height="34" rx="6" stroke="#c9d8f8" width="80" x="34" y="136"></rect><text text-anchor="middle" x="74" y="158">아주</text>
+<rect fill="#eef3fe" height="34" rx="6" stroke="#c9d8f8" width="80" x="34" y="178"></rect><text text-anchor="middle" x="74" y="200">사랑해</text>
+</g>
+<g stroke="#3563e9" stroke-width="2">
+<line marker-end="url(#ma)" x1="118" x2="272" y1="69" y2="120"></line>
+<line marker-end="url(#ma)" x1="118" x2="272" y1="111" y2="128"></line>
+<line marker-end="url(#ma)" x1="118" x2="272" y1="153" y2="140"></line>
+<line marker-end="url(#ma)" x1="118" x2="272" y1="195" y2="148"></line>
+</g>
+<rect fill="#fff3b0" height="52" rx="8" stroke="#e0c64a" stroke-width="2.4" width="128" x="282" y="108"></rect>
+<text fill="#6b5a16" font-size="13.5" font-weight="700" text-anchor="middle" x="346" y="130">맥락 벡터</text>
+<text fill="#6b5a16" font-size="12.5" text-anchor="middle" x="346" y="150">메모 한 장</text>
+<g stroke="#3563e9" stroke-width="2">
+<line marker-end="url(#ma)" x1="414" x2="538" y1="120" y2="69"></line>
+<line marker-end="url(#ma)" x1="414" x2="538" y1="128" y2="111"></line>
+<line marker-end="url(#ma)" x1="414" x2="538" y1="140" y2="153"></line>
+<line marker-end="url(#ma)" x1="414" x2="538" y1="148" y2="195"></line>
+</g>
+<g fill="#2b3340" font-size="13.5">
+<rect fill="#f1f4f9" height="34" rx="6" stroke="#c3ccda" width="110" x="546" y="52"></rect><text text-anchor="middle" x="601" y="74">I</text>
+<rect fill="#f1f4f9" height="34" rx="6" stroke="#c3ccda" width="110" x="546" y="94"></rect><text text-anchor="middle" x="601" y="116">love</text>
+<rect fill="#f1f4f9" height="34" rx="6" stroke="#c3ccda" width="110" x="546" y="136"></rect><text text-anchor="middle" x="601" y="158">you</text>
+<rect fill="#f1f4f9" height="34" rx="6" stroke="#c3ccda" width="110" x="546" y="178"></rect><text text-anchor="middle" x="601" y="200">so much</text>
+</g>
+<text fill="#c2410c" font-size="13" font-weight="700" text-anchor="middle" x="346" y="248">문장이 길어져도 이 칸은 늘어나지 않습니다</text>
+<text fill="#5b6675" font-size="13" text-anchor="middle" x="346" y="272">디코더는 원문을 못 보고 이 한 장만 받습니다</text>
+</svg>
+<figcaption>그림 2. seq2seq의 병목. 모든 정보가 가운데 노란 칸 하나를 통과해야 합니다.</figcaption>
+</figure>
+<p>여기에 9편에서 배운 <strong>장기 의존성 문제</strong>까지 겹칩니다. 문장이 길어지면 앞부분이 흐려지는 그 문제요. 결과적으로 입력 시퀀스가 길어질수록 출력의 예측 정확도가 떨어집니다.</p>
+<p>이 첫 번째 한계를 푼 것이 오늘 01번부터 08번까지 다룰 <strong>어텐션</strong>입니다. 메모 한 장에 의존하지 말고, 매번 원문을 다시 보자는 거예요.</p>
+<p><strong>두 번째, 순차 계산 문제입니다.</strong></p>
+<p>RNN은 앞 계산이 끝나야 다음 계산이 가능합니다. 한 번에 한 단어씩 처리하니 병렬 처리가 안 되고, 그래서 학습과 추론 속도가 느립니다.</p>
+<p>이 두 번째 한계를 푼 것이 09번부터 다룰 <strong>트랜스포머</strong>입니다.</p>
+<button aria-controls="sum2" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum2',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum2">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>RNN 기반 seq2seq는 고정된 크기의 맥락 벡터에 모든 정보를 압축해 정보 손실이 발생했고, 기울기 소실에 따른 장기 의존성 문제도 안고 있었다. 또한 한 번에 한 단어씩 순차 처리해 속도가 느렸다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>칸이 늘어나지 않는 A4 한 장짜리 요약 양식.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>한계 두 개 중 첫 번째는 어텐션이, 두 번째는 트랜스포머가 풀었다.</p></div>
+</div>
+</section>
+<!-- ═══════════ 03 닷-프로덕트 어텐션 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">03</span><h2>닷-프로덕트 어텐션은 또 뭔가요? — 4단계만 기억하면 됩니다</h2></div>
+<p>어텐션에도 종류가 여러 가지인데, 오늘 배울 건 <strong>닷-프로덕트 어텐션(Dot-Product Attention)</strong>입니다.</p>
+<p>정의는 이렇습니다. 벡터의 내적(dot product) 연산을 바탕으로 어텐션 값을 계산하는 방식의 어텐션 메커니즘.</p>
+<p>말이 어렵습니다. 딱 4단계만 기억하면 됩니다.</p>
+<figure>
+<svg aria-label="어텐션의 네 단계를 위에서 아래로 이어 놓은 흐름도. 어텐션 점수, 어텐션 가중치, 어텐션 값, 최종 디코더 출력 순서" role="img" viewbox="0 0 700 420" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="mb" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="3.2"><path d="M0,0 L7,3.2 L0,6.4 z" fill="#3563e9"></path></marker>
+</defs>
+<g>
+<rect fill="#eef3fe" height="72" rx="10" stroke="#c9d8f8" stroke-width="1.8" width="580" x="60" y="22"></rect>
+<circle cx="98" cy="58" fill="#3563e9" r="17"></circle><text fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle" x="98" y="63">1</text>
+<text fill="#2a4fc0" font-size="15" font-weight="700" x="130" y="52">어텐션 점수 (Attention score)</text>
+<text fill="#5b6675" font-size="13.5" x="130" y="76">입력 단어마다 "지금 답과 얼마나 관련 있나"를 숫자 하나로 매깁니다</text>
+</g>
+<line marker-end="url(#mb)" stroke="#3563e9" stroke-width="2.4" x1="350" x2="350" y1="94" y2="114"></line>
+<g>
+<rect fill="#eef3fe" height="72" rx="10" stroke="#c9d8f8" stroke-width="1.8" width="580" x="60" y="120"></rect>
+<circle cx="98" cy="156" fill="#3563e9" r="17"></circle><text fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle" x="98" y="161">2</text>
+<text fill="#2a4fc0" font-size="15" font-weight="700" x="130" y="150">어텐션 가중치 (Attention weight)</text>
+<text fill="#5b6675" font-size="13.5" x="130" y="174">소프트맥스로 그 점수를 전체 합이 1인 비율로 바꿉니다</text>
+</g>
+<line marker-end="url(#mb)" stroke="#3563e9" stroke-width="2.4" x1="350" x2="350" y1="192" y2="212"></line>
+<g>
+<rect fill="#eef3fe" height="72" rx="10" stroke="#c9d8f8" stroke-width="1.8" width="580" x="60" y="218"></rect>
+<circle cx="98" cy="254" fill="#3563e9" r="17"></circle><text fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle" x="98" y="259">3</text>
+<text fill="#2a4fc0" font-size="15" font-weight="700" x="130" y="248">어텐션 값 (Attention value)</text>
+<text fill="#5b6675" font-size="13.5" x="130" y="272">그 비율대로 입력 정보를 섞습니다. 중요한 건 많이, 아닌 건 적게</text>
+</g>
+<line marker-end="url(#mb)" stroke="#3563e9" stroke-width="2.4" x1="350" x2="350" y1="290" y2="310"></line>
+<g>
+<rect fill="#dbe4f5" height="72" rx="10" stroke="#8ba3d6" stroke-width="1.8" width="580" x="60" y="316"></rect>
+<circle cx="98" cy="352" fill="#2a4fc0" r="17"></circle><text fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle" x="98" y="357">4</text>
+<text fill="#2a4fc0" font-size="15" font-weight="700" x="130" y="346">최종 디코더 출력</text>
+<text fill="#5b6675" font-size="13.5" x="130" y="370">섞은 결과를 지금 쓰던 내용에 이어 붙여 다음 단어를 냅니다</text>
+</g>
+<text fill="#5b6675" font-size="13" text-anchor="middle" x="350" y="410">점수를 매기고 → 비율로 바꾸고 → 비율대로 섞고 → 답을 낸다</text>
+</svg>
+<figcaption>그림 3. 이름은 넷 다 "어텐션 무엇"이지만, 하는 일은 아주 상식적입니다.</figcaption>
+</figure>
+<p>이름이 전부 "어텐션 무엇"이라서 헷갈리기 쉬운데요. <strong>점수를 매기고, 점수를 비율로 바꾸고, 비율대로 섞고, 섞은 걸로 답을 만든다.</strong> 이게 전부예요.</p>
+</section>
+<!-- ═══════════ 04 어텐션 점수 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">04</span><h2>1단계. 연관성 점수는 어떻게 매기나요? — 키보드와 마우스</h2></div>
+<p>정의부터 보면, 디코더의 t시점 은닉 상태 s_t와 인코더의 i시점 은닉 상태 h_i를 <strong>내적</strong>해서 하나의 스칼라 값으로 점수를 산출하는 과정입니다.</p>
+<p>아 내용이 어렵습니다. 쉽게 가 보죠. 여기서 내적이라는 연산이 하는 일은 딱 하나입니다. <strong>두 정보가 얼마나 같은 방향을 향하고 있는지</strong>를 계산하는 것.</p>
+<p>서로 다른 방향을 보고 있으면 안 비슷한 거고, 비슷한 방향을 보고 있으면 연관성이 높은 겁니다. 수학적으로는 이걸 유사도라고 부릅니다.</p>
+<p>예를 들어 <strong>키보드와 마우스</strong>. 이 둘은 점수가 높게 나오겠죠. 서로 연관성이 높으니까요. 하지만 칫솔과 전화기. 이런 식으로 서로 상관없는 단어들은 연관성이 없으니 점수가 낮게 형성됩니다.</p>
+<p>그리고 <strong>스칼라 값</strong>이라는 말은 그냥 숫자 하나라는 뜻입니다. 벡터는 숫자 묶음이고, 스칼라는 숫자 한 개예요. 복잡한 벡터 두 개를 넣었는데 결과는 깔끔한 숫자 하나가 나오는 겁니다.</p>
+<p>그럼 점수는 몇 개 나올까요? 디코더의 한 시점에 대해, <strong>인코더의 모든 시점마다 하나씩</strong> 나옵니다. 입력이 네 단어면 점수도 네 개입니다. 이 점수들의 모음에도 이름이 있습니다. e_t라고 부릅니다.</p>
+<figure>
+<svg aria-label="디코더의 현재 은닉 상태 하나가 인코더의 네 시점 은닉 상태와 각각 내적되어, 네 개의 어텐션 점수가 나오는 과정을 그린 그림" role="img" viewbox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="mc" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="3.2"><path d="M0,0 L7,3.2 L0,6.4 z" fill="#c2410c"></path></marker>
+</defs>
+<rect fill="#dbe4f5" height="44" rx="8" stroke="#8ba3d6" stroke-width="2" width="168" x="266" y="24"></rect>
+<text fill="#2a4fc0" font-size="13.5" font-weight="700" text-anchor="middle" x="350" y="43">디코더 지금 상태</text>
+<text fill="#2a4fc0" font-size="13" text-anchor="middle" x="350" y="61">s_t</text>
+<g stroke="#c2410c" stroke-width="2">
+<line marker-end="url(#mc)" x1="300" x2="105" y1="70" y2="166"></line>
+<line marker-end="url(#mc)" x1="330" x2="258" y1="70" y2="166"></line>
+<line marker-end="url(#mc)" x1="370" x2="442" y1="70" y2="166"></line>
+<line marker-end="url(#mc)" x1="400" x2="595" y1="70" y2="166"></line>
+</g>
+<text fill="#c2410c" font-size="13" font-weight="700" text-anchor="middle" x="350" y="122">각각 내적</text>
+<g font-size="13.5">
+<rect fill="#eef3fe" height="44" rx="8" stroke="#c9d8f8" stroke-width="1.8" width="122" x="44" y="172"></rect>
+<text fill="#2b3340" text-anchor="middle" x="105" y="190">나는 (h_1)</text>
+<text fill="#2a4fc0" font-weight="700" text-anchor="middle" x="105" y="209">점수 2.6</text>
+<rect fill="#eef3fe" height="44" rx="8" stroke="#c9d8f8" stroke-width="1.8" width="122" x="197" y="172"></rect>
+<text fill="#2b3340" text-anchor="middle" x="258" y="190">너를 (h_2)</text>
+<text fill="#2a4fc0" font-weight="700" text-anchor="middle" x="258" y="209">점수 1.0</text>
+<rect fill="#eef3fe" height="44" rx="8" stroke="#c9d8f8" stroke-width="1.8" width="122" x="381" y="172"></rect>
+<text fill="#2b3340" text-anchor="middle" x="442" y="190">아주 (h_3)</text>
+<text fill="#2a4fc0" font-weight="700" text-anchor="middle" x="442" y="209">점수 2.1</text>
+<rect fill="#eef3fe" height="44" rx="8" stroke="#c9d8f8" stroke-width="1.8" width="122" x="534" y="172"></rect>
+<text fill="#2b3340" text-anchor="middle" x="595" y="190">사랑해 (h_4)</text>
+<text fill="#2a4fc0" font-weight="700" text-anchor="middle" x="595" y="209">점수 1.0</text>
+</g>
+<text fill="#5b6675" font-size="13" text-anchor="middle" x="350" y="248">인코더에 들어온 단어 수만큼 점수가 나옵니다</text>
+<text fill="#2a4fc0" font-size="13.5" font-weight="700" text-anchor="middle" x="350" y="276">이 점수 네 개의 모음이 e_t</text>
+</svg>
+<figcaption>그림 4. 점수 하나하나가 "지금 쓰려는 단어"와 "입력 단어 하나" 사이의 연관성입니다.</figcaption>
+</figure>
+<div class="deep"><span class="deep-label">💡 기호 읽는 법</span>
+      s_t : 디코더의 t시점 은닉 상태 (지금 답을 쓰고 있는 쪽)<br/>
+      h_i : 인코더의 i시점 은닉 상태 (읽어 둔 입력 쪽)<br/>
+      e_t : s_t와 h_1, h_2, h_3 … 을 각각 내적해서 모아 둔 점수 목록<br/>
+      내적 : 두 벡터가 얼마나 같은 방향을 보는지 재는 연산. 결과는 숫자 하나
+    </div>
+<button aria-controls="sum4" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum4',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum4">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>어텐션 점수는 디코더의 t시점 은닉 상태와 인코더의 i시점 은닉 상태를 내적하여 산출한 스칼라 값으로, t시점의 출력과 i시점의 입력 사이 연관성을 나타낸다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>키보드와 마우스는 점수가 높고, 칫솔과 전화기는 점수가 낮다.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>내적은 "같은 방향을 보는 정도", 즉 유사도를 재는 연산이다.</p></div>
+</div>
+</section>
+<!-- ═══════════ 05 어텐션 가중치 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">05</span><h2>2단계. 점수를 왜 비율로 바꾸나요? — 2.6은 1.0보다 몇 배 중요한가요</h2></div>
+<p>1단계에서 단어별 점수는 구했습니다. 그런데 점수가 2.6, 1.0, 2.1, 1.0 이런 식으로 나오면 어떤 게 얼마나 더 중요한지 한눈에 알기가 어렵죠. 2.6이 1.0보다 두 배 중요하다는 건지, 열 배 중요하다는 건지 알 수가 없습니다.</p>
+<p>그래서 여기서 <strong>소프트맥스</strong> 함수를 활용합니다. 다들 기억나시죠? 전체 합을 1로 만들어 주는 함수입니다.</p>
+<figure>
+<svg aria-label="소프트맥스를 거치기 전의 들쭉날쭉한 점수 막대와, 거친 뒤 전체 합이 1이 되는 비율 막대를 나란히 비교한 막대그래프" role="img" viewbox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="md" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="3.2"><path d="M0,0 L7,3.2 L0,6.4 z" fill="#3563e9"></path></marker>
+</defs>
+<text fill="#5b6675" font-size="14" font-weight="700" text-anchor="middle" x="150" y="32">소프트맥스 전 — 어텐션 점수</text>
+<text fill="#2a4fc0" font-size="14" font-weight="700" text-anchor="middle" x="550" y="32">소프트맥스 후 — 어텐션 가중치</text>
+<line stroke="#c3ccda" stroke-width="1.6" x1="40" x2="286" y1="220" y2="220"></line>
+<g fill="#8ba3d6">
+<rect height="130" rx="4" width="42" x="52" y="90"></rect>
+<rect height="50" rx="4" width="42" x="112" y="170"></rect>
+<rect height="105" rx="4" width="42" x="172" y="115"></rect>
+<rect height="50" rx="4" width="42" x="232" y="170"></rect>
+</g>
+<g fill="#2b3340" font-size="13" text-anchor="middle">
+<text x="73" y="82">2.6</text><text x="133" y="162">1.0</text><text x="193" y="107">2.1</text><text x="253" y="162">1.0</text>
+<text fill="#5b6675" font-size="12.5" x="73" y="240">나는</text>
+<text fill="#5b6675" font-size="12.5" x="133" y="240">너를</text>
+<text fill="#5b6675" font-size="12.5" x="193" y="240">아주</text>
+<text fill="#5b6675" font-size="12.5" x="253" y="240">사랑해</text>
+</g>
+<text fill="#c2410c" font-size="12.5" text-anchor="middle" x="163" y="270">다 더하면 6.7. 그래서 뭐가 얼마나 중요한지 모름</text>
+<line marker-end="url(#md)" stroke="#3563e9" stroke-width="2.4" x1="300" x2="396" y1="155" y2="155"></line>
+<text fill="#3563e9" font-size="13" font-weight="700" text-anchor="middle" x="348" y="145">소프트맥스</text>
+<line stroke="#c3ccda" stroke-width="1.6" x1="412" x2="676" y1="220" y2="220"></line>
+<g fill="#3563e9">
+<rect height="130" rx="4" width="42" x="430" y="90"></rect>
+<rect height="26" rx="4" width="42" x="490" y="194"></rect>
+<rect height="78" rx="4" width="42" x="550" y="142"></rect>
+<rect height="26" rx="4" width="42" x="610" y="194"></rect>
+</g>
+<g fill="#2a4fc0" font-size="13" font-weight="700" text-anchor="middle">
+<text x="451" y="82">0.5</text><text x="511" y="186">0.1</text><text x="571" y="134">0.3</text><text x="631" y="186">0.1</text>
+</g>
+<g fill="#5b6675" font-size="12.5" text-anchor="middle">
+<text x="451" y="240">나는</text><text x="511" y="240">너를</text><text x="571" y="240">아주</text><text x="631" y="240">사랑해</text>
+</g>
+<text fill="#2a4fc0" font-size="12.5" text-anchor="middle" x="541" y="270">다 더하면 1. 첫 단어가 전체의 절반</text>
+</svg>
+<figcaption>그림 5. 같은 정보인데 읽기가 완전히 달라집니다. 형광펜의 진하기를 정하는 단계예요.</figcaption>
+</figure>
+<p>이걸 통과시키면 점수가 0.5, 0.1, 0.3, 0.1로 바뀝니다. 다 더하면 1이고요. 이제 첫 번째 단어가 전체의 절반을 차지한다는 게 한눈에 보입니다.</p>
+<p>이렇게 나온 각각의 값을 <strong>어텐션 가중치</strong>라고 하고, 이 값들이 모인 묶음을 <strong>어텐션 가중치 분포 벡터</strong>라고 부릅니다. 기호로는 알파_t입니다.</p>
+<p>여기서 딱 한 문장만 외우세요. <strong>어텐션 가중치가 크다 = 현재 출력값에 대한 그 입력값의 영향이 크다.</strong></p>
+<p>형광펜으로 치면 가중치는 형광펜의 진하기입니다. 0.5가 칠해진 단어는 아주 진하게, 0.1이 칠해진 단어는 아주 흐리게 칠해진 거예요.</p>
+<button aria-controls="sum5" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum5',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum5">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>어텐션 점수의 모음 e_t에 소프트맥스를 적용해 전체 합이 1이 되는 벡터로 변환한 것이 어텐션 가중치 분포 벡터다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>형광펜의 진하기. 0.5는 진하게, 0.1은 흐리게.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>어텐션 가중치가 클수록 현재 출력값에 대한 그 입력값의 영향이 크다.</p></div>
+</div>
+</section>
+<!-- ═══════════ 06 어텐션 값 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">06</span><h2>3단계. 중요한 것만 섞는다는 게 뭔가요? — 오늘 고백했어요</h2></div>
+<p>1단계에서 단어 간의 점수를 구했고, 2단계에서 그 점수를 중요도 비율로 바꿨습니다. 3단계에서는 이제 실제로 정보를 가져옵니다.</p>
+<p>인코더의 각 시점 은닉 상태에 어텐션 가중치를 곱하고, 그걸 전부 더합니다. 이걸 <strong>가중합(weighted sum)</strong>이라고 부릅니다. 1편에서 나왔던 그 가중합이에요. 그 결과물이 <strong>어텐션 값 벡터</strong>입니다.</p>
+<p>이론으로만 보면 딱딱하니 예시로 가 보겠습니다.</p>
+<p>자녀가 학교를 다녀와서 부모님과 오늘 하루 있었던 일을 이야기합니다. 오늘 점심은 뭐가 나왔고, 수업은 어땠고, 그리고 오늘 누구에게 고백했고.</p>
+<p>이 이야기를 들은 부모님 입장에서는 앞의 점심과 수업 이야기는 기억에서 슥 사라지고, <strong>고백했다는 내용에 관심이 쏠립니다.</strong> 사람은 도파민이 터지는 이야기를 좋아하니까요.</p>
+<p>이처럼 중요한 정보는 많이 반영하고, 일상적이고 그렇게 중요하지 않은 정보는 적게 반영하는 과정이 바로 3단계입니다. 말 그대로 value, 가치가 있느냐 없느냐를 가려내는 과정이에요.</p>
+<div class="deep"><span class="deep-label">💡 이름이 겹치는 친구 주의</span>
+      이 어텐션 값 벡터도 <strong>맥락 벡터</strong>라고 부르는 경우가 있습니다. 인코더에 입력된 시퀀스의 맥락을 담고 있다는 뜻에서요. 하지만 00번에서 본 seq2seq의 맥락 벡터와는 다른 것입니다. seq2seq의 맥락 벡터는 문장 전체를 한 번 압축해서 끝까지 그것만 쓰는 메모 한 장이고, 어텐션 값 벡터는 디코더가 단어 하나 뱉을 때마다 새로 만들어집니다. 이름이 겹친다는 것만 알고 넘어가셔도 충분합니다.
+    </div>
+<button aria-controls="sum6" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum6',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum6">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>인코더의 각 시점 은닉 상태에 어텐션 가중치 분포 벡터를 적용해 가중합을 수행하면 최종 어텐션 값 벡터가 나온다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>점심·수업·고백 중에서 고백 이야기만 크게 부풀려 머릿속에 남는 것.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>어텐션 값 벡터를 맥락 벡터라 부르기도 하지만, seq2seq의 맥락 벡터와는 다른 개념이다.</p></div>
+</div>
+</section>
+<!-- ═══════════ 07 최종 출력 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">07</span><h2>4단계. 그래서 답은 어떻게 나오나요? — 연결(concatenate)</h2></div>
+<p>이제 어떤 정보가 중요한지 알아냈으니 출력을 해야겠죠.</p>
+<p>3단계에서 구한 어텐션 값 벡터와, 디코더의 t시점 은닉 상태를 나란히 이어 붙입니다. 이 이어 붙이는 연산을 <strong>연결(concatenate)</strong>이라고 합니다.</p>
+<p>그렇게 합친 것을 디코더 출력층의 입력으로 넣습니다. 그다음부터는 seq2seq와 똑같은 방식으로 최종 출력값이 나옵니다.</p>
+<p>위의 예시를 이어 가 보겠습니다. 부모님과 자녀가 이야기를 하고 있습니다. 점심, 수업, 고백. 그중 부모님 머릿속에서 고백 이야기가 유난히 크게 반응하는 게 3단계입니다.</p>
+<p>그리고 부모님이 고백과 관련해서 궁금한 걸 실제로 입 밖으로 꺼내는 과정이 4단계입니다. "누구한테 했는데?"가 나오는 거죠.</p>
+<p>물론 사람의 뇌는 1단계부터 3단계까지를 순식간에, 거의 본능적으로 계산하고 바로 4단계로 넘어갑니다. 매우 고지능적인 생명체니까요.</p>
+<p>하지만 컴퓨터는 이게 안 됩니다. 그래서 <strong>과정과 공식과 매뉴얼을 하나하나 다 지정해 줘야</strong> 하는 거예요. 우리가 지금 4단계로 쪼개서 보고 있는 이유가 여기 있습니다.</p>
+<button aria-controls="sum7" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum7',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum7">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>어텐션 값 벡터와 디코더의 t시점 은닉 상태를 연결(concatenate)하여 디코더 출력층의 입력으로 사용하고, 이후는 seq2seq와 동일한 방식으로 최종 출력값을 산출한다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>부풀려진 생각을 지금 하던 말에 이어 붙여 입 밖으로 내는 것.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>concatenate는 "이어 붙이기"라는 연산 이름이지, 예측 그 자체가 아니다.</p></div>
+</div>
+</section>
+<!-- ═══════════ 08 네 단계 정리 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">08</span><h2>네 단계를 한 문장씩으로 줄이면?</h2></div>
+<table class="tbl">
+<tr><th>1단계</th><td>단어들 간의 연관성 점수를 매긴다</td></tr>
+<tr><th>2단계</th><td>그 점수를 전체 합이 1인 비율로 바꾼다</td></tr>
+<tr><th>3단계</th><td>비율대로 섞어서, 관련 있는 정보에 더 큰 비중을 둔다</td></tr>
+<tr><th>4단계</th><td>그 결과를 지금 쓰고 있던 내용과 이어 붙여 답을 낸다</td></tr>
+</table>
+<p>부모와 자녀의 대화로 다시 보면 이렇습니다.</p>
+<table class="tbl">
+<tr><th>1단계</th><td>대화 속에서 맥락을 파악한다</td></tr>
+<tr><th>2단계</th><td>점심 메뉴, 수업 내용, 고백 중 무엇이 몇 점짜리인지 비율을 낸다</td></tr>
+<tr><th>3단계</th><td>어떤 이야기에 더 큰 관심을 둘지 정한다</td></tr>
+<tr><th>4단계</th><td>가장 비중이 큰 사건에 대해 입을 연다</td></tr>
+</table>
+<p>여기까지가 닷-프로덕트 어텐션 메커니즘이었습니다. 이제 오늘의 진짜 주인공으로 넘어가겠습니다.</p>
+</section>
+<!-- ═══════════ 09 트랜스포머 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">09</span><h2>트랜스포머가 뭔가요? — RNN을 버리고 어텐션만 남겼습니다</h2></div>
+<p><strong>트랜스포머(Transformer)</strong>는 어텐션 메커니즘을 기반으로 하는 인코더-디코더 구조입니다. 이 인코더와 디코더를 각각 여러 층 쌓아서 자연어 처리에 강력한 성능을 보이는 모델이에요.</p>
+<p>2017년에 나온 <strong>"Attention is all you need"</strong>라는 논문에서 제안됐습니다. 제목이 곧 요약입니다. 어텐션만 있으면 된다는 거예요.</p>
+<p>실제로 트랜스포머가 한 일이 딱 그겁니다. 인코더-디코더 구조는 그대로 유지하면서, <strong>RNN 구조를 제거하고 어텐션 메커니즘만 사용</strong>했습니다. 그래서 02번에서 본 두 가지 한계를 둘 다 개선했습니다.</p>
+<p>속도 이야기를 비유로 해 보겠습니다. 마트에서 계산을 한다고 해 봅시다.</p>
+<figure>
+<svg aria-label="계산대 한 곳에서 물건을 차례로 찍는 RNN과, 창구 네 곳에서 동시에 찍는 트랜스포머를 비교한 그림" role="img" viewbox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="me" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="3.2"><path d="M0,0 L7,3.2 L0,6.4 z" fill="#c2410c"></path></marker>
+<marker id="mf" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="3.2"><path d="M0,0 L7,3.2 L0,6.4 z" fill="#3563e9"></path></marker>
+</defs>
+<line stroke="#e6eaf1" stroke-width="1.6" x1="350" x2="350" y1="18" y2="282"></line>
+<text fill="#c2410c" font-size="14.5" font-weight="700" text-anchor="middle" x="175" y="36">RNN — 계산대 하나</text>
+<text fill="#2a4fc0" font-size="14.5" font-weight="700" text-anchor="middle" x="525" y="36">트랜스포머 — 창구 네 개</text>
+<g fill="#2b3340" font-size="12.5" text-anchor="middle">
+<rect fill="#fff5f0" height="30" rx="5" stroke="#e8b9a6" width="68" x="44" y="58"></rect><text x="78" y="78">우유</text>
+<rect fill="#fff5f0" height="30" rx="5" stroke="#e8b9a6" width="68" x="44" y="100"></rect><text x="78" y="120">고기</text>
+<rect fill="#fff5f0" height="30" rx="5" stroke="#e8b9a6" width="68" x="44" y="142"></rect><text x="78" y="162">상추</text>
+<rect fill="#fff5f0" height="30" rx="5" stroke="#e8b9a6" width="68" x="44" y="184"></rect><text x="78" y="204">음료</text>
+</g>
+<g stroke="#c2410c" stroke-width="2">
+<line marker-end="url(#me)" x1="116" x2="196" y1="73" y2="125"></line>
+</g>
+<rect fill="#fdeeec" height="40" rx="7" stroke="#c2410c" stroke-width="2" width="96" x="204" y="106"></rect>
+<text fill="#a33c2e" font-size="13" font-weight="700" text-anchor="middle" x="252" y="131">계산대</text>
+<text fill="#5b6675" font-size="12.5" text-anchor="middle" x="175" y="246">앞 물건을 찍어야 다음 물건을 찍습니다</text>
+<text fill="#c2410c" font-size="12.5" font-weight="700" text-anchor="middle" x="175" y="268">그래서 네 번 기다려야 끝납니다</text>
+<g fill="#2b3340" font-size="12.5" text-anchor="middle">
+<rect fill="#eef3fe" height="30" rx="5" stroke="#c9d8f8" width="60" x="390" y="58"></rect><text x="420" y="78">우유</text>
+<rect fill="#eef3fe" height="30" rx="5" stroke="#c9d8f8" width="60" x="390" y="100"></rect><text x="420" y="120">고기</text>
+<rect fill="#eef3fe" height="30" rx="5" stroke="#c9d8f8" width="60" x="390" y="142"></rect><text x="420" y="162">상추</text>
+<rect fill="#eef3fe" height="30" rx="5" stroke="#c9d8f8" width="60" x="390" y="184"></rect><text x="420" y="204">음료</text>
+</g>
+<g stroke="#3563e9" stroke-width="2">
+<line marker-end="url(#mf)" x1="454" x2="534" y1="73" y2="73"></line>
+<line marker-end="url(#mf)" x1="454" x2="534" y1="115" y2="115"></line>
+<line marker-end="url(#mf)" x1="454" x2="534" y1="157" y2="157"></line>
+<line marker-end="url(#mf)" x1="454" x2="534" y1="199" y2="199"></line>
+</g>
+<g fill="#2a4fc0" font-size="12.5" font-weight="700" text-anchor="middle">
+<rect fill="#dbe4f5" height="30" rx="6" stroke="#8ba3d6" width="96" x="542" y="58"></rect><text x="590" y="78">창구 1</text>
+<rect fill="#dbe4f5" height="30" rx="6" stroke="#8ba3d6" width="96" x="542" y="100"></rect><text x="590" y="120">창구 2</text>
+<rect fill="#dbe4f5" height="30" rx="6" stroke="#8ba3d6" width="96" x="542" y="142"></rect><text x="590" y="162">창구 3</text>
+<rect fill="#dbe4f5" height="30" rx="6" stroke="#8ba3d6" width="96" x="542" y="184"></rect><text x="590" y="204">창구 4</text>
+</g>
+<text fill="#5b6675" font-size="12.5" text-anchor="middle" x="525" y="246">네 개를 한 번에 받아 동시에 처리합니다</text>
+<text fill="#2a4fc0" font-size="12.5" font-weight="700" text-anchor="middle" x="525" y="268">RNN이 우유를 찍을 때 이미 끝나 있습니다</text>
+</svg>
+<figcaption>그림 6. 이게 가능한 이유는 단어를 순서대로 넣지 않고 문장 전체를 한 번에 넣기 때문입니다.</figcaption>
+</figure>
+<p>그리고 트랜스포머는 구조가 유연합니다. 그래서 자연어 처리뿐 아니라 <strong>이미지 분류, 영상 처리, 이미지 캡셔닝, 음성을 글자로 옮기는 speech-to-text</strong> 등 다양한 분야에서 사용됩니다.</p>
+<button aria-controls="sum9" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum9',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum9">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>트랜스포머는 어텐션 메커니즘을 기반으로 하는 인코더-디코더 구조로, 인코더와 디코더를 각각 여러 층 쌓아 자연어 처리에 강력한 성능을 보이는 모델이다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>계산대 한 줄 대신 창구 여러 개를 동시에 여는 것.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>인코더-디코더 구조는 유지하고, RNN만 걷어낸 뒤 어텐션으로 채웠다.</p></div>
+</div>
+</section>
+<!-- ═══════════ 10 임베딩 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">10</span><h2>단어를 어떻게 숫자로 바꾸나요? — 임베딩</h2></div>
+<p>본격적인 구조로 들어가기 전에 아주 짧게 짚고 갈 게 있습니다.</p>
+<p>컴퓨터는 "사과"라는 글자를 그대로 입력받지 못합니다. 숫자만 다룰 수 있어요.</p>
+<p>그래서 단어를 특정 크기의 숫자 묶음, 그러니까 벡터로 바꿔서 넣습니다. 이 변환 과정을 <strong>임베딩(embedding)</strong>이라고 하고, 그렇게 나온 숫자 묶음을 <strong>임베딩 벡터</strong>라고 합니다.</p>
+<p>seq2seq도 똑같이 했습니다. 트랜스포머에서 새로 생긴 건 아니에요.</p>
+<p>이 이야기를 지금 꺼낸 이유는 바로 다음 섹션 때문입니다. <strong>단어가 숫자 묶음이어야만, 거기에 위치 정보를 "더할" 수 있거든요.</strong></p>
+</section>
+<!-- ═══════════ 11 포지셔널 인코딩 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">11</span><h2>포지셔널 인코딩은 왜 필요한가요? — 사람이 개를 물었다</h2></div>
+<p>포지셔널 인코딩(Positional Encoding). 단어만 봐도 위치로 무언가를 하는 인코딩인가 싶죠. 정답입니다.</p>
+<p>09번에서 트랜스포머는 문장을 한 번에 입력받아서 빠르다고 했습니다. 그런데 거기서 문제가 하나 생깁니다.</p>
+<p>마트에서 물건을 계산하는 상황은 순서가 없어도 됩니다. 우유를 먼저 찍든 음료를 먼저 찍든 영수증 총액은 같으니까요. <strong>하지만 우리가 입력하는 문장에는 순서가 있습니다.</strong></p>
+<figure>
+<svg aria-label="같은 단어로 이루어졌지만 순서만 다른 두 문장이 전혀 다른 뜻이 되는 것을 보여 주고, 각 단어에 위치 번호표가 붙는 모습을 그린 그림" role="img" viewbox="0 0 700 290" xmlns="http://www.w3.org/2000/svg">
+<text fill="#5b6675" font-size="14" font-weight="700" text-anchor="middle" x="350" y="32">쓰인 단어는 같고 순서만 다릅니다</text>
+<g font-size="15">
+<rect fill="#eef3fe" height="44" rx="8" stroke="#c9d8f8" stroke-width="1.8" width="140" x="70" y="56"></rect><text fill="#2b3340" text-anchor="middle" x="140" y="84">사람이</text>
+<rect fill="#fff3b0" height="44" rx="8" stroke="#e0c64a" stroke-width="1.8" width="140" x="230" y="56"></rect><text fill="#6b5a16" text-anchor="middle" x="300" y="84">개를</text>
+<rect fill="#f1f4f9" height="44" rx="8" stroke="#c3ccda" stroke-width="1.8" width="160" x="390" y="56"></rect><text fill="#2b3340" text-anchor="middle" x="470" y="84">물었다</text>
+<text fill="#5b6675" font-size="13" x="590" y="84">뉴스 아님</text>
+</g>
+<g font-size="15">
+<rect fill="#fff3b0" height="44" rx="8" stroke="#e0c64a" stroke-width="1.8" width="140" x="70" y="124"></rect><text fill="#6b5a16" text-anchor="middle" x="140" y="152">개가</text>
+<rect fill="#eef3fe" height="44" rx="8" stroke="#c9d8f8" stroke-width="1.8" width="140" x="230" y="124"></rect><text fill="#2b3340" text-anchor="middle" x="300" y="152">사람을</text>
+<rect fill="#f1f4f9" height="44" rx="8" stroke="#c3ccda" stroke-width="1.8" width="160" x="390" y="124"></rect><text fill="#2b3340" text-anchor="middle" x="470" y="152">물었다</text>
+<text fill="#c2410c" font-size="13" font-weight="700" x="590" y="152">큰일 났음</text>
+</g>
+<line stroke="#e6eaf1" stroke-width="1.6" x1="40" x2="660" y1="192" y2="192"></line>
+<text fill="#2a4fc0" font-size="13.5" font-weight="700" text-anchor="middle" x="350" y="218">그래서 단어마다 위치 벡터를 따로 만들어 더해 줍니다</text>
+<g font-size="13">
+<rect fill="#eef3fe" height="36" rx="7" stroke="#3563e9" stroke-width="1.6" width="130" x="130" y="234"></rect>
+<text fill="#2a4fc0" text-anchor="middle" x="195" y="257">사람이 + 1번 자리</text>
+<rect fill="#eef3fe" height="36" rx="7" stroke="#3563e9" stroke-width="1.6" width="130" x="280" y="234"></rect>
+<text fill="#2a4fc0" text-anchor="middle" x="345" y="257">개를 + 2번 자리</text>
+<rect fill="#eef3fe" height="36" rx="7" stroke="#3563e9" stroke-width="1.6" width="130" x="430" y="234"></rect>
+<text fill="#2a4fc0" text-anchor="middle" x="495" y="257">물었다 + 3번 자리</text>
+</g>
+</svg>
+<figcaption>그림 7. 단어는 같은데 뜻이 뒤집힙니다. 트랜스포머는 이 순서를 따로 알려 줘야 합니다.</figcaption>
+</figure>
+<p>RNN 기반의 seq2seq는 문장을 순차적으로 입력받으니 순서를 저절로 알았습니다. 하지만 트랜스포머는 한 번에 받기 때문에 순서를 알 수가 없습니다.</p>
+<p>그래서 위치 정보를 따로 넣어 줍니다. 이게 포지셔널 인코딩이에요. 쉽게 말해 <strong>각 단어에 번호표를 붙여 주는 겁니다.</strong></p>
+<p>조금만 더 정확하게 말씀드리면, 번호 하나를 적어 붙이는 게 아닙니다. 위치마다 서로 다른 값을 갖는 벡터를 따로 만들어서, 10번에서 본 임베딩 벡터에 자리별로 하나씩 더해 줍니다.</p>
+<p>그래서 같은 단어라도 문장 안에서 등장한 위치가 다르면 최종 숫자 묶음이 달라집니다. 이걸 통해 단어들이 서로 얼마나 떨어져 있는지, 어떤 순서로 놓였는지를 모델이 파악할 수 있게 됩니다.</p>
+<button aria-controls="sum11" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum11',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum11">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>트랜스포머는 단어를 순차적으로 입력받지 않고 전체 문장을 한 번에 입력받으므로, 문장 내 각 단어의 위치 정보를 따로 반영해야 한다. 위치에 따라 서로 다른 값을 갖는 포지셔널 인코딩 벡터를 만들어 임베딩 벡터에 더해 준다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>한 번에 들어온 단어들에게 번호표를 붙여 주는 것.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>같은 단어라도 등장한 위치가 다르면 최종 값이 달라진다.</p></div>
+</div>
+</section>
+<!-- ═══════════ 12 sin/cos (건너뛰기) ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">12</span><h2>위치 번호는 어떻게 만드나요? (건너뛰어도 됩니다)</h2></div>
+<div class="skip">⏭ 여기는 완전 선택입니다. 몰라도 다음 섹션 이해에 전혀 지장 없어요. sin과 cos이 나오는 게 부담스러우시면 13번으로 바로 가셔도 됩니다.</div>
+<p>위치 벡터는 아무 숫자나 붙이면 안 됩니다. 지켜야 할 조건이 있습니다.</p>
+<table class="tbl">
+<tr><th>조건 1</th><td>위치 벡터값이 너무 크면 안 된다 — 원래 단어가 가진 의미 정보가 변질되지 않아야 하니까. 번호표가 너무 커서 얼굴을 가려 버리면 안 되는 것과 같습니다</td></tr>
+<tr><th>조건 2</th><td>같은 위치에 온 단어는 항상 같은 위치 벡터값을 가져야 한다 — 세 번째 자리는 언제나 세 번째 자리</td></tr>
+<tr><th>조건 3</th><td>멀리 떨어진 위치끼리는 벡터값도 큰 차이를 가져야 한다 — 1번과 2번은 비슷하고, 1번과 50번은 많이 달라야 한다</td></tr>
+</table>
+<p>이 세 조건을 한 번에 만족시키려고 쓰는 것이 <strong>sine과 cosine 함수</strong>입니다. 물결 모양으로 오르내리는 그 함수요.</p>
+<div class="eq eq-list">
+      PE(pos, 2i) = sin(pos / 10000<sup>2i/d_model</sup>)<br/>
+      PE(pos, 2i+1) = cos(pos / 10000<sup>2i/d_model</sup>)
+    </div>
+<div class="deep"><span class="deep-label">💡 기호 읽는 법</span>
+      pos : 입력 시퀀스에서 그 단어의 위치. 몇 번째 단어냐는 뜻<br/>
+      i : 임베딩 벡터의 차원 인덱스. 숫자 묶음 안에서 몇 번째 칸이냐는 뜻<br/>
+      d_model : 트랜스포머의 모든 층에서 쓰는 출력 차원. 원 논문에서는 512<br/>
+      윗첨자는 거듭제곱입니다
+    </div>
+<p>d_model은 9편의 은닉 상태 크기, 8편 CNN의 특징 맵 크기와 같은 자리에 있는 값이에요.</p>
+<p>짝수 번째 칸에는 sin을, 홀수 번째 칸에는 cos을 씁니다. 그래서 <strong>위치마다 고유한 물결 무늬가 하나씩</strong> 만들어지는 거예요.</p>
+</section>
+<!-- ═══════════ 13 어텐션 세 종류 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">13</span><h2>어텐션이 세 군데에 들어간다고요? — 셀프, 마스크드, 인코더-디코더</h2></div>
+<p>트랜스포머 안에서 어텐션은 한 번만 쓰이지 않습니다. 세 군데에 들어갑니다.</p>
+<figure>
+<svg aria-label="어텐션 세 종류를 비교한 그림. 인코더 내부에서 단어끼리 서로 보는 셀프 어텐션, 디코더 내부에서 뒤쪽 단어를 가린 채 앞쪽만 보는 마스크드 셀프 어텐션, 디코더가 인코더를 보는 인코더-디코더 어텐션" role="img" viewbox="0 0 700 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="mg" markerheight="8" markerwidth="8" orient="auto" refx="6.4" refy="2.9"><path d="M0,0 L6.4,2.9 L0,5.8 z" fill="#3563e9"></path></marker>
+<marker id="mh" markerheight="8" markerwidth="8" orient="auto" refx="6.4" refy="2.9"><path d="M0,0 L6.4,2.9 L0,5.8 z" fill="#c2410c"></path></marker>
+</defs>
+<text fill="#2a4fc0" font-size="14" font-weight="700" x="30" y="30">1. Encoder Self-Attention — 인코더 안에서 서로 봅니다</text>
+<g font-size="13.5" text-anchor="middle">
+<rect fill="#eef3fe" height="36" rx="7" stroke="#c9d8f8" stroke-width="1.8" width="120" x="60" y="62"></rect><text fill="#2b3340" x="120" y="85">철수는</text>
+<rect fill="#eef3fe" height="36" rx="7" stroke="#c9d8f8" stroke-width="1.8" width="120" x="230" y="62"></rect><text fill="#2b3340" x="290" y="85">저녁을</text>
+<rect fill="#eef3fe" height="36" rx="7" stroke="#c9d8f8" stroke-width="1.8" width="120" x="400" y="62"></rect><text fill="#2b3340" x="460" y="85">먹었다</text>
+<rect fill="#dbe4f5" height="36" rx="7" stroke="#3563e9" stroke-width="2.2" width="110" x="545" y="62"></rect><text fill="#2a4fc0" font-weight="700" x="600" y="85">그는</text>
+</g>
+<path d="M580 60 C 480 10, 220 10, 130 58" fill="none" marker-end="url(#mg)" stroke="#3563e9" stroke-width="2.2"></path>
+<text fill="#5b6675" font-size="12.5" text-anchor="middle" x="350" y="120">"그는"을 볼 때 "철수는"과의 관계를 찾아냅니다</text>
+<line stroke="#e6eaf1" stroke-width="1.4" x1="30" x2="670" y1="138" y2="138"></line>
+<text fill="#c2410c" font-size="14" font-weight="700" x="30" y="166">2. Masked Decoder Self-Attention — 뒤쪽은 가립니다</text>
+<g font-size="13.5" text-anchor="middle">
+<rect fill="#fff5f0" height="36" rx="7" stroke="#e8b9a6" stroke-width="1.8" width="110" x="60" y="196"></rect><text fill="#2b3340" x="115" y="219">나는</text>
+<rect fill="#fff5f0" height="36" rx="7" stroke="#e8b9a6" stroke-width="1.8" width="110" x="190" y="196"></rect><text fill="#2b3340" x="245" y="219">오늘</text>
+<rect fill="#fdeeec" height="36" rx="7" stroke="#c2410c" stroke-width="2.2" width="130" x="320" y="196"></rect><text fill="#a33c2e" font-weight="700" x="385" y="219">학교에 ?</text>
+<rect fill="#e6eaf1" height="36" rx="7" stroke="#b6bfcc" stroke-dasharray="5 4" stroke-width="1.8" width="110" x="470" y="196"></rect><text fill="#9aa4b2" x="525" y="219">갔다</text>
+</g>
+<path d="M370 194 C 300 160, 190 160, 125 192" fill="none" marker-end="url(#mh)" stroke="#c2410c" stroke-width="2.2"></path>
+<g stroke="#9aa4b2" stroke-linecap="round" stroke-width="2.4">
+<line x1="512" x2="538" y1="248" y2="274"></line><line x1="538" x2="512" y1="248" y2="274"></line>
+</g>
+<text fill="#5b6675" font-size="12.5" text-anchor="middle" x="300" y="268">앞쪽은 봐도 되고, 뒤쪽 정답은 못 봅니다</text>
+<line stroke="#e6eaf1" stroke-width="1.4" x1="30" x2="670" y1="290" y2="290"></line>
+<text fill="#2a4fc0" font-size="14" font-weight="700" x="30" y="316">3. Encoder-Decoder Attention — 01번부터 08번까지 배운 바로 그것</text>
+<text fill="#5b6675" font-size="12.5" x="30" y="334">디코더가 인코더 쪽을 들여다봅니다. seq2seq에서의 어텐션과 동일합니다.</text>
+</svg>
+<figcaption>그림 8. 세 종류지만 원리는 하나입니다. 누가 누구를 보느냐만 다릅니다.</figcaption>
+</figure>
+<p><strong>첫 번째, Encoder Self-Attention입니다.</strong> 인코더의 입력 시퀀스 안에서 단어끼리의 관계를 보는 것입니다.</p>
+<p>self, 자기 자신이라는 말이 붙은 이유가 있습니다. 지금까지 본 어텐션은 디코더가 인코더를 들여다보는 것이었죠. 이건 입력 문장이 자기 자신을 들여다보는 겁니다.</p>
+<p>예를 들어 "철수는 저녁을 먹었다. 그는 배가 고팠었다."라는 문장이 있습니다. 여기서 '그는'을 볼 때 '철수는'과의 관계를 찾아내는 것, 이게 인코더 셀프 어텐션이 하는 일입니다.</p>
+<p><strong>두 번째, Masked Decoder Self-Attention입니다.</strong> 디코더의 입력 시퀀스 안에서 단어끼리의 관계를 봅니다. 여기서 중요한 건 masked, 가려졌다는 말입니다.</p>
+<p>디코더가 출력할 때 미래의 정답을 미리 보면 안 되기 때문에 일부러 가려 놓는 것입니다. 쉽게 말해 "나는 오늘 학교에 ___"를 예측하는 중인데 이미 "갔다"가 보이면 그건 컨닝이죠. 그래서 뒤에 올 단어를 일부러 가립니다.</p>
+<p><strong>세 번째, Encoder-Decoder Attention입니다.</strong> 디코더의 특정 위치가 인코더의 입력 시퀀스 단어들과 어떤 관계인지를 보는 것입니다.</p>
+<p>그런데 이건 사실 새로운 게 아닙니다. <strong>seq2seq에서의 어텐션과 동일합니다.</strong> 오늘 01번부터 08번까지 우리가 배운 바로 그것이에요. 그래서 네 단계를 그렇게 꼼꼼히 본 겁니다.</p>
+<button aria-controls="sum13" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum13',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum13">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>Encoder self-attention은 인코더의 입력 시퀀스 내 단어 간 관계를, Masked decoder self-attention은 디코더의 입력 시퀀스 내 단어 간 관계를, Encoder-decoder attention은 디코더의 특정 위치에 대한 인코더 입력 시퀀스 단어의 관계를 본다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>마스크드 셀프 어텐션은 뒤에 올 정답을 손으로 가리고 빈칸을 채우는 것.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>세 번째는 새로운 게 아니라 seq2seq의 어텐션과 동일하다.</p></div>
+</div>
+</section>
+<!-- ═══════════ 14 활용 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">14</span><h2>그런데 이거, 어디에 쓰이나요? — ChatGPT의 GPT가 바로 이것</h2></div>
+<p><strong>BERT와 GPT</strong> 같은 강력한 언어모델들이 전부 트랜스포머를 기반으로 개발됐습니다.</p>
+<p>간단히 소개하면 BERT는 트랜스포머의 인코더 부분을, GPT는 디코더 부분을 가져다 쓴 모델입니다. 같은 집에서 왼쪽 반, 오른쪽 반을 각각 떼어 간 셈이에요.</p>
+<p>그래서 우리가 흔히 아는 <strong>ChatGPT의 GPT가 바로 여기서 따온 겁니다.</strong></p>
+<p>즉 우리가 흔히 부르는 "지피티"는 사실 사이트 이름이 아니라 모델 이름이고, 정확한 서비스 명칭은 ChatGPT인 거죠. 오늘 이것만 알고 가셔도 어디 가서 한마디 하실 수 있습니다.</p>
+<p>번역기도 마찬가지입니다. 9편에서 파파고와 구글 번역이 seq2seq에서 출발했다고 말씀드렸는데, 지금은 트랜스포머 기반으로 돌아갑니다.</p>
+<p>글 말고 다른 분야에도 쓰입니다. 사진을 보고 분류하는 이미지 분류, 영상 처리, 사진을 문장으로 설명하는 이미지 캡셔닝, 음성을 글자로 받아 적는 speech-to-text까지요.</p>
+<p>유튜브 자동 자막, 사진 검색, 음성 비서. <strong>오늘 배운 구조가 그 아래에서 돌고 있습니다.</strong></p>
+</section>
+<!-- ═══════════ 보너스: 전체 구조도 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">보너스</span><h2>본문에 없는 이야기 — 트랜스포머의 전체 구조도</h2></div>
+<p>여기는 블로그 본문에 넣지 않은 내용입니다. 트랜스포머 안에 뭐가 어떤 순서로 쌓여 있는지를 그림 하나로 정리했어요.</p>
+<p>지금 다 이해하실 필요는 전혀 없습니다. <strong>다음 편에서 다룰 내용의 지도</strong> 정도로 보시면 됩니다.</p>
+<figure>
+<svg aria-label="트랜스포머의 전체 구조도. 왼쪽 인코더 블록은 임베딩과 포지셔널 인코딩, 멀티 헤드 어텐션, 더하기와 정규화, 피드 포워드 순서로 쌓이고, 오른쪽 디코더 블록은 마스크드 멀티 헤드 어텐션부터 시작해 인코더에서 화살표를 받는 멀티 헤드 어텐션을 거쳐 출력으로 이어진다" role="img" viewbox="0 -22 700 492" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="mi" markerheight="8" markerwidth="8" orient="auto" refx="6.4" refy="2.9"><path d="M0,0 L6.4,2.9 L0,5.8 z" fill="#5b6675"></path></marker>
+<marker id="mj" markerheight="8" markerwidth="8" orient="auto" refx="6.4" refy="2.9"><path d="M0,0 L6.4,2.9 L0,5.8 z" fill="#c2410c"></path></marker>
+</defs>
+<rect fill="#f7f9fc" height="330" rx="12" stroke="#c3ccda" stroke-width="1.8" width="262" x="36" y="56"></rect>
+<text fill="#2a4fc0" font-size="14" font-weight="700" x="46" y="44">인코더 (여러 층)</text>
+<rect fill="#f7f9fc" height="330" rx="12" stroke="#c3ccda" stroke-width="1.8" width="262" x="402" y="56"></rect>
+<text fill="#2a4fc0" font-size="14" font-weight="700" x="412" y="44">디코더 (여러 층)</text>
+<g fill="#2b3340" font-size="12.5" text-anchor="middle">
+<rect fill="#eef3fe" height="34" rx="6" stroke="#c9d8f8" width="214" x="60" y="330"></rect><text x="167" y="352">임베딩 + 포지셔널 인코딩</text>
+<rect fill="#dbe4f5" height="34" rx="6" stroke="#8ba3d6" width="214" x="60" y="268"></rect><text x="167" y="290">멀티 헤드 어텐션</text>
+<rect fill="#ffffff" height="30" rx="6" stroke="#c3ccda" width="214" x="60" y="214"></rect><text x="167" y="234">더하기 &amp; 정규화</text>
+<rect fill="#ffffff" height="30" rx="6" stroke="#c3ccda" width="214" x="60" y="160"></rect><text x="167" y="180">피드 포워드</text>
+<rect fill="#ffffff" height="30" rx="6" stroke="#c3ccda" width="214" x="60" y="106"></rect><text x="167" y="126">더하기 &amp; 정규화</text>
+</g>
+<g stroke="#5b6675" stroke-width="1.8">
+<line marker-end="url(#mi)" x1="167" x2="167" y1="330" y2="308"></line>
+<line marker-end="url(#mi)" x1="167" x2="167" y1="268" y2="250"></line>
+<line marker-end="url(#mi)" x1="167" x2="167" y1="214" y2="196"></line>
+<line marker-end="url(#mi)" x1="167" x2="167" y1="160" y2="142"></line>
+<line marker-end="url(#mi)" x1="167" x2="167" y1="420" y2="370"></line>
+</g>
+<text fill="#5b6675" font-size="13" text-anchor="middle" x="167" y="440">입력 문장</text>
+<g fill="#2b3340" font-size="12.5" text-anchor="middle">
+<rect fill="#eef3fe" height="34" rx="6" stroke="#c9d8f8" width="214" x="426" y="330"></rect><text x="533" y="352">임베딩 + 포지셔널 인코딩</text>
+<rect fill="#fdeeec" height="34" rx="6" stroke="#c2410c" width="214" x="426" y="276"></rect><text x="533" y="298">마스크드 멀티 헤드 어텐션</text>
+<rect fill="#ffffff" height="30" rx="6" stroke="#c3ccda" width="214" x="426" y="226"></rect><text x="533" y="246">더하기 &amp; 정규화</text>
+<rect fill="#dbe4f5" height="34" rx="6" stroke="#8ba3d6" width="214" x="426" y="172"></rect><text x="533" y="194">멀티 헤드 어텐션</text>
+<rect fill="#ffffff" height="30" rx="6" stroke="#c3ccda" width="214" x="426" y="122"></rect><text x="533" y="142">더하기 &amp; 정규화</text>
+<rect fill="#ffffff" height="30" rx="6" stroke="#c3ccda" width="214" x="426" y="72"></rect><text x="533" y="92">피드 포워드</text>
+</g>
+<g stroke="#5b6675" stroke-width="1.8">
+<line marker-end="url(#mi)" x1="533" x2="533" y1="330" y2="316"></line>
+<line marker-end="url(#mi)" x1="533" x2="533" y1="276" y2="262"></line>
+<line marker-end="url(#mi)" x1="533" x2="533" y1="226" y2="212"></line>
+<line marker-end="url(#mi)" x1="533" x2="533" y1="172" y2="158"></line>
+<line marker-end="url(#mi)" x1="533" x2="533" y1="122" y2="108"></line>
+<line marker-end="url(#mi)" x1="533" x2="533" y1="72" y2="28"></line>
+<line marker-end="url(#mi)" x1="533" x2="533" y1="420" y2="370"></line>
+</g>
+<text fill="#5b6675" font-size="13" text-anchor="middle" x="533" y="14">출력 단어</text>
+<text fill="#5b6675" font-size="13" text-anchor="middle" x="533" y="440">지금까지 만든 출력</text>
+<path d="M278 120 C 330 120, 350 189, 420 189" fill="none" marker-end="url(#mj)" stroke="#c2410c" stroke-width="2.2"></path>
+<text fill="#c2410c" font-size="12" font-weight="700" text-anchor="middle" x="350" y="166">인코더-디코더 어텐션</text>
+</svg>
+<figcaption>그림 9. 파란 상자 세 개가 13번에서 본 어텐션 세 종류입니다. 주황 화살표가 디코더에서 인코더로 건너가는 자리예요.</figcaption>
+</figure>
+<p>여기서 "멀티 헤드"라는 말이 눈에 띄실 텐데요. 어텐션을 한 번만 하는 게 아니라 여러 관점에서 동시에 계산한다는 뜻입니다. 이것도 다음 편에서 다룹니다.</p>
+</section>
+<!-- ═══════════ 필기 노트 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">노트</span><h2>여기까지, 손으로 정리하면 이렇게</h2></div>
+
+
+
+
+</section>
+<!-- ═══════════ 용어 미니사전 ═══════════ -->
+<section class="card dict">
+<div class="sec-head"><span class="sec-num">사전</span><h2>용어 미니사전</h2></div>
+<dl>
+<dt>어텐션</dt><dd>전체 입력 시퀀스를 동일한 가중치로 참고하는 것이 아니라, 해당 시점의 예측과 관련이 있는 부분에 주목하여 참고하는 메커니즘</dd>
+<dt>닷-프로덕트 어텐션</dt><dd>내적 연산을 바탕으로 어텐션 값을 계산하는 방식의 어텐션 메커니즘</dd>
+<dt>내적</dt><dd>두 벡터가 얼마나 같은 방향을 향하는지, 즉 유사도를 나타내는 연산</dd>
+<dt>어텐션 점수</dt><dd>디코더의 t시점 은닉 상태와 인코더의 i시점 은닉 상태를 내적하여 산출한 스칼라 값으로, 두 시점 사이의 연관성을 나타냄</dd>
+<dt>어텐션 가중치</dt><dd>어텐션 점수에 소프트맥스를 적용해 전체 합이 1이 되도록 변환한 값으로, 클수록 현재 출력값에 대한 그 입력값의 영향이 큼</dd>
+<dt>어텐션 가중치 분포 벡터</dt><dd>디코더의 한 시점에 대한 어텐션 가중치들을 모아 놓은 벡터</dd>
+<dt>어텐션 값 벡터</dt><dd>인코더의 각 시점 은닉 상태에 어텐션 가중치를 적용해 가중합한 결과 벡터</dd>
+<dt>연결</dt><dd>두 벡터를 나란히 이어 붙여 하나로 만드는 연산</dd>
+<dt>트랜스포머</dt><dd>어텐션 메커니즘을 기반으로 하는 인코더-디코더 구조로, 인코더와 디코더를 각각 여러 층 쌓아 자연어 처리에 강력한 성능을 보이는 모델</dd>
+<dt>임베딩</dt><dd>단어를 모델이 다룰 수 있는 특정 크기의 숫자 벡터로 변환하는 것</dd>
+<dt>임베딩 벡터</dt><dd>임베딩을 거쳐 만들어진, 단어 하나를 나타내는 숫자 묶음</dd>
+<dt>포지셔널 인코딩</dt><dd>문장을 한 번에 입력받는 트랜스포머에서 단어의 위치 정보를 따로 반영하기 위해, 위치마다 다른 값을 갖는 벡터를 만들어 임베딩 벡터에 더해 주는 것</dd>
+<dt>셀프 어텐션</dt><dd>하나의 시퀀스 안에서 단어끼리의 관계를 보는 어텐션</dd>
+<dt>Masked Decoder Self-Attention</dt><dd>디코더가 미래 시점의 단어를 참고하지 못하도록 가린 채 수행하는 셀프 어텐션</dd>
+<dt>Encoder-Decoder Attention</dt><dd>디코더의 특정 위치와 인코더의 입력 시퀀스 단어 사이의 관계를 보는 어텐션으로, seq2seq의 어텐션과 동일</dd>
+<dt>BERT</dt><dd>트랜스포머의 인코더 부분을 기반으로 개발된 언어모델</dd>
+<dt>GPT</dt><dd>트랜스포머의 디코더 부분을 기반으로 개발된 언어모델</dd>
+</dl>
+</section>
+<!-- ═══════════ O/X 퀴즈 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">퀴즈</span><h2>오늘 내용, 내 것이 됐을까? O/X 3문제</h2></div>
+<div class="q-item" data-answer="O" data-explain="맞습니다. 그것이 어텐션의 기본 아이디어입니다. 다만 전체를 똑같은 비중으로 보는 게 아니라, 그 시점의 예측과 관련 있는 부분에 주목해서 봅니다. 오픈북을 매번 다시 펴되 형광펜이 그어진 쪽을 더 본다고 생각하시면 됩니다.">
+<p class="q-text">1. 어텐션은 디코더가 단어를 출력하는 매 시점마다 인코더의 전체 입력 시퀀스를 다시 참고한다.</p>
+<button class="q-btn" onclick="answerQuiz(this,'O')">O</button>
+<button class="q-btn" onclick="answerQuiz(this,'X')">X</button>
+<div class="q-feedback"></div>
+</div>
+<div class="q-item" data-answer="X" data-explain="반대입니다. 어텐션 가중치가 클수록 현재 출력값에 대한 그 입력값의 영향이 커집니다. 형광펜이 진하게 칠해진 단어가 답에 더 많이 반영되는 거예요.">
+<p class="q-text">2. 어텐션 가중치가 클수록 현재 출력값에 대한 그 입력값의 영향은 작아진다.</p>
+<button class="q-btn" onclick="answerQuiz(this,'O')">O</button>
+<button class="q-btn" onclick="answerQuiz(this,'X')">X</button>
+<div class="q-feedback"></div>
+</div>
+<div class="q-item" data-answer="O" data-explain="맞습니다. RNN은 단어를 순차적으로 받아 순서를 저절로 알았지만, 트랜스포머는 전체 문장을 한 번에 받습니다. 그래서 포지셔널 인코딩으로 위치 정보를 따로 더해 줍니다.">
+<p class="q-text">3. 트랜스포머는 문장을 한 번에 입력받기 때문에, 단어의 위치 정보를 따로 넣어 주어야 한다.</p>
+<button class="q-btn" onclick="answerQuiz(this,'O')">O</button>
+<button class="q-btn" onclick="answerQuiz(this,'X')">X</button>
+<div class="q-feedback"></div>
+</div>
+</section>
+<!-- ═══════════ 전체 요약 ═══════════ -->
+<section class="card final-card">
+<button aria-controls="finalSummary" aria-expanded="false" class="sum-btn" data-close="전체 요약 닫기 ▴" data-open="한눈에 보는 전체 요약 ▾" onclick="toggleSummary('finalSummary',this)">한눈에 보는 전체 요약 ▾</button>
+<div class="sum-box final-box" id="finalSummary">
+<div class="sum-item"><span class="sum-label">🎯 한 줄 정리</span><p>어텐션은 답을 한 글자 쓸 때마다 오픈북을 처음부터 다시 펴되 관련 있는 쪽에만 형광펜을 긋는 것이고, 트랜스포머는 그 형광펜 하나만 남기고 순서대로 읽는 습관을 통째로 버린 모델이다.</p></div>
+<div class="sum-item"><span class="sum-label">📌 오늘의 핵심 개념</span><p>어텐션은 디코더에서 출력 단어를 예측하는 매 시점마다 인코더에 입력된 전체 시퀀스를 다시 한 번 참고하는 메커니즘입니다. 이때 전체를 동일한 가중치로 참고하는 것이 아니라, 해당 시점의 예측과 관련이 있는 부분에 주목하여 참고합니다. 트랜스포머는 어텐션 메커니즘을 기반으로 하는 인코더-디코더 구조로, 인코더와 디코더를 각각 여러 층 쌓아 자연어 처리에 강력한 성능을 보이는 모델입니다. RNN 기반 seq2seq는 고정된 크기의 맥락 벡터에 모든 정보를 압축해야 해서 정보 손실이 있었고, 한 번에 한 단어씩 처리해서 느렸습니다. 트랜스포머는 인코더-디코더 구조는 유지하면서 RNN을 제거하고 어텐션만 사용해 이 두 문제를 개선했습니다.</p></div>
+<div class="sum-item"><span class="sum-label">⚙️ 가장 중요한 작동 원리</span><p>닷-프로덕트 어텐션은 네 단계입니다. 1단계 어텐션 점수는 디코더의 t시점 은닉 상태와 인코더의 각 시점 은닉 상태를 내적해 스칼라 값을 얻습니다. 2단계 어텐션 가중치 분포 벡터는 그 점수들에 소프트맥스를 적용해 전체 합이 1이 되는 벡터로 바꿉니다. 3단계 어텐션 값 벡터는 인코더의 각 시점 은닉 상태에 이 가중치를 적용해 가중합합니다. 4단계 최종 디코더 출력은 어텐션 값 벡터와 디코더의 t시점 은닉 상태를 연결(concatenate)해 디코더 출력층의 입력으로 사용하고, 이후는 seq2seq와 동일합니다. 그리고 트랜스포머는 문장을 한 번에 입력받기 때문에, 위치에 따라 서로 다른 값을 갖는 포지셔널 인코딩 벡터를 만들어 임베딩 벡터에 더해 줍니다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 비유로 한 번에</span><p>어텐션은 문제를 풀 때마다 오픈북을 처음부터 다시 펴되 관련된 쪽에 형광펜을 긋고 읽는 것. 어텐션 점수는 키보드와 마우스처럼 두 단어가 얼마나 어울리는지 매긴 점수. 어텐션 가중치는 형광펜의 진하기. 어텐션 값은 점심·수업·고백 중에서 고백 이야기만 크게 부풀려 남는 것. 연결은 그 부풀려진 생각을 지금 하던 말에 이어 붙여 입 밖으로 내는 것. seq2seq의 맥락 벡터는 칸이 늘어나지 않는 A4 한 장짜리 요약 양식. 트랜스포머의 병렬 처리는 계산대 한 줄 대신 창구 여러 개를 동시에 여는 것. 포지셔널 인코딩은 한 번에 들어온 단어들에게 번호표를 붙여 주는 것. 마스크드 셀프 어텐션은 뒤에 올 정답을 손으로 가리고 빈칸을 채우는 것.</p></div>
+<div class="sum-item"><span class="sum-label">🎓 전공자·관심자용 요약</span>
+<div class="expert">어텐션(attention)은 RNN 기반 seq2seq 모델의 한계에서 출발합니다. 고정된 크기의 맥락 벡터에 모든 정보를 압축하면서 정보 손실이 발생하고, 기울기 소실(vanishing gradient)에 따른 장기 의존성(long-term dependency) 문제가 겹쳐, 입력 시퀀스가 길어질수록 출력 시퀀스의 예측 정확도가 떨어집니다. 기본 아이디어는 디코더에서 출력 단어를 예측하는 매 시점마다 인코더에 입력된 전체 시퀀스를 다시 한 번 참고하되, 전체를 동일한 가중치로 참고하지 않고 해당 시점의 예측과 관련이 있는 부분에 주목하여(attention) 참고하는 것입니다. 닷-프로덕트 어텐션(dot-product attention)은 내적 연산을 바탕으로 어텐션 값을 계산하는 어텐션 메커니즘입니다. 어텐션 점수(attention score)는 디코더의 t시점 은닉 상태 s_t와 인코더의 i시점 은닉 상태 h_i를 내적(s_t^T h_i)하여 산출한 스칼라 값으로, t시점의 출력과 i시점의 입력 사이 연관성을 나타냅니다. 수학적으로 벡터 내적은 두 벡터가 얼마나 같은 방향을 향하는지, 즉 유사도를 표현합니다. 디코더 t시점의 은닉 상태와 인코더의 모든 시점 은닉 상태에 대한 어텐션 점수의 모음을 e_t로 정의합니다. 어텐션 가중치(attention weight) 분포 벡터는 e_t에 softmax를 적용해 전체 합이 1이 되는 벡터로 변환한 것으로, alpha_t = softmax(e_t)입니다. 어텐션 가중치가 클수록 현재 출력값에 대한 입력값의 영향이 큽니다. 어텐션 값(attention value) 벡터는 인코더의 각 시점 은닉 상태에 alpha_t를 적용하여 가중합(weighted sum)을 수행해 산출하며, 인코더 입력 시퀀스의 맥락을 포함한다는 의미에서 맥락 벡터로도 부르지만 seq2seq의 맥락 벡터와는 다른 개념입니다. 최종 디코더 출력은 이 벡터와 디코더의 t시점 은닉 상태를 연결(concatenate)하여 디코더 출력층의 입력으로 사용하고, 이후 seq2seq와 동일한 방식으로 산출합니다. 트랜스포머(Transformer)는 어텐션 메커니즘을 기반으로 하는 인코더-디코더 구조로, 인코더와 디코더를 각각 여러 층 쌓아 자연어 처리에 강력한 성능을 보이는 모델입니다(Vaswani et al., 2017, "Attention is all you need"). 기존 RNN 기반 seq2seq는 장기 의존성 문제와 더불어 입력 시퀀스를 한 번에 한 단어씩 순차적으로 처리하므로 학습 및 추론 속도가 느렸습니다. 트랜스포머는 인코더-디코더 구조는 유지하면서 RNN 구조를 제거하고 어텐션 메커니즘만 사용하여 두 문제를 개선했습니다. Flexible한 구조를 가지므로 이미지 분류, 영상 처리, 이미지 캡셔닝, speech-to-text 등 다양한 분야에서 사용되며, BERT와 GPT 등의 언어모델이 트랜스포머를 기반으로 개발되었습니다. 입력 임베딩은 seq2seq와 동일하게 입력 시퀀스의 각 시점 입력값이 임베딩층을 통과해 특정 크기의 임베딩 벡터로 변환되어 전달되는 과정입니다. 포지셔널 인코딩(positional encoding)은 단어를 순차적으로 입력받지 않고 전체 문장을 한 번에 입력받기 때문에 필요하며, 위치에 따라 서로 다른 값을 갖는 포지셔널 인코딩 벡터를 만들어 임베딩 벡터에 element-wise로 더해 줌으로써 문장 내 위치에 따른 임베딩 벡터 간 거리 정보를 반영합니다. 각 위치별 인코딩 값은 sine/cosine 함수 기반으로 정의되며, PE(pos, 2i) = sin(pos / 10000^(2i/d_model)), PE(pos, 2i+1) = cos(pos / 10000^(2i/d_model))입니다. pos는 입력 시퀀스에서의 위치, i는 임베딩 벡터의 차원 인덱스, d_model은 트랜스포머 모든 층에서의 출력 차원(seq2seq의 은닉 상태, CNN의 특징 맵 크기에 대응)으로 원 논문에서는 512입니다. 포지셔널 인코딩 값은 위치 벡터값이 너무 크지 않아 의미 정보가 변질되지 않아야 하고, 같은 위치의 토큰은 항상 같은 위치 벡터값을 가지며, 멀리 떨어진 위치 벡터끼리는 큰 차이를 가져야 한다는 조건을 만족합니다. 트랜스포머의 어텐션 메커니즘은 세 가지로, Encoder self-attention은 인코더의 입력 시퀀스 내 단어 간 관계를, Masked decoder self-attention은 디코더의 입력 시퀀스 내 단어 간 관계를, Encoder-decoder attention은 디코더의 특정 위치에 대한 인코더 입력 시퀀스 단어의 관계를 보며 세 번째는 seq2seq의 어텐션과 동일합니다. 셀프 어텐션의 Query·Key·Value 기반 계산 과정과 scaled dot-product attention, multi-head attention은 다음 편에서 다룹니다.</div>
+</div>
+<div class="sum-item"><span class="sum-label">👉 다음 편 예고</span><p>오늘 13번에서 셀프 어텐션의 이름만 소개하고 계산 과정은 넘어갔습니다. 다음 시간에 그걸 제대로 다룹니다. 미리 한 가지만 흘리자면, 셀프 어텐션은 도서관에서 책을 찾는 과정과 아주 닮았습니다. 내가 찾고 싶은 내용이 있고, 책등에 붙은 제목과 분류번호가 있고, 책을 펼쳤을 때 나오는 실제 내용이 있죠. 이 세 가지에 각각 알파벳 한 글자씩 이름이 붙어 있습니다.</p></div>
+</div>
+</section>
+<footer><a href="https://blog.naver.com/study_611/224527122759">네이버 원문 읽기</a> · <a id="lesson-index" href="index.html">전체 수업 목차로 돌아가기</a><br>
+    이 글은 수업 내용을 제 필기 노트로 다시 정리해 재구성한 학습 노트입니다.<br/>
+    ⓒ yeongjinjoo · AI 쉽게 알기 시리즈
+  </footer>
+</div>
+
+<script>
+// 요약 박스 열고 닫기: 버튼이 가리키는 id의 박스만 토글
+function toggleSummary(id, btn){
+  var box = document.getElementById(id);
+  var opened = box.classList.toggle('open');
+  btn.textContent = opened ? btn.dataset.close : btn.dataset.open;
+  btn.setAttribute('aria-expanded', opened);
+}
+
+// O/X 퀴즈: 정답 여부와 해설 표시
+function answerQuiz(btn, choice){
+  var q = btn.closest('.q-item');
+  var buttons = q.querySelectorAll('.q-btn');
+  for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('sel');
+  btn.classList.add('sel');
+  var ok = (choice === q.dataset.answer);
+  var fb = q.querySelector('.q-feedback');
+  fb.textContent = (ok ? '⭕ 정답! ' : '❌ 아쉬워요. 정답은 ' + q.dataset.answer + '. ') + q.dataset.explain;
+  fb.className = 'q-feedback show ' + (ok ? 'good' : 'bad');
+}
+
+// 읽기 진행률 바
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  document.getElementById('progressBar').style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+});
+
+
+</script>
+</body>
+</html>

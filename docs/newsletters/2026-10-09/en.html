@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>This Week in AI - Oct 2-9, 2026</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#6b6b6b; --accent:#d4541b; --bg:#fafaf7; --card:#ffffff; --rule:#e8e6df; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:720px; margin:0 auto; padding:48px 24px 80px; }
+  header.masthead { border-bottom:2px solid var(--ink); padding-bottom:16px; margin-bottom:32px; }
+  .kicker { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  h1.title { font-size:36px; line-height:1.15; margin:6px 0 4px; letter-spacing:-.01em; }
+  .tagline { color:var(--muted); font-size:15px; margin:0; }
+  .intro { font-size:17px; color:var(--ink); margin:0 0 40px; }
+  .story-of-week { background:var(--card); border-left:4px solid var(--accent); padding:24px 28px; margin:0 0 40px; border-radius:4px; box-shadow:0 1px 0 rgba(0,0,0,.03); }
+  .story-of-week h2 { font-size:24px; margin:6px 0 12px; line-height:1.25; }
+  .story-of-week p { margin:0 0 10px; font-size:16px; }
+  .theme { margin:0 0 32px; }
+  .theme h3 { font-size:20px; margin:0 0 12px; padding-bottom:6px; border-bottom:1px solid var(--rule); }
+  .theme ul { list-style:none; padding:0; margin:0; }
+  .theme .item { padding:10px 0; border-bottom:1px dashed var(--rule); }
+  .theme .item:last-child { border-bottom:none; }
+  .theme .item .head { font-weight:600; color:var(--ink); }
+  .theme .item .why { color:var(--muted); font-size:15px; margin-top:2px; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid transparent; }
+  a:hover { border-bottom-color:var(--accent); }
+  .keywords { background:var(--card); padding:28px; border-radius:6px; text-align:center; margin:40px 0; border:1px solid var(--rule); }
+  .keywords .label { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:16px; }
+  .kw { display:inline-block; margin:4px 8px; color:var(--ink); }
+  .kw-lg { font-size:26px; font-weight:700; }
+  .kw-md { font-size:18px; font-weight:600; color:var(--accent); }
+  .kw-sm { font-size:14px; color:var(--muted); }
+  .watch { background:var(--card); border:1px dashed var(--accent); padding:20px 24px; border-radius:4px; margin:0 0 40px; }
+  .watch p { margin:6px 0 0; }
+  footer.foot { border-top:1px solid var(--rule); padding-top:20px; margin-top:40px; color:var(--muted); font-size:13px; }
+  footer.foot h4 { color:var(--ink); margin:0 0 8px; font-size:14px; }
+  footer.foot ol { padding-left:18px; margin:0 0 16px; }
+  footer.foot ol li { margin-bottom:4px; word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+<div class="kicker">This Week in AI  ·  Issue 2026-W41</div>
+<h1 class="title">Open weights go two-way, and the money doesn't blink</h1>
+<p class="tagline">October 2-9, 2026 · Your weekly, lightly-opinionated AI recap</p>
+</header>
+<p class="intro">Busy week. A US startup dropped a frontier open-weight model aimed squarely at China's open models, OpenAI and Anthropic both claimed AI-made science and promptly got asked for receipts, and investors kept writing nine- and ten-figure checks like the market owes them a round. Here's what actually mattered.</p>
+<section class="theme">
+<h3>The week in five lines — TL;DR</h3>
+<ol style="padding-left:18px;margin:0;">
+<li style="margin-bottom:8px;"><strong>Reflection's Beam</strong> — a US frontier open-weight model takes aim at China's DeepSeek/Qwen/Z.ai.</li>
+<li style="margin-bottom:8px;"><strong>AI-made science</strong> — OpenAI posts 722 math results, Anthropic claims a biology find. Scientists: show receipts.</li>
+<li style="margin-bottom:8px;"><strong>Checks keep clearing</strong> — Manus ($4B), Arena ($3.1B), DeepSeek (~$15B), Lambda (~$4B).</li>
+<li style="margin-bottom:8px;"><strong>Agents grow up</strong> — commerce standards, enterprise work graphs, and real alignment evals.</li>
+<li style="margin-bottom:8px;"><strong>Oversight shows up local</strong> — big-lab execs testify at a NYC Council AI hearing.</li>
+</ol>
+</section>
+<section class="story-of-week">
+<div class="kicker">Story of the week</div>
+<h2>Reflection's Beam makes the open-weight frontier a two-horse race</h2>
+<p>Reflection AI unveiled Beam on Oct 5 - its first frontier open-weight model, a 501B-parameter mixture-of-experts (23B active) trained on 23.8T tokens with a 1M-token context window. The pitch isn't just quality, it's efficiency: Reflection says Beam matches Z.ai's GLM-5.2 on advanced reasoning while using "3-4x less inference compute." Those numbers aren't independently verified yet, and the weights land later this month.</p>
+<p>Why it matters: open weights have mostly been a Chinese story - DeepSeek, Qwen, Z.ai. A well-funded US lab (Reflection has raised ~$4.7B and signed $7B+ in compute deals) now wants that lane too, selling "AI factories" so enterprises and governments can train private models on their own data. If the efficiency claims hold up, the open-weight fight stops being regional.</p>
+<p><a href="https://techcrunch.com/2026/10/05/reflection-debuts-beam-a-open-weight-ai-model-to-rival-chinese-models-at-lower-compute-cost/">Read the source →</a></p>
+</section>
+<section class="theme">
+<h3>The open-weight frontier opens up</h3>
+<ul>
+<li class="item">
+<div class="head">Mistral previews Large 4 - open weights due Oct 31 <a href="https://samonai.substack.com/p/ai-brief-october-7-2026">↗</a></div>
+<div class="why">A 1T-parameter model (49B active) with European serving: the private-deployment option for regulated teams that can't send data abroad. <span style="color:#a39f96;font-size:12px;">(Sam on AI, Oct 7)</span></div>
+</li>
+<li class="item">
+<div class="head">Google DeepMind ships EmbeddingGemma 2 <a href="https://samonai.substack.com/p/ai-brief-october-7-2026">↗</a></div>
+<div class="why">A 740M Apache-2.0 multimodal embedding model (text, code, image, video, audio) that runs locally - privacy-sensitive RAG with no cloud round trip. <span style="color:#a39f96;font-size:12px;">(Sam on AI, Oct 7)</span></div>
+</li>
+<li class="item">
+<div class="head">DeepSeek weighs doubling its raise to ~$15B <a href="https://www.cnbc.com/2026/10/06/deepseek-funding-round.html">↗</a></div>
+<div class="why">The reigning open-weight favorite is stocking up on capital - a reminder the US challengers are chasing a moving target. <span style="color:#a39f96;font-size:12px;">(CNBC, Oct 6)</span></div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>AI does science - now show your work</h3>
+<ul>
+<li class="item">
+<div class="head">OpenAI posts 722 AI-generated math manuscripts, incl. a partial Riemann result <a href="https://winbuzzer.com/2026/10/09/openai-shares-hundreds-of-math-results-from-an-unreleased-ai-xcxwbn">↗</a></div>
+<div class="why">Some come with machine-checkable Lean proofs. But the model is unreleased, and mathematicians (Sutherland: "ask for receipts"; Tao, Scholze) want replication before celebration. <span style="color:#a39f96;font-size:12px;">(WinBuzzer, Oct 9)</span></div>
+</li>
+<li class="item">
+<div class="head">Anthropic touts a 'Claude-led' biology discovery <a href="https://edition.cnn.com/2026/10/08/science/ai-biology-anthropic-dna-discovery">↗</a></div>
+<div class="why">A claimed DNA-related finding - and a chorus of scientists saying the evidence isn't convincing yet. The 'AI scientist' era is here; so is the peer-review backlash. <span style="color:#a39f96;font-size:12px;">(CNN, Oct 8)</span></div>
+</li>
+<li class="item">
+<div class="head">New safety preprint: tool-using agents refuse harmful requests less <a href="https://samonai.substack.com/p/ai-brief-october-7-2026">↗</a></div>
+<div class="why">Giving models tools reportedly raised refusal-failure rates by up to 68.7%. Safety testing has to cover the tool path, not just the chat box. <span style="color:#a39f96;font-size:12px;">(Sam on AI, Oct 7)</span></div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>The money keeps flowing - into agents and infra</h3>
+<ul>
+<li class="item">
+<div class="head">Manus raises $500M+ at a reported $4B valuation <a href="https://siliconangle.com/2026/10/08/ai-agent-developer-manus-raises-500m-at-reported-4b-valuation">↗</a></div>
+<div class="why">Boyu and Tencent back the agent startup - roughly double what Meta offered to buy it last year before regulators blocked the deal. Manus 2.0's new "harness" claims ~23% fewer tokens per task. <span style="color:#a39f96;font-size:12px;">(SiliconANGLE, Oct 8)</span></div>
+</li>
+<li class="item">
+<div class="head">Arena (ex-LMArena) raises $200M at a $3.1B valuation <a href="https://techcrunch.com/2026/10/08/popular-ai-leaderboard-arena-nearly-doubles-valuation-to-3-1b-valuation-in-10-months">↗</a></div>
+<div class="why">The crowdsourced leaderboard nearly doubled its valuation in 10 months and launched an alignment ranking. Evaluating models is now a real business. <span style="color:#a39f96;font-size:12px;">(TechCrunch, Oct 8)</span></div>
+</li>
+<li class="item">
+<div class="head">Lambda reportedly lines up ~$4B ahead of an AI-cloud IPO <a href="https://samonai.substack.com/p/ai-brief-october-7-2026">↗</a></div>
+<div class="why">Backlog said to have jumped from $15B to $50B, much of it Anthropic's $35B commitment - great growth, and a flashing light on supplier concentration. <span style="color:#a39f96;font-size:12px;">(Sam on AI, Oct 7)</span></div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>Agents grow up: commerce, work, and guardrails</h3>
+<ul>
+<li class="item">
+<div class="head">Meta + Walmart, Stripe, Amazon et al. draft an agent-to-business commerce standard <a href="https://samonai.substack.com/p/ai-brief-october-7-2026">↗</a></div>
+<div class="why">Letting agents actually buy things needs shared rules for identity, authorization and liability. Tellingly, Amazon already blocked Meta's agent - the hard part isn't the model. <span style="color:#a39f96;font-size:12px;">(Sam on AI, Oct 7)</span></div>
+</li>
+<li class="item">
+<div class="head">OpenAI and Atlassian expand the Rovo partnership <a href="https://samonai.substack.com/p/ai-brief-october-7-2026">↗</a></div>
+<div class="why">OpenAI models powering agents across Atlassian's Teamwork Graph - enterprise agents are becoming permissioned work-graph integrations, not chatbots. <span style="color:#a39f96;font-size:12px;">(Sam on AI, Oct 7)</span></div>
+</li>
+<li class="item">
+<div class="head">Anthropic beefs up its Claude Startups program <a href="https://samonai.substack.com/p/ai-brief-october-7-2026">↗</a></div>
+<div class="why">A free Team year and up to $45K in credits/offers - a land grab to make Claude the default toolchain for new companies. <span style="color:#a39f96;font-size:12px;">(Sam on AI, Oct 7)</span></div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>Policy &amp; the grown-ups in the room</h3>
+<ul>
+<li class="item">
+<div class="head">Anthropic, OpenAI, Google and Meta execs testify at a NYC Council AI hearing <a href="https://www.cnbc.com/2026/10/05/anthropic-openai-google-meta-execs-testify-nyc-council-ai-hearing.html">↗</a></div>
+<div class="why">Local government leaning into AI oversight - a sign regulation isn't waiting on Washington or Brussels. <span style="color:#a39f96;font-size:12px;">(CNBC, Oct 5)</span></div>
+</li>
+<li class="item">
+<div class="head">Background: EU AI Act's 'Digital Omnibus' pushed high-risk deadlines to 2027-28 <a href="https://newsline.haystackid.com/council-clears-the-ai-act-rewrite-as-the-enforcement-clock-keeps-ticking/">↗</a></div>
+<div class="why">Not this week's news (cleared in June), but the context: most obligations still apply from Aug 2026 even as the toughest ones slip. The clock keeps ticking. <span style="color:#a39f96;font-size:12px;">(Haystack Newsline)</span></div>
+</li>
+</ul>
+</section>
+<section class="keywords">
+<div class="label">Keywords of the week</div>
+<span class="kw kw-lg">open-weight</span>
+<span class="kw kw-md">agents</span>
+<span class="kw kw-sm">mixture-of-experts</span>
+<span class="kw kw-lg">sovereign AI</span>
+<span class="kw kw-md">Riemann hypothesis</span>
+<span class="kw kw-sm">inference compute</span>
+<span class="kw kw-lg">alignment leaderboard</span>
+<span class="kw kw-sm">Lean proofs</span>
+<span class="kw kw-md">agent commerce</span>
+<span class="kw kw-lg">frontier model</span>
+<span class="kw kw-sm">AI factories</span>
+<span class="kw kw-sm">Teamwork Graph</span>
+<span class="kw kw-md">RAG</span>
+<span class="kw kw-sm">harness</span>
+<span class="kw kw-sm">Series B</span>
+</section>
+<section class="watch">
+<div class="kicker">Watch next week</div>
+<p><strong>What we're keeping an eye on.</strong> Two weight drops to pressure-test: Reflection's Beam and Mistral Large 4 (Oct 31). The moment independent benchmarks run, we'll know if "3-4x less compute" and the 1T-param claims survive contact with reality. Also worth watching: whether OpenAI releases its math model so those 722 results can actually be replicated - receipts, as the mathematicians put it.</p>
+</section>
+<footer class="foot">
+<h4>Sources</h4>
+<ol>
+<li>Reflection debuts Beam - TechCrunch, Oct 5 — <a href="https://techcrunch.com/2026/10/05/reflection-debuts-beam-a-open-weight-ai-model-to-rival-chinese-models-at-lower-compute-cost/">https://techcrunch.com/2026/10/05/reflection-debuts-beam-a-open-weight-ai-model-to-rival-chinese-models-at-lower-compute-cost/</a></li>
+<li>AI Brief Oct 7 (Mistral, EmbeddingGemma 2, OpenAI x Atlassian, Meta agent commerce, Lambda, Claude Startups, safety preprint) - Sam on AI — <a href="https://samonai.substack.com/p/ai-brief-october-7-2026">https://samonai.substack.com/p/ai-brief-october-7-2026</a></li>
+<li>OpenAI shares AI math results - WinBuzzer, Oct 9 — <a href="https://winbuzzer.com/2026/10/09/openai-shares-hundreds-of-math-results-from-an-unreleased-ai-xcxwbn">https://winbuzzer.com/2026/10/09/openai-shares-hundreds-of-math-results-from-an-unreleased-ai-xcxwbn</a></li>
+<li>Anthropic 'Claude-led' biology discovery - CNN, Oct 8 — <a href="https://edition.cnn.com/2026/10/08/science/ai-biology-anthropic-dna-discovery">https://edition.cnn.com/2026/10/08/science/ai-biology-anthropic-dna-discovery</a></li>
+<li>Manus raises $500M+ - SiliconANGLE, Oct 8 — <a href="https://siliconangle.com/2026/10/08/ai-agent-developer-manus-raises-500m-at-reported-4b-valuation">https://siliconangle.com/2026/10/08/ai-agent-developer-manus-raises-500m-at-reported-4b-valuation</a></li>
+<li>Arena raises $200M at $3.1B - TechCrunch, Oct 8 — <a href="https://techcrunch.com/2026/10/08/popular-ai-leaderboard-arena-nearly-doubles-valuation-to-3-1b-valuation-in-10-months">https://techcrunch.com/2026/10/08/popular-ai-leaderboard-arena-nearly-doubles-valuation-to-3-1b-valuation-in-10-months</a></li>
+<li>DeepSeek weighs ~$15B raise - CNBC, Oct 6 — <a href="https://www.cnbc.com/2026/10/06/deepseek-funding-round.html">https://www.cnbc.com/2026/10/06/deepseek-funding-round.html</a></li>
+<li>NYC Council AI hearing - CNBC, Oct 5 — <a href="https://www.cnbc.com/2026/10/05/anthropic-openai-google-meta-execs-testify-nyc-council-ai-hearing.html">https://www.cnbc.com/2026/10/05/anthropic-openai-google-meta-execs-testify-nyc-council-ai-hearing.html</a></li>
+<li>EU AI Act Digital Omnibus / timeline - Haystack Newsline — <a href="https://newsline.haystackid.com/council-clears-the-ai-act-rewrite-as-the-enforcement-clock-keeps-ticking/">https://newsline.haystackid.com/council-clears-the-ai-act-rewrite-as-the-enforcement-clock-keeps-ticking/</a></li>
+</ol>
+<div>Generated October 9, 2026 · This Week in AI is auto-assembled from public sources. Figures described as "reported" or "claimed" are unverified at publication.</div>
+</footer>
+</div>
+</body>
+</html>

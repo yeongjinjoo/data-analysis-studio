@@ -43,6 +43,18 @@ Python 표준 라이브러리로 네 집계표의 일관성을 확인합니다. 
 
 기존의 AI 분석 작업은 의뢰 접수 → 정제 → 분석 → 인사이트 → 시각화 → 보고 순으로 진행했습니다. 각 단계에서 별도 검수자가 앞 단계 산출물과 대조하고, 마지막에는 비전공자가 결론과 근거를 설명할 수 있는지 검토했습니다.
 
+## 분석을 설명하고 검토하는 도구
+
+분석 사례를 먼저 제시하고, 아래 작업은 보조 자료로 모았습니다.
+
+| 자료 | 확인할 역량 | 실행 위치 |
+|---|---|---|
+| [문서 QA](examples/document-qa) | 출처·숫자·단위와 검토 책임 확인 | `cd examples/document-qa` 후 `python review.py` |
+| [AI 학습 블로그](learning/ai-blog) | 모델과 평가 지표를 비전공자에게 설명 | [도해와 퀴즈 11편](https://yeongjinjoo.github.io/data-analysis-studio/learning/) |
+| [다국어 뉴스레터](publishing/ai-newsletter) | 콘텐츠 구조화·중복 검사·RSS 생성 | 저장소 루트에서 `python publishing/ai-newsletter/build.py` |
+
+[뉴스레터 74편](https://yeongjinjoo.github.io/data-analysis-studio/newsletters/)과 [자리봄 모의 알림](https://yeongjinjoo.github.io/data-analysis-studio/demos/rail-alert/)도 이 저장소의 정적 사이트에서 열 수 있습니다. 자리봄 소스와 테스트는 [My Radar의 보조 예제](https://github.com/yeongjinjoo/my-radar-public/tree/main/examples/rail-alert)에 있습니다.
+
 ---
 
 [전체 포트폴리오](https://github.com/yeongjinjoo)

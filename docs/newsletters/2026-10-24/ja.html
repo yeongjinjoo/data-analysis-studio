@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>This Week in AI - 2026年10月17日-24日</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#6b6b6b; --accent:#d4541b; --bg:#fafaf7; --card:#ffffff; --rule:#e8e6df; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:720px; margin:0 auto; padding:48px 24px 80px; }
+  header.masthead { border-bottom:2px solid var(--ink); padding-bottom:16px; margin-bottom:32px; }
+  .kicker { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  h1.title { font-size:36px; line-height:1.15; margin:6px 0 4px; letter-spacing:-.01em; }
+  .tagline { color:var(--muted); font-size:15px; margin:0; }
+  .intro { font-size:17px; color:var(--ink); margin:0 0 40px; }
+  .story-of-week { background:var(--card); border-left:4px solid var(--accent); padding:24px 28px; margin:0 0 40px; border-radius:4px; box-shadow:0 1px 0 rgba(0,0,0,.03); }
+  .story-of-week h2 { font-size:24px; margin:6px 0 12px; line-height:1.25; }
+  .story-of-week p { margin:0 0 10px; font-size:16px; }
+  .theme { margin:0 0 32px; }
+  .theme h3 { font-size:20px; margin:0 0 12px; padding-bottom:6px; border-bottom:1px solid var(--rule); }
+  .theme ul { list-style:none; padding:0; margin:0; }
+  .theme .item { padding:10px 0; border-bottom:1px dashed var(--rule); }
+  .theme .item:last-child { border-bottom:none; }
+  .theme .item .head { font-weight:600; color:var(--ink); }
+  .theme .item .why { color:var(--muted); font-size:15px; margin-top:2px; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid transparent; }
+  a:hover { border-bottom-color:var(--accent); }
+  .keywords { background:var(--card); padding:28px; border-radius:6px; text-align:center; margin:40px 0; border:1px solid var(--rule); }
+  .keywords .label { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:16px; }
+  .kw { display:inline-block; margin:4px 8px; color:var(--ink); }
+  .kw-lg { font-size:26px; font-weight:700; }
+  .kw-md { font-size:18px; font-weight:600; color:var(--accent); }
+  .kw-sm { font-size:14px; color:var(--muted); }
+  .watch { background:var(--card); border:1px dashed var(--accent); padding:20px 24px; border-radius:4px; margin:0 0 40px; }
+  .watch p { margin:6px 0 0; }
+  footer.foot { border-top:1px solid var(--rule); padding-top:20px; margin-top:40px; color:var(--muted); font-size:13px; }
+  footer.foot h4 { color:var(--ink); margin:0 0 8px; font-size:14px; }
+  footer.foot ol { padding-left:18px; margin:0 0 16px; }
+  footer.foot ol li { margin-bottom:4px; word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+<div class="kicker">This Week in AI  ·  Issue 2026-W43</div>
+<h1 class="title">1日で2件の超大型調達、そして米中の間に壁が立つ</h1>
+<p class="tagline">2026年10月17日-24日 · ちょっと一言添える週刊AIまとめ</p>
+</header>
+<p class="intro">資本と地政学が絡み合う一週間だった。同じ日に、OpenAIとDeepSeekがそろって巨額の小切手に手を伸ばした——OpenAIは1.25兆ドルの評価額で約300億ドルの調達を目前に、DeepSeekは報道ベースで約150億ドルを——しかも硬直化する米中分断の正反対の側で。その裏でエージェントは静かに標準化団体を得て、Anthropicはモデルと企業構造を同時に組み替えた。今週、本当に重要だったものをまとめた。</p>
+<section class="theme">
+<h3>5行で見る今週</h3>
+<ol style="padding-left:18px;margin:0;">
+<li style="margin-bottom:8px;"><strong>1日で2枚の小切手</strong> —— OpenAI約300億ドル（1.25兆ドル評価、UAE+Coatue）、DeepSeek約150億ドル（CATL・テンセント）。ともに10月22日。</li>
+<li style="margin-bottom:8px;"><strong>米国がDeepSeekを遮断</strong> —— 安全保障を理由に連邦民生機関へ全面撤去を命令。</li>
+<li style="margin-bottom:8px;"><strong>新モデルは続々登場</strong> —— DeepSeek V4.1 Flash、AnthropicのClaude DuetとClaude Security、Mistral Large 4が控える。</li>
+<li style="margin-bottom:8px;"><strong>エージェントが標準団体を獲得</strong> —— AnthropicがAgent Skills標準をLinux Foundation傘下の新プロジェクトへ移管。</li>
+<li style="margin-bottom:8px;"><strong>Anthropicの構造改革週間</strong> —— 公益ファンド、間近に迫るIPO、新たなトラスト・パートナーの参画。</li>
+</ol>
+</section>
+<section class="story-of-week">
+<div class="kicker">今週の一本</div>
+<h2>10月22日、資本と地政学が正面衝突</h2>
+<p>同じ日に、AI業界の二大巨頭がそれぞれ歴史的な額を集めた。OpenAIはUAEの投資家とCoatueが主導する最大300億ドルのラウンドを約1.25兆ドルの評価額で詰めの段階に入れ、アブダビのMGXが最大100億ドルを検討していると報じられた。OpenAIは投資家に1週間以内のコミットを求めており、本ラウンドをすでに秘密裏に申請済み、CFOが2027年と見込むIPOへの橋渡しと位置づけている。同じニュースサイクルで、DeepSeekはCATL・テンセントらを出資者に約150億ドルを調達したと伝えられた——中国でも最大級のラウンドだ。</p>
+<p>なぜ重要か：この2件は、米国が安全保障上の懸念から連邦民生機関にDeepSeekの撤去を命じた2日後に起きた。一方の研究所は湾岸のソブリン資本を集めて西側のIPOへ疾走し、もう一方は米政府から締め出されながら国家に近い中国資本を集める。資金は冷えていない——地政学の境界線に沿って分かれているだけだ。（TechCrunch・CNBC、10月22日）</p>
+</section>
+<section class="theme">
+<h3>止まらない資本の奔流</h3>
+<ul>
+<li class="item">
+<div class="head">OpenAI、約1.25兆ドル評価で約300億ドル調達が目前 <a href="https://techstartups.com/2026/10/22/openai-nears-30-billion-funding-round-at-1-25-trillion-valuation-ahead-of-ipo/">↗</a></div>
+<div class="why">UAEの投資家とCoatueが主導、2027年IPOへの橋渡し。3月の1,220億ドルラウンドでは評価額8,520億ドル——7か月でほぼ倍増した。 <span style="color:#a39f96;font-size:12px;">（Tech Startups・CNBC、10月22日）</span></div>
+</li>
+<li class="item">
+<div class="head">DeepSeek、約150億ドル調達と報道 <a href="https://techcrunch.com/2026/10/22/deepseek-reportedly-raises-15b-days-after-us-restrictions">↗</a></div>
+<div class="why">CATL・テンセントらが参加した中国最大級のラウンド。来年の中国IPOにつながる可能性も。 <span style="color:#a39f96;font-size:12px;">（TechCrunch、10月22日）</span></div>
+</li>
+<li class="item">
+<div class="head">2026年のAIスタートアップ、77ラウンドで741億ドルを調達 <a href="https://af.net/realtime/ai-startups-secure-74-1-billion-in-funding-across-77-rounds-by-october-2026/">↗</a></div>
+<div class="why">今年の調達総額は記録を更新し続ける。今週はその中でも最大級の2件が加わった。 <span style="color:#a39f96;font-size:12px;">（af.net）</span></div>
+</li>
+<li class="item">
+<div class="head">AnthropicのIPOは11月中旬の見込み <a href="https://www.anthropic.com/news">↗</a></div>
+<div class="why">実現すれば、米国の二大研究所が数か月のうちにそろって上場トラックに乗る。 <span style="color:#a39f96;font-size:12px;">（報道）</span></div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>米中の壁が立つ</h3>
+<ul>
+<li class="item">
+<div class="head">米国、連邦民生機関にDeepSeek撤去を命令 <a href="https://techcrunch.com/2026/10/20/us-orders-federal-agencies-to-remove-chinas-deepseek-ai-from-their-systems/">↗</a></div>
+<div class="why">国土安全保障省（DHS）が安全保障上のリスクを挙げ、命令は各機関とその請負業者に及ぶ。 <span style="color:#a39f96;font-size:12px;">（TechCrunch・BleepingComputer、10月20日）</span></div>
+</li>
+<li class="item">
+<div class="head">2日後、DeepSeekは約150億ドルを調達 <a href="https://techcrunch.com/2026/10/22/deepseek-reportedly-raises-15b-days-after-us-restrictions">↗</a></div>
+<div class="why">米政府から締め出されても国内の投資意欲は衰えず——むしろ「二つのエコシステム」という構図を鮮明にした。 <span style="color:#a39f96;font-size:12px;">（TechCrunch、10月22日）</span></div>
+</li>
+<li class="item">
+<div class="head">DeepSeek-V4.1-Flash-1017、MITのオープンウェイトで公開 <a href="https://local-ai-zone.github.io/blog/October_2026_AI_Model_Updates.html">↗</a></div>
+<div class="why">米国がアクセスを締める中でも中国のオープンウェイト攻勢は続く——モデルは自由にダウンロードできる。 <span style="color:#a39f96;font-size:12px;">（Local AI Zone、10月17日）</span></div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>今週の新モデル</h3>
+<ul>
+<li class="item">
+<div class="head">DeepSeek V4.1 Flash ポイント更新 <a href="https://local-ai-zone.github.io/blog/October_2026_AI_Model_Updates.html">↗</a></div>
+<div class="why">コスト/性能の「パレート」改善。同日にHugging FaceとModelScopeでウェイト公開、Search・Fetch APIを1,000コールあたり0.75ドルで開放。 <span style="color:#a39f96;font-size:12px;">（Local AI Zone、10月17日）</span></div>
+</li>
+<li class="item">
+<div class="head">Anthropic、Claude Duetをプレビュー・Claude Securityをベータ公開 <a href="https://www.anthropic.com/news">↗</a></div>
+<div class="why">Duetは米国のPro/Max向けリサーチプレビュー、Claude Securityは企業向け公開ベータ——協働とセキュリティ運用へ領域を広げる。 <span style="color:#a39f96;font-size:12px;">（Anthropicニュースルーム、10月21日）</span></div>
+</li>
+<li class="item">
+<div class="head">Mistral Large 4のウェイトは10月27日前後に公開予定 <a href="https://local-ai-zone.github.io/blog/October_2026_AI_Model_Updates.html">↗</a></div>
+<div class="why">ロイターは月末までのオープンウェイト公開を報道。現時点ではガードレール付きのStudioプレビューのみ。来週の検証対象。 <span style="color:#a39f96;font-size:12px;">（報道）</span></div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>エージェントが標準になる</h3>
+<ul>
+<li class="item">
+<div class="head">AnthropicがAgent Skills標準をAgentic AI Foundationへ寄贈 <a href="https://www.orcarouter.ai/blog/claude-news-what-anthropic-shipped-in-october-2026">↗</a></div>
+<div class="why">仕様・ロゴ・GitHub組織・ドメインがLinux Foundation傘下の新プロジェクトへ移動——エージェント基盤が単一ベンダーから中立的な共有財へ。 <span style="color:#a39f96;font-size:12px;">（Anthropicニュースルーム、10月22日）</span></div>
+</li>
+<li class="item">
+<div class="head">MicrosoftのAgent Frameworkも成熟が進む <a href="https://devblogs.microsoft.com/foundry/category/agent-framework/">↗</a></div>
+<div class="why">企業向けエージェントフレームワークは少数のよく支えられたスタックへ収斂中。セットアップが「退屈なほど確実」になることこそが肝だ。 <span style="color:#a39f96;font-size:12px;">（Microsoft Foundry）</span></div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>構造と大人たちのテーブル</h3>
+<ul>
+<li class="item">
+<div class="head">Anthropic、公益ファンド（Public Benefit Fund）を設立 <a href="https://www.orcarouter.ai/blog/claude-news-what-anthropic-shipped-in-october-2026">↗</a></div>
+<div class="why">株式の5%（評価額の伸びに連動して最大2%追加）を完全子会社のLLCへ拠出——IPOを前に企業の上振れを公益と結びつけた。 <span style="color:#a39f96;font-size:12px;">（Anthropicニュースルーム、10月18日）</span></div>
+</li>
+<li class="item">
+<div class="head">EUのデジタル・オムニバス、AI法の高リスク期限を2027-28年へ延期（背景） <a href="https://aiweekly.co/issues/ai-regulation-brussels-blinks-doj-sues-a-state-connecticut">↗</a></div>
+<div class="why">今週のニュースではないが背景として——12月の電子透かし期限が迫る中、ブリュッセルは時期を緩めた。 <span style="color:#a39f96;font-size:12px;">（AI Weekly、背景）</span></div>
+</li>
+<li class="item">
+<div class="head">米国の連邦先取 vs 州法の対立がくすぶり続ける <a href="https://aiweekly.co/issues/ai-regulation-brussels-blinks-doj-sues-a-state-connecticut">↗</a></div>
+<div class="why">コネチカット州SB 5が10月1日から発効し始める一方、ワシントンは州のAI規則を先取りしようとする——つぎはぎ規制は解消していない。 <span style="color:#a39f96;font-size:12px;">（AI Weekly）</span></div>
+</li>
+</ul>
+</section>
+<section class="keywords">
+<div class="label">今週のキーワード</div>
+<span class="kw kw-lg">OpenAI</span>
+<span class="kw kw-lg">DeepSeek</span>
+<span class="kw kw-md">$1.25T</span>
+<span class="kw kw-sm">UAE / MGX</span>
+<span class="kw kw-sm">Coatue</span>
+<span class="kw kw-md">IPO</span>
+<span class="kw kw-lg">Anthropic</span>
+<span class="kw kw-md">Claude Duet</span>
+<span class="kw kw-lg">Agent Skills</span>
+<span class="kw kw-sm">Agentic AI Foundation</span>
+<span class="kw kw-sm">Linux Foundation</span>
+<span class="kw kw-md">DHS ban</span>
+<span class="kw kw-lg">US-China</span>
+<span class="kw kw-sm">Public Benefit Fund</span>
+<span class="kw kw-md">Mistral Large 4</span>
+<span class="kw kw-sm">$74B</span>
+<span class="kw kw-sm">sovereign capital</span>
+</section>
+<section class="watch">
+<div class="kicker">来週の注目点</div>
+<p><strong>注視していること。</strong> OpenAIは自ら定めた期限までに約300億ドルを本当にまとめるのか、Anthropicの11月中旬IPOは実現するのか。Mistral Large 4のオープンウェイトは10月27日前後に公開予定——独立したベンチマークが誇張かどうかを明らかにする。そしてDeepSeek連邦禁止の余波にも注目だ：報復、範囲拡大、あるいは同盟国の追随。DeepSeekの無料サーバーサイド検索も10月31日から課金が始まる。</p>
+</section>
+<footer class="foot">
+<h4>出典</h4>
+<ol>
+<li>DeepSeek reportedly raises ~$15B - TechCrunch, Oct 22 — <a href="https://techcrunch.com/2026/10/22/deepseek-reportedly-raises-15b-days-after-us-restrictions">https://techcrunch.com/2026/10/22/deepseek-reportedly-raises-15b-days-after-us-restrictions</a></li>
+<li>OpenAI nears ~$30B at $1.25T (UAE investors) - CNBC, Oct 22 — <a href="https://www.cnbc.com/2026/10/22/openai-funding-round-uae-investors.html">https://www.cnbc.com/2026/10/22/openai-funding-round-uae-investors.html</a></li>
+<li>OpenAI ~$30B ahead of IPO - Tech Startups, Oct 22 — <a href="https://techstartups.com/2026/10/22/openai-nears-30-billion-funding-round-at-1-25-trillion-valuation-ahead-of-ipo/">https://techstartups.com/2026/10/22/openai-nears-30-billion-funding-round-at-1-25-trillion-valuation-ahead-of-ipo/</a></li>
+<li>US orders federal agencies to remove DeepSeek - TechCrunch, Oct 20 — <a href="https://techcrunch.com/2026/10/20/us-orders-federal-agencies-to-remove-chinas-deepseek-ai-from-their-systems/">https://techcrunch.com/2026/10/20/us-orders-federal-agencies-to-remove-chinas-deepseek-ai-from-their-systems/</a></li>
+<li>DHS bans DeepSeek across federal civilian agencies - BleepingComputer — <a href="https://bleepingcomputer.com/news/security/dhs-bans-deepseek-products-across-us-federal-civilian-agencies">https://bleepingcomputer.com/news/security/dhs-bans-deepseek-products-across-us-federal-civilian-agencies</a></li>
+<li>What Anthropic shipped in October 2026 - OrcaRouter — <a href="https://www.orcarouter.ai/blog/claude-news-what-anthropic-shipped-in-october-2026">https://www.orcarouter.ai/blog/claude-news-what-anthropic-shipped-in-october-2026</a></li>
+<li>Anthropic Newsroom — <a href="https://www.anthropic.com/news">https://www.anthropic.com/news</a></li>
+<li>October 2026 AI model updates (DeepSeek V4.1 Flash) - Local AI Zone — <a href="https://local-ai-zone.github.io/blog/October_2026_AI_Model_Updates.html">https://local-ai-zone.github.io/blog/October_2026_AI_Model_Updates.html</a></li>
+<li>AI startups secure $74.1B across 77 rounds by Oct 2026 - af.net — <a href="https://af.net/realtime/ai-startups-secure-74-1-billion-in-funding-across-77-rounds-by-october-2026/">https://af.net/realtime/ai-startups-secure-74-1-billion-in-funding-across-77-rounds-by-october-2026/</a></li>
+<li>AI regulation: EU Digital Omnibus &amp; US preemption - AI Weekly — <a href="https://aiweekly.co/issues/ai-regulation-brussels-blinks-doj-sues-a-state-connecticut">https://aiweekly.co/issues/ai-regulation-brussels-blinks-doj-sues-a-state-connecticut</a></li>
+</ol>
+<div>2026年10月24日生成 · This Week in AI は公開情報源から自動構成されています。「報道」と付した数字は発行時点で未検証です。</div>
+</footer>
+</div>
+</body>
+</html>

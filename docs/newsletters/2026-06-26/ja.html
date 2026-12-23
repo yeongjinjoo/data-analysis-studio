@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>今週のAI — 2026年6月26日</title>
+<style>
+  :root {
+    --ink: #1a1a1a; --muted: #6b6b6b; --accent: #d4541b;
+    --bg: #fafaf7; --card: #ffffff; --rule: #e8e6df;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", -apple-system, sans-serif;
+    line-height: 1.8; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+  header.masthead { border-bottom: 2px solid var(--ink); padding-bottom: 16px; margin-bottom: 32px; }
+  .kicker { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1.title { font-size: 32px; line-height: 1.25; margin: 6px 0 4px; }
+  .tagline { color: var(--muted); font-size: 15px; margin: 0; }
+  .intro { font-size: 16px; margin: 0 0 40px; }
+  .story-of-week { background: var(--card); border-left: 4px solid var(--accent); padding: 24px 28px; margin: 0 0 40px; border-radius: 4px; box-shadow: 0 1px 0 rgba(0,0,0,0.03); }
+  .story-of-week .kicker { color: var(--accent); }
+  .story-of-week h2 { font-size: 20px; margin: 6px 0 12px; line-height: 1.4; }
+  .story-of-week p { margin: 0 0 10px; font-size: 15px; }
+  .theme { margin: 0 0 32px; }
+  .theme h3 { font-size: 18px; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  .theme ul { list-style: none; padding: 0; margin: 0; }
+  .theme .item { padding: 10px 0; border-bottom: 1px dashed var(--rule); }
+  .theme .item:last-child { border-bottom: none; }
+  .theme .item .head { font-weight: 600; color: var(--ink); }
+  .theme .item .why { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--accent); }
+  .keywords { background: var(--card); padding: 28px; border-radius: 6px; text-align: center; margin: 40px 0; border: 1px solid var(--rule); }
+  .keywords .label { font-size: 12px; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 16px; }
+  .kw { display: inline-block; margin: 4px 8px; color: var(--ink); }
+  .kw-lg { font-size: 24px; font-weight: 700; }
+  .kw-md { font-size: 17px; font-weight: 600; color: var(--accent); }
+  .kw-sm { font-size: 13px; color: var(--muted); }
+  .watch { background: var(--card); border: 1px dashed var(--accent); padding: 20px 24px; border-radius: 4px; margin: 0 0 40px; }
+  .watch .kicker { color: var(--accent); }
+  .watch p { margin: 6px 0 0; }
+  footer.foot { border-top: 1px solid var(--rule); padding-top: 20px; margin-top: 40px; color: var(--muted); font-size: 13px; }
+  footer.foot h4 { color: var(--ink); margin: 0 0 8px; font-size: 14px; }
+  footer.foot ol { padding-left: 18px; margin: 0 0 16px; }
+  footer.foot ol li { margin-bottom: 4px; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+<div class="kicker">今週のAI · 第6号</div>
+<h1 class="title">政府がAIをシャットダウンした</h1>
+<p class="tagline">2026年6月19日〜26日 · 輸出規制 · エージェントインフラ · 投資過熱</p>
+</header>
+<p class="intro">今週、前代未聞の出来事が起きました。米国政府が輸出規制命令を通じて、Anthropic の最新AIモデル2つを全世界でシャットダウンさせたのです。その一方で、MCPの月間ダウンロード数は9700万回を突破し、AIへのベンチャー投資は記録を塗り替え、6月はひっそりと史上最多のモデルリリース月になりました。AI業界に静かな週は存在しません。</p>
+<section class="story-of-week">
+<div class="kicker">今週のストーリー</div>
+<h2>Fable 5 &amp; Mythos 5、米国の輸出規制で全世界アクセス遮断</h2>
+<p>米国東部時間6月12日午後5時21分、Anthropic はリリースからわずか3日で Fable 5 と Mythos 5 のアクセスを全世界で停止しました。米国商務省が法的拘束力を持つ輸出規制指令を発令し、米国内在住の外国籍 Anthropic 社員を含む、すべての外国国籍者によるアクセスを禁止したためです。</p>
+<p>政府の論拠は、Fable 5 の安全ガードレールを回避し、基盤モデル Mythos 5 のサイバーセキュリティ能力にアクセスする手法が発見されたというものでした。Anthropic は「非常に限定的なケースの脱獄」だとして反論し、この基準を業界全体に適用すれば、すべてのフロンティアモデルのリリースが事実上不可能になると主張しました。しかし法的命令を前に、同社はグローバルでの対応を余儀なくされました。</p>
+<p>商業AIモデルがデプロイ後に輸出規制で全世界でアクセス遮断された、史上初のケースです。既存の Claude モデル（Opus 4.8 含む）への影響はありません。<a href="https://www.anthropic.com/news/fable-mythos-access">Anthropic の公式声明を読む →</a></p>
+</section>
+<section class="theme">
+<h3>モデル軍拡競争 — 6月はAIリリースの季節</h3>
+<ul>
+<li class="item">
+<div class="head">Google Gemini 3.5 Pro：「まもなく」が続く <a href="https://www.techtimes.com/articles/317919/20260606/google-gemini-35-pro-nears-june-launch-2-million-token-context-deep-think-reasoning.htm">↗</a></div>
+<div class="why">Google I/O 2026 で発表された Gemini 3.5 Pro は200万トークンのコンテキストウィンドウと Deep Think 推論を備えますが、6月26日時点でも一部企業向けプレビューに留まっています。6月中の GA 発売を約束しており、残り5日です。</div>
+</li>
+<li class="item">
+<div class="head">xAI Grok 5、パブリックベータ開始 <a href="https://overchat.ai/ai-hub/grok-5-release-date">↗</a></div>
+<div class="why">6兆パラメータの MoE アーキテクチャ、150万トークンコンテキスト、テキスト・画像・音声・動画のネイティブマルチモーダル対応。完全な API アクセスは第3四半期に提供予定。</div>
+</li>
+<li class="item">
+<div class="head">Fugu Ultra、KLING v3.0 など — 6月のリリースラッシュ <a href="https://valueaddvc.com/pulse/june-2026-biggest-ai-model-launch-month-ever">↗</a></div>
+<div class="why">Fugu Ultra（6月22日）、KLING v3.0 Turbo（6月20日）、Kimi K2.7 Code Highspeed（6月12日）が相次いでリリース。Value Add Pulse は6月を「史上最大のAIモデルリリース月」と宣言しました。</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>エージェントインフラの成熟 — MCP と SDK スタック</h3>
+<ul>
+<li class="item">
+<div class="head">MCP 月間ダウンロード9700万回 — 970倍成長 <a href="https://www.arcade.dev/blog/microsoft-build-2026-agent-stack/">↗</a></div>
+<div class="why">2024年11月の約10万回から、2026年3月には9700万回に急拡大。実装サーバー数も200以上に達しました。Microsoft は Foundry、Teams、Copilot の全スタックで MCP をデフォルトの統合レイヤーとして採用しています。</div>
+</li>
+<li class="item">
+<div class="head">Claude Tag on Slack ベータ公開 — チーム協働AI <a href="https://releasebot.io/updates/anthropic">↗</a></div>
+<div class="why">チャンネルで @Claude をタグすることで、マルチプレイヤーコラボレーション、コンテキスト記憶、非同期タスク処理が可能になります。Enterprise・Team プランが対象。</div>
+</li>
+<li class="item">
+<div class="head">Claude Agent SDK クレジット課金 — リリース当日に緊急停止 <a href="https://www.digitalapplied.com/blog/anthropic-claude-credit-overhaul-june-15-2026">↗</a></div>
+<div class="why">6月15日に導入予定だった独立した Agent SDK クレジット課金システムが、当日に突如保留となりました。新たな開始日は未定で、ビルダーの先行き不透明感が高まっています。</div>
+</li>
+<li class="item">
+<div class="head">Claude Managed Agents — セルフホスト型サンドボックスのパブリックベータ <a href="https://releasebot.io/updates/anthropic/claude">↗</a></div>
+<div class="why">ツール実行を自社インフラ（Cloudflare、Daytona、Modal、Vercel）に移行可能に。エージェントループは Anthropic サーバー上に維持しながら、企業のセキュリティ要件を満たします。</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>投資市場 — 数字が眩暈を起こさせる</h3>
+<ul>
+<li class="item">
+<div class="head">Anthropic、シリーズ H 完了で企業価値9650億ドルに <a href="https://news.crunchbase.com/venture/record-breaking-funding-ai-global-q1-2026/">↗</a></div>
+<div class="why">5月末に650億ドルのシリーズ H がクローズし、ポストマネー評価額が9650億ドルに到達。独立系 AI スタートアップとして断トツの最高評価額です。</div>
+</li>
+<li class="item">
+<div class="head">2026年Q1 VC 投資が3000億ドル超 — 史上最大 <a href="https://news.crunchbase.com/venture/record-breaking-funding-ai-global-q1-2026/">↗</a></div>
+<div class="why">OpenAI（1220億）、Anthropic（300億）、xAI（200億）、Waymo（160億）ドル。AIが世界のVC資金の80%を占めました。史上最大規模のベンチャーラウンド5件のうち4件がこの四半期に集中。</div>
+</li>
+<li class="item">
+<div class="head">Cerebras（CBRS）IPO — 55.5億ドル調達、時価総額950億ドル <a href="https://aifundingtracker.com/top-50-ai-startups/">↗</a></div>
+<div class="why">5月14日上場の Cerebras は AI IPO スーパーサイクルの幕開けを告げました。AIチップインフラへの公開市場投資が本格化しています。</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>政策 &amp; 安全 — 規制の季節</h3>
+<ul>
+<li class="item">
+<div class="head">EU AI 法：全面施行まであと37日 <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">↗</a></div>
+<div class="why">8月2日から、医療・教育・雇用・金融・重要インフラなど高リスク AI システムへの透明性・リスク管理義務が全面適用されます。EU 各加盟国は AI 規制サンドボックスの整備も義務付けられており、準備が間に合っていない企業が多い状況です。</div>
+</li>
+<li class="item">
+<div class="head">コロラド州 AI 法、再延期 — 2027年1月1日施行に <a href="https://www.hunton.com/privacy-and-cybersecurity-law-blog/colorado-ai-act-amended-and-effective-date-delayed">↗</a></div>
+<div class="why">6月30日施行予定だった同法が5月の改正で2027年1月に再延期。さらにアルゴリズム差別防止義務やリスク管理プログラム要件など主要条項も大幅に削除されました。州レベルのAI規制の難しさを示す典型例です。</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>AI の物理世界進出 — ヘルスケアとロボティクス</h3>
+<ul>
+<li class="item">
+<div class="head">J&amp;J x NVIDIA Isaac — 手術室にエージェント AI <a href="https://www.jnj.com/media-center/press-releases/johnson-johnson-to-advance-robotics-development-with-nvidia-isaac-for-healthcare">↗</a></div>
+<div class="why">ジョンソン &amp; ジョンソンが NVIDIA Isaac for Healthcare を活用し、手術チームの状況認識・滅菌協調・器具管理を支援するマルチエージェントシステムを開発中。具身型 AI が医療現場で現実のものとなりつつあります。</div>
+</li>
+<li class="item">
+<div class="head">ヘルスケア AI の ROI が顕在化 — 医療技術企業の57%が成果確認 <a href="https://blogs.nvidia.com/blog/ai-in-healthcare-survey-2026/">↗</a></div>
+<div class="why">NVIDIA の2026年調査によると、生成 AI/LLM はヘルスケア業界第1位のワークロード（69%）であり、47%がエージェント AI を使用・検討中。医療画像分野での ROI が最も明確です。</div>
+</li>
+</ul>
+</section>
+<section class="keywords">
+<div class="label">今週のキーワード</div>
+<span class="kw kw-lg">輸出規制</span>
+<span class="kw kw-md">MCP</span>
+<span class="kw kw-lg">エージェント</span>
+<span class="kw kw-sm">コロラド AI 法</span>
+<span class="kw kw-md">Gemini 3.5 Pro</span>
+<span class="kw kw-lg">Fable 5</span>
+<span class="kw kw-sm">Cerebras IPO</span>
+<span class="kw kw-md">EU AI 法</span>
+<span class="kw kw-lg">Anthropic</span>
+<span class="kw kw-sm">マルチモーダル</span>
+<span class="kw kw-md">Grok 5</span>
+<span class="kw kw-sm">ヘルスケア AI</span>
+<span class="kw kw-md">Claude Agent SDK</span>
+<span class="kw kw-sm">VC バブル</span>
+</section>
+<section class="watch">
+<div class="kicker">来週の注目点</div>
+<p>EU AI 法の8月2日全面施行まで37日。高リスク AI システムを運用する企業にとって、これが最後のコンプライアンス対応ウィンドウです。Google は6月残り5日でGemini 3.5 Proの公開リリースを果たせるのか。そして Anthropic が輸出規制命令に法的異議を申し立てるかどうか、その結果が全世界のフロンティアモデル展開規制の先例となる可能性があります。</p>
+</section>
+<footer class="foot">
+<h4>出典</h4>
+<ol>
+<li>Anthropic 公式声明 — <a href="https://www.anthropic.com/news/fable-mythos-access">anthropic.com</a></li>
+<li>Fortune 報道 — <a href="https://fortune.com/2026/06/13/anthropic-disables-fable-mythos-export-controls-national-security-threat/">fortune.com</a></li>
+<li>TechTimes：Gemini 3.5 Pro — <a href="https://www.techtimes.com/articles/317919/20260606/google-gemini-35-pro-nears-june-launch-2-million-token-context-deep-think-reasoning.htm">techtimes.com</a></li>
+<li>AI Hub：Grok 5 — <a href="https://overchat.ai/ai-hub/grok-5-release-date">overchat.ai</a></li>
+<li>Value Add Pulse — <a href="https://valueaddvc.com/pulse/june-2026-biggest-ai-model-launch-month-ever">valueaddvc.com</a></li>
+<li>Arcade.dev：MCP/Build 2026 — <a href="https://www.arcade.dev/blog/microsoft-build-2026-agent-stack/">arcade.dev</a></li>
+<li>Releasebot：Anthropic 更新履歴 — <a href="https://releasebot.io/updates/anthropic">releasebot.io</a></li>
+<li>Digital Applied：Agent SDK 停止 — <a href="https://www.digitalapplied.com/blog/anthropic-claude-credit-overhaul-june-15-2026">digitalapplied.com</a></li>
+<li>Crunchbase：Q1 2026 VC — <a href="https://news.crunchbase.com/venture/record-breaking-funding-ai-global-q1-2026/">crunchbase.com</a></li>
+<li>欧州委員会：EU AI 法 — <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">ec.europa.eu</a></li>
+<li>Hunton：コロラド AI 法 — <a href="https://www.hunton.com/privacy-and-cybersecurity-law-blog/colorado-ai-act-amended-and-effective-date-delayed">hunton.com</a></li>
+<li>J&amp;J x NVIDIA プレスリリース — <a href="https://www.jnj.com/media-center/press-releases/johnson-johnson-to-advance-robotics-development-with-nvidia-isaac-for-healthcare">jnj.com</a></li>
+<li>NVIDIA ヘルスケア調査 2026 — <a href="https://blogs.nvidia.com/blog/ai-in-healthcare-survey-2026/">nvidia.com</a></li>
+</ol>
+<div>生成日：2026年6月26日 · 今週のAIは公開情報から自動作成されています。</div>
+</footer>
+</div>
+</body>
+</html>

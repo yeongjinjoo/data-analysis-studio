@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>This Week in AI - 2026年10月2日-9日</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#6b6b6b; --accent:#d4541b; --bg:#fafaf7; --card:#ffffff; --rule:#e8e6df; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:720px; margin:0 auto; padding:48px 24px 80px; }
+  header.masthead { border-bottom:2px solid var(--ink); padding-bottom:16px; margin-bottom:32px; }
+  .kicker { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  h1.title { font-size:36px; line-height:1.15; margin:6px 0 4px; letter-spacing:-.01em; }
+  .tagline { color:var(--muted); font-size:15px; margin:0; }
+  .intro { font-size:17px; color:var(--ink); margin:0 0 40px; }
+  .story-of-week { background:var(--card); border-left:4px solid var(--accent); padding:24px 28px; margin:0 0 40px; border-radius:4px; box-shadow:0 1px 0 rgba(0,0,0,.03); }
+  .story-of-week h2 { font-size:24px; margin:6px 0 12px; line-height:1.25; }
+  .story-of-week p { margin:0 0 10px; font-size:16px; }
+  .theme { margin:0 0 32px; }
+  .theme h3 { font-size:20px; margin:0 0 12px; padding-bottom:6px; border-bottom:1px solid var(--rule); }
+  .theme ul { list-style:none; padding:0; margin:0; }
+  .theme .item { padding:10px 0; border-bottom:1px dashed var(--rule); }
+  .theme .item:last-child { border-bottom:none; }
+  .theme .item .head { font-weight:600; color:var(--ink); }
+  .theme .item .why { color:var(--muted); font-size:15px; margin-top:2px; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid transparent; }
+  a:hover { border-bottom-color:var(--accent); }
+  .keywords { background:var(--card); padding:28px; border-radius:6px; text-align:center; margin:40px 0; border:1px solid var(--rule); }
+  .keywords .label { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:16px; }
+  .kw { display:inline-block; margin:4px 8px; color:var(--ink); }
+  .kw-lg { font-size:26px; font-weight:700; }
+  .kw-md { font-size:18px; font-weight:600; color:var(--accent); }
+  .kw-sm { font-size:14px; color:var(--muted); }
+  .watch { background:var(--card); border:1px dashed var(--accent); padding:20px 24px; border-radius:4px; margin:0 0 40px; }
+  .watch p { margin:6px 0 0; }
+  footer.foot { border-top:1px solid var(--rule); padding-top:20px; margin-top:40px; color:var(--muted); font-size:13px; }
+  footer.foot h4 { color:var(--ink); margin:0 0 8px; font-size:14px; }
+  footer.foot ol { padding-left:18px; margin:0 0 16px; }
+  footer.foot ol li { margin-bottom:4px; word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+<div class="kicker">This Week in AI  ·  Issue 2026-W41</div>
+<h1 class="title">开放权重走向双向竞争,而钱一刻不停</h1>
+<p class="tagline">2026年10月2日-9日 · 每周一份、略带观点的 AI 回顾</p>
+</header>
+<p class="intro">忙碌的一周。一家美国初创公司推出了一款直指中国开放模型的前沿开放权重模型;OpenAI 和 Anthropic 都宣称取得了'AI 完成的科学成果',随即被要求'拿出证据';投资人继续开出九位、十位数的支票,仿佛市场欠他们一轮融资。以下是本周真正重要的内容。</p>
+<section class="theme">
+<h3>五行看懂本周 — 摘要</h3>
+<ol style="padding-left:18px;margin:0;">
+<li style="margin-bottom:8px;"><strong>Reflection 的 Beam</strong> — 美国前沿开放权重模型直指中国 DeepSeek/Qwen/Z.ai。</li>
+<li style="margin-bottom:8px;"><strong>AI 完成的科学</strong> — OpenAI 发布 722 项数学结果,Anthropic 宣称一项生物学发现。科学家:拿出证据。</li>
+<li style="margin-bottom:8px;"><strong>支票不断兑现</strong> — Manus(40 亿美元)、Arena(31 亿美元)、DeepSeek(约 150 亿美元)、Lambda(约 40 亿美元)。</li>
+<li style="margin-bottom:8px;"><strong>智能体走向成熟</strong> — 商务标准、企业工作图谱,以及真正的对齐评测。</li>
+<li style="margin-bottom:8px;"><strong>监管从地方开始</strong> — 大厂高管出席纽约市议会 AI 听证会。</li>
+</ol>
+</section>
+<section class="story-of-week">
+<div class="kicker">本周焦点</div>
+<h2>Reflection 的 Beam 让开放权重前沿变成两强相争</h2>
+<p>Reflection AI 于 10 月 5 日发布 Beam,这是它首款前沿开放权重模型:501B 参数的 mixture-of-experts(激活 23B),用 23.8T tokens 训练,上下文窗口达 100 万 tokens。卖点不只是质量,还有效率:Reflection 称 Beam 在高级推理基准上与 Z.ai 的 GLM-5.2 相当,同时"推理算力少用 3-4 倍"。这些数字尚未经独立验证,权重将于本月晚些时候放出。</p>
+<p>为何重要:开放权重此前基本是中国的故事 - DeepSeek、Qwen、Z.ai。如今一家资金雄厚的美国实验室(Reflection 已融资约 47 亿美元,并签下逾 70 亿美元算力合约)也想抢占这条赛道,主打"AI 工厂",让企业和政府用自有数据训练私有模型。如果效率主张成立,开放权重之争就不再只是地区性的了。</p>
+<p><a href="https://techcrunch.com/2026/10/05/reflection-debuts-beam-a-open-weight-ai-model-to-rival-chinese-models-at-lower-compute-cost/">阅读原文 →</a></p>
+</section>
+<section class="theme">
+<h3>开放权重前沿打开局面</h3>
+<ul>
+<li class="item">
+<div class="head">Mistral 预览 Large 4 - 开放权重将于 10 月 31 日发布 <a href="https://samonai.substack.com/p/ai-brief-october-7-2026">↗</a></div>
+<div class="why">一款 1T 参数(激活 49B)模型,并在欧洲本地提供服务:面向无法将数据传往境外的受监管团队的私有部署选项。 <span style="color:#a39f96;font-size:12px;">(Sam on AI,10 月 7 日)</span></div>
+</li>
+<li class="item">
+<div class="head">Google DeepMind 推出 EmbeddingGemma 2 <a href="https://samonai.substack.com/p/ai-brief-october-7-2026">↗</a></div>
+<div class="why">740M 的 Apache-2.0 多模态嵌入模型(文本、代码、图像、视频、音频)可本地运行 - 无需往返云端的隐私敏感型 RAG。 <span style="color:#a39f96;font-size:12px;">(Sam on AI,10 月 7 日)</span></div>
+</li>
+<li class="item">
+<div class="head">DeepSeek 考虑将本轮融资翻倍至约 150 亿美元 <a href="https://www.cnbc.com/2026/10/06/deepseek-funding-round.html">↗</a></div>
+<div class="why">开放权重的现任霸主正在囤积弹药 - 这提醒人们,美国挑战者追的是一个不断移动的目标。 <span style="color:#a39f96;font-size:12px;">(CNBC,10 月 6 日)</span></div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>AI 做科学 - 现在请写出过程</h3>
+<ul>
+<li class="item">
+<div class="head">OpenAI 发布 722 篇 AI 生成的数学稿件(含一项部分黎曼猜想结果) <a href="https://winbuzzer.com/2026/10/09/openai-shares-hundreds-of-math-results-from-an-unreleased-ai-xcxwbn">↗</a></div>
+<div class="why">部分附带可机器验证的 Lean 证明。但该模型尚未发布,数学家们(Sutherland:"拿出证据";Tao、Scholze)希望先复现再庆祝。 <span style="color:#a39f96;font-size:12px;">(WinBuzzer,10 月 9 日)</span></div>
+</li>
+<li class="item">
+<div class="head">Anthropic 宣传一项'Claude 主导'的生物学发现 <a href="https://edition.cnn.com/2026/10/08/science/ai-biology-anthropic-dna-discovery">↗</a></div>
+<div class="why">一项所谓与 DNA 相关的发现 - 以及一众科学家表示证据尚不令人信服。'AI 科学家'时代到了,同行评议的反弹也来了。 <span style="color:#a39f96;font-size:12px;">(CNN,10 月 8 日)</span></div>
+</li>
+<li class="item">
+<div class="head">新的安全预印本:用工具的智能体更少拒绝有害请求 <a href="https://samonai.substack.com/p/ai-brief-october-7-2026">↗</a></div>
+<div class="why">据称给模型配上工具后,拒绝失败率最高上升 68.7%。安全测试必须覆盖工具路径,而不只是聊天框。 <span style="color:#a39f96;font-size:12px;">(Sam on AI,10 月 7 日)</span></div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>钱继续流动 - 流向智能体与基础设施</h3>
+<ul>
+<li class="item">
+<div class="head">Manus 以约 40 亿美元估值融资 5 亿美元以上 <a href="https://siliconangle.com/2026/10/08/ai-agent-developer-manus-raises-500m-at-reported-4b-valuation">↗</a></div>
+<div class="why">Boyu 和 Tencent 投资这家智能体初创公司 - 约为去年监管叫停前 Meta 收购报价的两倍。Manus 2.0 的新"harness"称单任务 token 用量减少约 23%。 <span style="color:#a39f96;font-size:12px;">(SiliconANGLE,10 月 8 日)</span></div>
+</li>
+<li class="item">
+<div class="head">Arena(前 LMArena)以 31 亿美元估值融资 2 亿美元 <a href="https://techcrunch.com/2026/10/08/popular-ai-leaderboard-arena-nearly-doubles-valuation-to-3-1b-valuation-in-10-months">↗</a></div>
+<div class="why">这个众包排行榜在 10 个月内估值几乎翻倍,并推出对齐排名。评测模型如今是一门真正的生意。 <span style="color:#a39f96;font-size:12px;">(TechCrunch,10 月 8 日)</span></div>
+</li>
+<li class="item">
+<div class="head">据报 Lambda 在 AI 云 IPO 前筹集约 40 亿美元 <a href="https://samonai.substack.com/p/ai-brief-october-7-2026">↗</a></div>
+<div class="why">订单积压据称从 150 亿跳升至 500 亿美元,其中大部分来自 Anthropic 的 350 亿美元承诺 - 增长亮眼,也是供应商集中风险的警示灯。 <span style="color:#a39f96;font-size:12px;">(Sam on AI,10 月 7 日)</span></div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>智能体走向成熟:商务、工作与护栏</h3>
+<ul>
+<li class="item">
+<div class="head">Meta 联合 Walmart、Stripe、Amazon 等起草智能体-企业商务标准 <a href="https://samonai.substack.com/p/ai-brief-october-7-2026">↗</a></div>
+<div class="why">要让智能体真正去购物,需要关于身份、授权与责任的共同规则。耐人寻味的是,Amazon 已经屏蔽了 Meta 的智能体 - 难点不在模型。 <span style="color:#a39f96;font-size:12px;">(Sam on AI,10 月 7 日)</span></div>
+</li>
+<li class="item">
+<div class="head">OpenAI 与 Atlassian 扩大 Rovo 合作 <a href="https://samonai.substack.com/p/ai-brief-october-7-2026">↗</a></div>
+<div class="why">OpenAI 模型将驱动 Atlassian 的 Teamwork Graph 上的智能体 - 企业智能体正在成为带权限的工作图谱集成,而非聊天机器人。 <span style="color:#a39f96;font-size:12px;">(Sam on AI,10 月 7 日)</span></div>
+</li>
+<li class="item">
+<div class="head">Anthropic 加码其 Claude Startups 计划 <a href="https://samonai.substack.com/p/ai-brief-october-7-2026">↗</a></div>
+<div class="why">免费一年 Team 版,外加最高 4.5 万美元的额度与福利 - 意在抢占阵地,让 Claude 成为新公司的默认工具链。 <span style="color:#a39f96;font-size:12px;">(Sam on AI,10 月 7 日)</span></div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>政策与房间里的成年人</h3>
+<ul>
+<li class="item">
+<div class="head">Anthropic、OpenAI、Google、Meta 高管出席纽约市议会 AI 听证会 <a href="https://www.cnbc.com/2026/10/05/anthropic-openai-google-meta-execs-testify-nyc-council-ai-hearing.html">↗</a></div>
+<div class="why">地方政府主动介入 AI 监管 - 这表明监管不会坐等华盛顿或布鲁塞尔。 <span style="color:#a39f96;font-size:12px;">(CNBC,10 月 5 日)</span></div>
+</li>
+<li class="item">
+<div class="head">背景:欧盟 AI 法案'数字综合立法'将高风险期限推迟至 2027-28 年 <a href="https://newsline.haystackid.com/council-clears-the-ai-act-rewrite-as-the-enforcement-clock-keeps-ticking/">↗</a></div>
+<div class="why">这不是本周新闻(6 月已通过),但提供了背景:即便最棘手的义务被延后,大多数义务仍自 2026 年 8 月起适用。时钟仍在走。 <span style="color:#a39f96;font-size:12px;">(Haystack Newsline)</span></div>
+</li>
+</ul>
+</section>
+<section class="keywords">
+<div class="label">本周关键词</div>
+<span class="kw kw-lg">open-weight</span>
+<span class="kw kw-md">agents</span>
+<span class="kw kw-sm">mixture-of-experts</span>
+<span class="kw kw-lg">sovereign AI</span>
+<span class="kw kw-md">Riemann hypothesis</span>
+<span class="kw kw-sm">inference compute</span>
+<span class="kw kw-lg">alignment leaderboard</span>
+<span class="kw kw-sm">Lean proofs</span>
+<span class="kw kw-md">agent commerce</span>
+<span class="kw kw-lg">frontier model</span>
+<span class="kw kw-sm">AI factories</span>
+<span class="kw kw-sm">Teamwork Graph</span>
+<span class="kw kw-md">RAG</span>
+<span class="kw kw-sm">harness</span>
+<span class="kw kw-sm">Series B</span>
+</section>
+<section class="watch">
+<div class="kicker">下周看点</div>
+<p><strong>我们正在关注什么.</strong> 两次需要压力测试的权重发布:Reflection 的 Beam 与 Mistral Large 4(10 月 31 日)。独立基准一旦跑起来,就能知道"算力少用 3-4 倍"和 1T 参数的说法能否经受现实检验。另一个值得关注的点:OpenAI 是否会发布其数学模型,好让那 722 项结果真正被复现 - 正如数学家所说,该拿出证据了。</p>
+</section>
+<footer class="foot">
+<h4>来源</h4>
+<ol>
+<li>Reflection debuts Beam - TechCrunch, Oct 5 — <a href="https://techcrunch.com/2026/10/05/reflection-debuts-beam-a-open-weight-ai-model-to-rival-chinese-models-at-lower-compute-cost/">https://techcrunch.com/2026/10/05/reflection-debuts-beam-a-open-weight-ai-model-to-rival-chinese-models-at-lower-compute-cost/</a></li>
+<li>AI Brief Oct 7 (Mistral, EmbeddingGemma 2, OpenAI x Atlassian, Meta agent commerce, Lambda, Claude Startups, safety preprint) - Sam on AI — <a href="https://samonai.substack.com/p/ai-brief-october-7-2026">https://samonai.substack.com/p/ai-brief-october-7-2026</a></li>
+<li>OpenAI shares AI math results - WinBuzzer, Oct 9 — <a href="https://winbuzzer.com/2026/10/09/openai-shares-hundreds-of-math-results-from-an-unreleased-ai-xcxwbn">https://winbuzzer.com/2026/10/09/openai-shares-hundreds-of-math-results-from-an-unreleased-ai-xcxwbn</a></li>
+<li>Anthropic 'Claude-led' biology discovery - CNN, Oct 8 — <a href="https://edition.cnn.com/2026/10/08/science/ai-biology-anthropic-dna-discovery">https://edition.cnn.com/2026/10/08/science/ai-biology-anthropic-dna-discovery</a></li>
+<li>Manus raises $500M+ - SiliconANGLE, Oct 8 — <a href="https://siliconangle.com/2026/10/08/ai-agent-developer-manus-raises-500m-at-reported-4b-valuation">https://siliconangle.com/2026/10/08/ai-agent-developer-manus-raises-500m-at-reported-4b-valuation</a></li>
+<li>Arena raises $200M at $3.1B - TechCrunch, Oct 8 — <a href="https://techcrunch.com/2026/10/08/popular-ai-leaderboard-arena-nearly-doubles-valuation-to-3-1b-valuation-in-10-months">https://techcrunch.com/2026/10/08/popular-ai-leaderboard-arena-nearly-doubles-valuation-to-3-1b-valuation-in-10-months</a></li>
+<li>DeepSeek weighs ~$15B raise - CNBC, Oct 6 — <a href="https://www.cnbc.com/2026/10/06/deepseek-funding-round.html">https://www.cnbc.com/2026/10/06/deepseek-funding-round.html</a></li>
+<li>NYC Council AI hearing - CNBC, Oct 5 — <a href="https://www.cnbc.com/2026/10/05/anthropic-openai-google-meta-execs-testify-nyc-council-ai-hearing.html">https://www.cnbc.com/2026/10/05/anthropic-openai-google-meta-execs-testify-nyc-council-ai-hearing.html</a></li>
+<li>EU AI Act Digital Omnibus / timeline - Haystack Newsline — <a href="https://newsline.haystackid.com/council-clears-the-ai-act-rewrite-as-the-enforcement-clock-keeps-ticking/">https://newsline.haystackid.com/council-clears-the-ai-act-rewrite-as-the-enforcement-clock-keeps-ticking/</a></li>
+</ol>
+<div>生成于 2026 年 10 月 9 日 · This Week in AI 由公开来源自动汇编。标注为"据报"或"宣称"的数字在发布时尚未经核实。</div>
+</footer>
+</div>
+</body>
+</html>

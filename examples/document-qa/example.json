@@ -1,0 +1,15 @@
+{
+  "audience": "가상 고객센터 운영팀",
+  "purpose": "월간 상담 요약 검토",
+  "writer": "report-writer",
+  "reviewer": "qa-tester",
+  "facts": {
+    "F1": "이번 달 분류한 상담은 24건입니다."
+  },
+  "draft": [
+    {
+      "source": "F1",
+      "text": "이번 달 상담 24명을 분류했습니다."
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="생성형 AI의 출발점인 오토인코더(AE)를 몽타주 비유로 풀어낸 인터랙티브 학습 노트. 인코딩과 디코딩, 잠재 벡터와 잠재 공간, 재구성 오차, 그리고 AE의 한계까지. yeongjinjoo AI 시리즈 5편." name="description"/>
+<title>진술서 한 장으로 얼굴을 그린다 — 오토인코더(AE)</title>
+<style>
+/* ===== 기본 색·글꼴 설정 ===== */
+:root{
+  --bg:#f4f6f9;         /* 페이지 배경 */
+  --card:#ffffff;       /* 본문 카드 */
+  --ink:#2b3340;        /* 본문 글자 */
+  --sub:#5b6675;        /* 보조 글자 */
+  --accent:#3563e9;     /* 포인트 파랑 */
+  --accent-dark:#2a4fc0;
+  --accent-soft:#eef3fe;/* 요약 박스 배경 */
+  --accent-border:#c9d8f8;
+  --amber-bg:#fff8e9;   /* 심화 박스 */
+  --amber-border:#f0dfb2;
+  --line:#e6eaf1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+  font-size:17px;line-height:1.85;
+  -webkit-text-size-adjust:100%;
+}
+/* ===== 읽기 진행률 바 ===== */
+.progress{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(53,99,233,.12);z-index:50}
+.progress-bar{height:100%;width:0%;background:var(--accent);transition:width .1s}
+/* ===== 레이아웃 ===== */
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 26px;margin-bottom:22px;box-shadow:0 1px 3px rgba(20,30,60,.05)}
+/* ===== 헤더 ===== */
+.overline{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.4px;margin-bottom:10px}
+h1{font-size:25px;line-height:1.45;margin-bottom:12px;word-break:keep-all}
+.intro{color:var(--sub);font-size:16px;margin-bottom:18px;word-break:keep-all}
+.learn{background:#f7f9fc;border-radius:10px;padding:16px 18px}
+.learn-title{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:8px}
+.learn ul{list-style:none}
+.learn li{font-size:15px;padding:3px 0 3px 26px;position:relative;word-break:keep-all}
+.learn li::before{content:"✓";position:absolute;left:4px;color:var(--accent);font-weight:700}
+/* ===== 본문 섹션 ===== */
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{flex:none;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;border-radius:8px;padding:3px 9px}
+h2{font-size:19px;line-height:1.5;word-break:keep-all}
+section p{margin-bottom:13px;word-break:keep-all}
+section p:last-child{margin-bottom:0}
+/* ===== 시리즈 로드맵 칩 ===== */
+.roadmap{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.chip{font-size:13px;color:var(--sub);background:#f1f4f9;border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.chip.now{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent);font-weight:700}
+/* ===== 이미지 블록 ===== */
+figure{margin:18px 0 6px}
+figure img{width:100%;display:block;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}
+figcaption{font-size:14px;color:var(--sub);text-align:center;margin-top:9px;line-height:1.7;word-break:keep-all}
+figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#fbfcfe}
+figure svg text{font-family:inherit}
+/* ===== 심화(조금 더 깊이) 박스 ===== */
+.deep{background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:12px;padding:14px 17px;margin:14px 0;font-size:15.5px;word-break:keep-all}
+.deep-label{font-weight:700;margin-bottom:4px;display:block}
+/* ===== 지난 편 복습 박스 ===== */
+.recap{background:#f7f9fc;border-left:4px solid var(--accent-border);border-radius:0 10px 10px 0;padding:13px 17px;margin:4px 0 14px;font-size:15.5px;color:var(--sub);word-break:keep-all}
+/* ===== 본문 표 ===== */
+.tbl{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:15.5px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:11px 10px;text-align:left;vertical-align:top;word-break:keep-all}
+.tbl th{background:#f7f9fc;font-weight:700;white-space:nowrap;width:1%}
+.tbl tr:last-child th,.tbl tr:last-child td{border-bottom:none}
+/* ===== 요약 토글 버튼 & 요약 박스 ===== */
+.sum-btn{
+  display:inline-block;margin-top:16px;cursor:pointer;
+  background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);
+  border-radius:999px;padding:9px 20px;font-size:15px;font-weight:700;font-family:inherit;
+  transition:background .15s;
+}
+.sum-btn:hover{background:#e0eafd}
+.sum-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sum-box{display:none;background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:12px;padding:17px 19px;margin-top:12px}
+.sum-box.open{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.sum-item{margin-bottom:12px}
+.sum-item:last-child{margin-bottom:0}
+.sum-label{display:block;font-size:14px;font-weight:700;color:var(--accent-dark);margin-bottom:3px}
+.sum-item p{font-size:15.5px;line-height:1.75;margin:0;word-break:keep-all}
+/* ===== 용어 미니사전 ===== */
+.dict dl{display:grid;grid-template-columns:auto 1fr;gap:0}
+.dict dt{font-weight:700;font-size:15.5px;padding:10px 16px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.dict dd{color:var(--sub);font-size:15.5px;padding:10px 0;border-bottom:1px solid var(--line);word-break:keep-all}
+.dict dt:last-of-type,.dict dd:last-of-type{border-bottom:none}
+/* ===== O/X 퀴즈 ===== */
+.q-item{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.q-text{font-size:16px;font-weight:600;margin-bottom:12px;word-break:keep-all}
+.q-btn{cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;border-radius:10px;border:1px solid var(--line);background:#f7f9fc;color:var(--ink);padding:8px 26px;margin-right:8px;transition:background .15s}
+.q-btn:hover{background:#eef1f7}
+.q-btn.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.q-feedback{display:none;margin-top:12px;font-size:15px;border-radius:10px;padding:11px 14px;word-break:keep-all}
+.q-feedback.show{display:block}
+.q-feedback.good{background:#e9f7ef;border:1px solid #bfe5cf;color:#1a6b43}
+.q-feedback.bad{background:#fdeeec;border:1px solid #f2c8c2;color:#a33c2e}
+/* ===== 전체 요약 ===== */
+.final-card{text-align:center}
+.final-card .sum-btn{margin-top:0;padding:12px 28px;font-size:16px}
+.final-box{text-align:left;margin-top:16px}
+.expert{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:13px 16px;font-size:14.5px;color:var(--sub);line-height:1.8;word-break:keep-all}
+/* ===== 푸터 ===== */
+footer{text-align:center;font-size:13px;color:var(--sub);line-height:1.9;padding:8px 12px}
+/* ===== 이미지 확대(라이트박스) ===== */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(15,20,30,.93);z-index:100;cursor:zoom-out;overflow:auto;padding:20px}
+.lightbox.open{display:flex;align-items:flex-start;justify-content:center}
+.lightbox img{max-width:min(96vw,900px);height:auto;border-radius:8px;margin:auto}
+/* ===== 모바일 ===== */
+@media (max-width:560px){
+  body{font-size:16.5px}
+  .wrap{padding:22px 12px 60px}
+  .card{padding:22px 17px;border-radius:12px}
+  h1{font-size:21.5px}
+  h2{font-size:18px}
+  .tbl{font-size:14.5px}
+  .tbl th,.tbl td{padding:9px 7px}
+}
+</style>
+</head>
+<body>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+<div class="wrap">
+<!-- ═══════════ 헤더 ═══════════ -->
+<header class="card">
+<p class="overline">yeongjinjoo · AI 쉽게 알기 시리즈 5편</p>
+<h1>진술서 한 장으로 얼굴을 그린다<br/>오토인코더(AE)</h1>
+<p class="intro">드디어 생성형 AI입니다. 그 출발점에는 "일부러 잊어버리는" 신경망 하나가 서 있어요.</p>
+<div class="learn">
+<p class="learn-title">이 글에서 배우는 것</p>
+<ul>
+<li>앞으로 시리즈 끝까지 따라다닐 두 단어 — 인코딩과 디코딩</li>
+<li>입력과 똑같은 걸 만드는 게 왜 의미 있는 일인지</li>
+<li>인코더 · 잠재 벡터 · 디코더, 오토인코더의 3단 구조</li>
+<li>정답지를 따로 안 줘도 학습이 되는 이유</li>
+<li>차원 축소부터 이상치 탐지까지, AE가 실제로 하는 일</li>
+<li>그리고 AE가 결국 VAE에 자리를 내준 결정적 한계</li>
+</ul>
+</div>
+</header>
+<!-- ═══════════ 들어가며 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">들어가며</span><h2>지난 편 요약부터, 30초만</h2></div>
+<p>안녕하세요, AI를 처음부터 아주 쉽게 풀어 보는 yeongjinjoo입니다. 벌써 5편이네요.</p>
+<div class="recap">지난 4편까지가 인공신경망 기초편이었습니다. 뉴런 하나에서 시작해(1편) 층을 여러 개로 늘리고(2편), 무엇으로 어떻게 배울지 정하고(3편), 틀린 정도를 재는 손실 함수와 과적합, 성능 평가까지 봤죠(4편). 여기까지가 "AI를 어떻게 가르치는가"였습니다.
+<p>오늘부터는 다릅니다. <strong>가르친 AI에게 무언가를 만들어 내게 하는</strong> 이야기, 그러니까 생성형 AI로 넘어갑니다.</p>
+<p>그 첫 주자가 VAE인데요. VAE를 알려면 그 앞에 있는 AE부터 알아야 합니다. 그래서 오늘은 AE, 정확히는 <strong>오토인코더(Auto-encoder)</strong>만 제대로 파 보겠습니다.</p>
+<div class="roadmap">
+<span class="chip">인공신경망 1·2</span>
+<span class="chip">인공신경망 학습전략 1·2</span>
+<span class="chip now">VAE 1·2</span>
+<span class="chip">GAN 1·2</span>
+<span class="chip">Sequence 모델</span>
+<span class="chip">Transformer</span>
+<span class="chip">BERT &amp; GPT</span>
+<span class="chip">대규모 언어모델</span>
+<span class="chip">Diffusion 모델</span>
+</div>
+<p>오늘의 비유는 <strong>몽타주</strong>입니다. 목격자가 범인의 얼굴에서 핵심만 뽑아 진술서에 적고, 화가가 그 진술서만 보고 얼굴을 그려 내는 그 과정이요. 이 비유 하나로 끝까지 갑니다.</p>
+</div></section>
+<!-- ═══════════ 01 정의 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">01</span><h2>오토인코더는 무슨 일을 하는 기계인가</h2></div>
+<p>정의부터 던지고 시작할게요.</p>
+<p><strong>오토인코더는 입력받은 데이터의 주요 특징을 압축(인코딩)하고, 그 압축본만 가지고 원본과 동일한 형태의 데이터를 재구성(디코딩)하도록 설계된 인공신경망 구조</strong>입니다.</p>
+<p>여기서 아주 중요한 단어 두 개가 나왔습니다. <strong>인코딩</strong>과 <strong>디코딩</strong>. 이 두 단어는 오늘 이후로 이 시리즈가 끝날 때까지 계속 나옵니다. Transformer에서도, GPT에서도요. 지금 확실하게 잡고 가시는 게 좋습니다.</p>
+<table class="tbl">
+<tr><th>인코딩<br/>(encoding)</th><td>입력 데이터에서 주요 특징만 남기고 <strong>압축</strong>하는 과정</td></tr>
+<tr><th>디코딩<br/>(decoding)</th><td>압축된 특징 표현을 <strong>원본과 같은 형태</strong>로 되돌리는 과정</td></tr>
+</table>
+<p>오토인코더의 목적은 딱 하나입니다. <strong>입력 데이터가 주어졌을 때, 입력과 동일한 데이터를 생성하는 것.</strong></p>
+<p>여기서 다들 한 번쯤 갸웃하십니다. "입력이랑 똑같은 걸 다시 만든다고요? 그냥 복사하면 되잖아요?" 맞는 말씀인데요, 함정이 하나 있습니다. <strong>가운데를 아주 좁게 만들어 놨거든요.</strong> 원본을 통째로 들고 갈 수가 없습니다.</p>
+<figure>
+<svg aria-label="왼쪽 원본 데이터가 좁아지는 인코더를 지나 가운데 아주 작은 잠재 벡터가 되고, 다시 넓어지는 디코더를 지나 오른쪽에서 원본과 같은 형태로 재구성되는 오토인코더의 전체 구조" role="img" viewbox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+<text fill="var(--ink)" font-size="14.5" font-weight="700" text-anchor="middle" x="350" y="26">오토인코더의 전체 구조 — 좁아졌다가 다시 넓어진다</text>
+<!-- 입력 -->
+<rect fill="#ffffff" height="112" rx="9" stroke="var(--accent)" stroke-width="2" width="92" x="24" y="72"></rect>
+<circle cx="70" cy="112" fill="none" r="17" stroke="var(--sub)" stroke-width="1.6"></circle>
+<path d="M45 158 q25 -28 50 0" fill="none" stroke="var(--sub)" stroke-width="1.6"></path>
+<text fill="var(--ink)" font-size="13" font-weight="700" text-anchor="middle" x="70" y="205">원본 데이터</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="70" y="224">고차원</text>
+<!-- 인코더 -->
+<polygon fill="var(--accent-soft)" points="150,62 268,104 268,152 150,194" stroke="var(--accent)" stroke-width="2"></polygon>
+<text fill="var(--accent-dark)" font-size="13.5" font-weight="700" text-anchor="middle" x="209" y="133">인코더</text>
+<text fill="var(--sub)" font-size="12" text-anchor="middle" x="209" y="215">압축 = 인코딩</text>
+<!-- 잠재 벡터 -->
+<rect fill="#ffffff" height="60" rx="6" stroke="#c2410c" stroke-width="2" width="34" x="300" y="98"></rect>
+<line stroke="#f0c4ab" x1="300" x2="334" y1="118" y2="118"></line>
+<line stroke="#f0c4ab" x1="300" x2="334" y1="138" y2="138"></line>
+<text fill="#c2410c" font-size="12" font-weight="700" text-anchor="middle" x="317" y="82">병목</text>
+<text fill="#c2410c" font-size="13" font-weight="700" text-anchor="middle" x="317" y="180">잠재 벡터</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="317" y="199">저차원</text>
+<!-- 디코더 -->
+<polygon fill="var(--accent-soft)" points="366,104 484,62 484,194 366,152" stroke="var(--accent)" stroke-width="2"></polygon>
+<text fill="var(--accent-dark)" font-size="13.5" font-weight="700" text-anchor="middle" x="425" y="133">디코더</text>
+<text fill="var(--sub)" font-size="12" text-anchor="middle" x="425" y="215">복원 = 디코딩</text>
+<!-- 출력 -->
+<rect fill="#ffffff" height="112" rx="9" stroke="var(--accent)" stroke-dasharray="6 4" stroke-width="2" width="92" x="518" y="72"></rect>
+<circle cx="564" cy="112" fill="none" r="17" stroke="var(--sub)" stroke-width="1.6"></circle>
+<path d="M539 158 q25 -28 50 0" fill="none" stroke="var(--sub)" stroke-width="1.6"></path>
+<text fill="var(--ink)" font-size="13" font-weight="700" text-anchor="middle" x="564" y="205">재구성 데이터</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="564" y="224">원본과 같은 형태</text>
+<!-- 화살표 -->
+<defs><marker id="ar1" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="3.2"><path d="M0,0 L7,3.2 L0,6.4 z" fill="var(--accent)"></path></marker></defs>
+<line marker-end="url(#ar1)" stroke="var(--accent)" stroke-width="2" x1="120" x2="144" y1="128" y2="128"></line>
+<line marker-end="url(#ar1)" stroke="var(--accent)" stroke-width="2" x1="272" x2="294" y1="128" y2="128"></line>
+<line marker-end="url(#ar1)" stroke="var(--accent)" stroke-width="2" x1="340" x2="360" y1="128" y2="128"></line>
+<line marker-end="url(#ar1)" stroke="var(--accent)" stroke-width="2" x1="488" x2="512" y1="128" y2="128"></line>
+<!-- 목표선 -->
+<path d="M70 240 L70 244 L564 244 L564 240" fill="none" stroke="var(--sub)" stroke-dasharray="4 4" stroke-width="1.2"></path>
+<rect fill="#fbfcfe" height="20" rx="6" width="168" x="268" y="232"></rect>
+<text fill="var(--sub)" font-size="12" text-anchor="middle" x="352" y="247">이 둘이 같아지는 게 목표</text>
+</svg>
+<figcaption>그림 1. 가운데가 잘록합니다. 원본을 그대로 들고 갈 수 없으니, 인코더는 <strong>버릴 것과 남길 것</strong>을 고르게 됩니다. 그 좁은 구간을 병목(bottleneck)이라고 불러요.</figcaption>
+</figure>
+<p>그래서 이건 복사가 아닙니다. <strong>일부러 잊어버리게 만들어 놓고, 그래도 되살려 보라고 시키는 것</strong>에 가깝습니다. 되살리려면 무엇을 남겨야 할지 스스로 알아내야 하죠. 오토인코더가 배우는 건 바로 그 "무엇"입니다.</p>
+<button aria-controls="sum1" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum1',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum1">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>오토인코더는 데이터를 압축(인코딩)했다가 그 압축본만으로 원본과 같은 데이터를 재구성(디코딩)하는 신경망이다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>얼굴을 통째로 넘겨받는 게 아니라, 진술서 한 장만 받아서 다시 그려야 하는 몽타주 작업.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>인코딩 = 압축, 디코딩 = 복원. 이 시리즈 끝까지 따라오는 두 단어.</p></div>
+</div>
+</section>
+<!-- ═══════════ 02 왜 압축하나 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">02</span><h2>왜 굳이 압축할까</h2></div>
+<p>이유는 생각보다 실용적입니다. <strong>데이터가 너무 크기 때문</strong>이에요.</p>
+<p>대규모 데이터를 원본 그대로 다 받아들이면 용량도 어마어마해지고, 처리하는 데도 한계가 옵니다. 그래서 필요한 것들만 뽑아 압축해 용량을 줄입니다.</p>
+<p>컴퓨터에서 큰 파일을 zip으로 묶으면 용량이 줄어들죠? 딱 그 감각으로 보시면 편합니다. <strong>원본이 크니까 압축해서 줄인다.</strong></p>
+<p>그런데 이 압축에는 보너스가 따라옵니다. 억지로 줄이는 과정에서 <strong>덜 중요한 건 버려지고 진짜 중요한 특징만 남거든요.</strong> 그래서 오토인코더의 장점은 세 가지로 정리됩니다.</p>
+<table class="tbl">
+<tr><th>1</th><td>데이터가 가진 <strong>잠재적인 특징을 효과적으로 표현</strong>할 수 있다</td></tr>
+<tr><th>2</th><td><strong>레이블(정답)이 없어도</strong> 그 데이터의 특징을 표현할 수 있다</td></tr>
+<tr><th>3</th><td>디코더를 통해 <strong>데이터 생성</strong>까지 가능하다</td></tr>
+</table>
+<p>두 번째가 특히 큽니다. 3편에서 봤듯이 지도학습은 데이터마다 정답을 일일이 붙여 줘야 하잖아요. 사진 10만 장에 "이건 고양이, 이건 개" 하고 사람이 다 달아야 하는 거죠. 오토인코더는 그게 필요 없습니다. 왜 필요 없는지는 04번에서 밝혀집니다.</p>
+<div class="deep"><span class="deep-label">💡 조금 더 깊이</span>오토인코더의 기본 아이디어는 <strong>"짧은 한 문장의 설명만 듣고 몽타주를 그리는 과정"</strong>이라고 설명됩니다. 약간 추상적이고 확실하지도 않은 정보만 가지고, 나름의 인코딩 과정을 거쳐 디코딩으로 데이터를 만들어 내는 거죠. 그리고 이 인코딩을 사람이 아니라 기계가 <strong>스스로(auto)</strong> 하기 때문에 auto-encoding, 오토인코더라는 이름이 붙었습니다.</div>
+<button aria-controls="sum2" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum2',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum2">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>압축은 용량을 줄이려는 것이지만, 그 과정에서 덜 중요한 정보가 걸러지고 핵심 특징만 남는다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>큰 파일을 zip으로 묶는 것. 다만 이 zip은 "무엇을 남길지"를 스스로 정한다.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>장점 3종 — 잠재적 특징 표현 / 레이블 없이도 가능 / 디코더로 생성까지.</p></div>
+</div>
+</section>
+<!-- ═══════════ 03 구조 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">03</span><h2>구조 — 인코더 · 잠재 벡터 · 디코더</h2></div>
+<p>오토인코더는 세 부분으로 이루어집니다. <strong>인코더 → 잠재 벡터 → 디코더.</strong> 순서대로 하나씩 보겠습니다.</p>
+<p>이해를 돕기 위해 범인 사진 한 장을 가져오겠습니다.</p>
+<p><strong>① 인코더(encoder)</strong> — 데이터를 입력받아 압축한 뒤, 그 데이터의 특징을 잘 나타내는 <strong>벡터를 산출</strong>하는 신경망입니다.</p>
+<p>범인 사진이 인코더로 들어갑니다. 인코더는 사진에서 불필요한 정보를 하나씩 버립니다. 배경, 조명, 옷 주름 같은 것들이요. 그러면서 점점 핵심만 남습니다.</p>
+<p>이때 산출되는 특징 벡터는 <strong>원본 데이터보다 차원이 적도록</strong> 만듭니다. 그래서 신경망 가운데가 좁아지죠. 이 좁아지는 구간을 <strong>병목(bottleneck)</strong>이라고 부릅니다.</p>
+<p><strong>② 잠재 벡터(latent vector)</strong> — 데이터의 잠재적 특징을 압축해 표현한 벡터입니다.</p>
+<p>범인 사진에서 남은 것들, 그러니까 눈매·코의 생김새·얼굴형·체형 같은 특징 하나하나가 잠재 벡터가 됩니다. 목격자 진술서에 적힌 한 줄 한 줄이라고 보시면 됩니다.</p>
+<p>그리고 이 잠재 벡터들이 모여 있는 공간을 <strong>잠재 공간(latent space)</strong>이라고 합니다. 진술서들이 정리되어 꽂혀 있는 캐비닛이죠. 여기서 중요한 성질 하나. <strong>잠재 공간에서 가까운 자리에 놓인 자료들은 서로 비슷합니다.</strong> 이 성질이 오늘 마지막 07번에서 결정적인 역할을 합니다.</p>
+<p><strong>③ 디코더(decoder)</strong> — 인코딩된 특징 벡터를 원본 데이터 형태로 복원해, 입력과 동일한 데이터를 재구성하는 신경망입니다.</p>
+<p>진술서만 보고 얼굴을 그려 내는 몽타주 화가입니다. 원본 사진은 못 봅니다. 손에 쥔 건 진술서뿐이에요.</p>
+<table class="tbl">
+<tr><th>몽타주</th><th>오토인코더</th></tr>
+<tr><td>범인 사진</td><td>원본 데이터(입력)</td></tr>
+<tr><td>핵심만 골라 진술서에 적는 목격자</td><td>인코더</td></tr>
+<tr><td>진술서에 적힌 특징 한 줄</td><td>잠재 벡터</td></tr>
+<tr><td>진술서들이 꽂힌 캐비닛</td><td>잠재 공간</td></tr>
+<tr><td>진술서만 보고 그리는 화가</td><td>디코더</td></tr>
+<tr><td>완성된 몽타주</td><td>재구성 데이터(출력)</td></tr>
+</table>
+<button aria-controls="sum3" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum3',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum3">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>인코더가 압축해 잠재 벡터를 만들고, 디코더가 그 잠재 벡터만으로 원본 형태를 복원한다. 잠재 벡터들이 모인 공간이 잠재 공간이다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>목격자(인코더) → 진술서(잠재 벡터) → 몽타주 화가(디코더).</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>잠재 벡터는 원본보다 차원이 작다. 그 좁은 구간이 병목(bottleneck).</p></div>
+</div>
+</section>
+<!-- ═══════════ 04 학습 과정 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">04</span><h2>학습 과정 — 정답지가 이미 손에 있다</h2></div>
+<p>자, 이제 어떻게 배우는지 볼 차례입니다. 여기가 오토인코더에서 가장 영리한 대목이에요.</p>
+<p>디코더는 잠재 벡터를 바탕으로 <strong>입력된 원본 데이터를 그대로 재구성하도록</strong> 학습합니다. 그런데 잘 생각해 보세요. 정답이 뭐죠? <strong>원본 데이터 그 자체</strong>입니다.</p>
+<p>즉 <strong>입력 데이터가 곧 레이블(정답) 역할을 합니다.</strong> 사람이 정답을 따로 달아 줄 필요가 없어요. 그래서 오토인코더는 <strong>비지도학습</strong>입니다. 02번에서 미뤄 뒀던 답이 이거예요.</p>
+<p>그럼 이제 채점을 해야겠죠. 디코더가 만들어 낸 결과물과 원본 데이터의 차이, 이걸 <strong>재구성 오차(reconstruction error)</strong>라고 합니다.</p>
+<p>오토인코더는 <strong>이 재구성 오차를 최소화하는 방향으로</strong> 학습합니다. 3편·4편에서 봤던 그 방식 그대로, 무수히 반복하면서 조금씩 줄여 나갑니다.</p>
+<figure>
+<svg aria-label="원본 데이터가 인코더와 디코더를 지나 재구성 데이터가 되고, 원본과 비교해 나온 재구성 오차가 다시 인코더와 디코더로 되돌아가 학습에 반영되는 순환 구조" role="img" viewbox="0 0 700 230" xmlns="http://www.w3.org/2000/svg">
+<text fill="var(--ink)" font-size="14.5" font-weight="700" text-anchor="middle" x="350" y="26">학습 = 재구성 오차를 줄이는 반복</text>
+<defs><marker id="ar2" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="3.2"><path d="M0,0 L7,3.2 L0,6.4 z" fill="var(--accent)"></path></marker>
+<marker id="ar3" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="3.2"><path d="M0,0 L7,3.2 L0,6.4 z" fill="#c2410c"></path></marker></defs>
+<!-- 원본 -->
+<rect fill="#ffffff" height="66" rx="8" stroke="var(--accent)" stroke-width="2" width="86" x="24" y="62"></rect>
+<text fill="var(--ink)" font-size="13" font-weight="700" text-anchor="middle" x="67" y="101">원본</text>
+<text fill="var(--sub)" font-size="12" text-anchor="middle" x="67" y="147">= 정답지</text>
+<!-- 인코더 -->
+<rect fill="var(--accent-soft)" height="66" rx="8" stroke="var(--accent)" stroke-width="2" width="80" x="146" y="62"></rect>
+<text fill="var(--accent-dark)" font-size="13" font-weight="700" text-anchor="middle" x="186" y="101">인코더</text>
+<!-- 잠재 -->
+<rect fill="#ffffff" height="46" rx="7" stroke="#c2410c" stroke-width="2" width="46" x="256" y="72"></rect>
+<text fill="#c2410c" font-size="12" font-weight="700" text-anchor="middle" x="279" y="100">잠재</text>
+<!-- 디코더 -->
+<rect fill="var(--accent-soft)" height="66" rx="8" stroke="var(--accent)" stroke-width="2" width="80" x="332" y="62"></rect>
+<text fill="var(--accent-dark)" font-size="13" font-weight="700" text-anchor="middle" x="372" y="101">디코더</text>
+<!-- 재구성 -->
+<rect fill="#ffffff" height="66" rx="8" stroke="var(--accent)" stroke-dasharray="6 4" stroke-width="2" width="86" x="442" y="62"></rect>
+<text fill="var(--ink)" font-size="13" font-weight="700" text-anchor="middle" x="485" y="95">재구성</text>
+<text fill="var(--ink)" font-size="13" font-weight="700" text-anchor="middle" x="485" y="114">결과물</text>
+<!-- 비교 -->
+<circle cx="596" cy="95" fill="#fff5f0" r="38" stroke="#c2410c" stroke-width="2"></circle>
+<text fill="#c2410c" font-size="12.5" font-weight="700" text-anchor="middle" x="596" y="90">재구성</text>
+<text fill="#c2410c" font-size="12.5" font-weight="700" text-anchor="middle" x="596" y="107">오차</text>
+<!-- 화살표 -->
+<line marker-end="url(#ar2)" stroke="var(--accent)" stroke-width="2" x1="114" x2="140" y1="95" y2="95"></line>
+<line marker-end="url(#ar2)" stroke="var(--accent)" stroke-width="2" x1="230" x2="250" y1="95" y2="95"></line>
+<line marker-end="url(#ar2)" stroke="var(--accent)" stroke-width="2" x1="306" x2="326" y1="95" y2="95"></line>
+<line marker-end="url(#ar2)" stroke="var(--accent)" stroke-width="2" x1="416" x2="436" y1="95" y2="95"></line>
+<line marker-end="url(#ar3)" stroke="#c2410c" stroke-width="2" x1="532" x2="554" y1="95" y2="95"></line>
+<!-- 원본 → 비교 (위로 돌아가는 점선) -->
+<path d="M67 58 L67 42 L596 42 L596 55" fill="none" marker-end="url(#ar3)" stroke="var(--sub)" stroke-dasharray="5 4" stroke-width="1.4"></path>
+<!-- 되돌아가는 학습 화살표 -->
+<path d="M596 135 L596 178 L186 178 L186 134" fill="none" marker-end="url(#ar3)" stroke="#c2410c" stroke-width="2"></path>
+<path d="M486 178 L486 134" fill="none" stroke="#c2410c" stroke-dasharray="0" stroke-width="2"></path>
+<path d="M372 178 L372 134" fill="none" marker-end="url(#ar3)" stroke="#c2410c" stroke-width="2"></path>
+<rect fill="#fbfcfe" height="22" rx="6" width="228" x="228" y="167"></rect>
+<text fill="#c2410c" font-size="12.5" font-weight="700" text-anchor="middle" x="342" y="183">오차가 작아지도록 가중치 수정</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="350" y="215">정답을 사람이 달아 줄 필요가 없다 → 비지도학습</text>
+</svg>
+<figcaption>그림 2. 원본이 곧 정답지입니다. 그래서 레이블을 따로 만들지 않아도 학습이 돌아가요.</figcaption>
+</figure>
+<p>정리하면 이렇습니다. 범인 사진을 보고 진술서를 쓰고, 그 진술서로 몽타주를 그리고, 원본 사진과 겹쳐 보고, 어긋난 만큼 다시 고쳐 그립니다. 이걸 수없이 반복하는 거죠.</p>
+<p>그리고 이 과정을 충분히 반복하고 나면, <strong>원본 사진 없이 진술서 메모만 던져 줘도 얼굴을 그려 내게 됩니다.</strong> 그게 오토인코더가 완성된 상태예요.</p>
+<button aria-controls="sum4" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum4',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum4">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>입력 데이터 자체가 정답 역할을 하므로 별도의 레이블이 필요 없고(비지도학습), 학습은 재구성 오차를 최소화하는 방향으로 진행된다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>그린 몽타주를 실제 사진과 겹쳐 보고, 어긋난 만큼 고쳐 그리기를 반복.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>재구성 오차 = 입력 데이터와 복원 결과물의 차이. 이걸 줄이는 게 학습의 전부.</p></div>
+</div>
+</section>
+<!-- ═══════════ 05 생성 과정 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">05</span><h2>학습이 끝나면, 디코더를 떼어낸다</h2></div>
+<p>학습이 끝난 오토인코더는 재미있게 쓰입니다.</p>
+<p>오토인코더는 고차원 데이터를 저차원 특징 벡터로 압축하면서, 그 데이터가 가진 잠재적인 특징을 표현할 수 있습니다. 그래서 일종의 <strong>특징 추출기</strong>로 사용돼요.</p>
+<p>그런데 특징만 뽑아 쓸 거라면 <strong>디코더는 이제 필요 없죠.</strong> 그래서 학습이 끝나면 디코더를 떼어냅니다. 그 자리에 분류나 예측 같은 특정 작업에 적합한 신경망 구조를 붙여서 활용합니다.</p>
+<figure>
+<svg aria-label="학습이 끝난 오토인코더에서 디코더 부분을 떼어내고 그 자리에 분류 예측용 신경망을 대신 붙이는 과정" role="img" viewbox="0 0 700 210" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ar4" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="3.2"><path d="M0,0 L7,3.2 L0,6.4 z" fill="var(--accent)"></path></marker></defs>
+<text fill="var(--sub)" font-size="13.5" font-weight="700" text-anchor="middle" x="160" y="26">학습이 끝난 오토인코더</text>
+<text fill="var(--accent-dark)" font-size="13.5" font-weight="700" text-anchor="middle" x="530" y="26">특징 추출기로 재활용</text>
+<!-- 왼쪽 -->
+<rect fill="var(--accent-soft)" height="60" rx="8" stroke="var(--accent)" stroke-width="2" width="76" x="22" y="58"></rect>
+<text fill="var(--accent-dark)" font-size="12.5" font-weight="700" text-anchor="middle" x="60" y="94">인코더</text>
+<rect fill="#ffffff" height="40" rx="6" stroke="#c2410c" stroke-width="2" width="40" x="112" y="68"></rect>
+<text fill="#c2410c" font-size="11.5" font-weight="700" text-anchor="middle" x="132" y="93">잠재</text>
+<rect fill="#f4f5f7" height="60" rx="8" stroke="#b9c0cc" stroke-dasharray="6 4" stroke-width="2" width="76" x="166" y="58"></rect>
+<text fill="#98a1b0" font-size="12.5" font-weight="700" text-anchor="middle" x="204" y="94">디코더</text>
+<line stroke="#c2410c" stroke-dasharray="6 5" stroke-width="1.6" x1="158" x2="158" y1="46" y2="130"></line>
+<text fill="#c2410c" font-size="12" font-weight="700" text-anchor="middle" x="204" y="146">✂ 떼어냄</text>
+<!-- 화살표 -->
+<line marker-end="url(#ar4)" stroke="var(--accent)" stroke-width="2.2" x1="268" x2="316" y1="88" y2="88"></line>
+<!-- 오른쪽 -->
+<rect fill="var(--accent-soft)" height="60" rx="8" stroke="var(--accent)" stroke-width="2" width="76" x="344" y="58"></rect>
+<text fill="var(--accent-dark)" font-size="12.5" font-weight="700" text-anchor="middle" x="382" y="94">인코더</text>
+<rect fill="#ffffff" height="40" rx="6" stroke="#c2410c" stroke-width="2" width="40" x="434" y="68"></rect>
+<text fill="#c2410c" font-size="11.5" font-weight="700" text-anchor="middle" x="454" y="93">잠재</text>
+<rect fill="#e9f7ef" height="72" rx="8" stroke="#4a9c72" stroke-width="2" width="126" x="488" y="52"></rect>
+<text fill="#1a6b43" font-size="12.5" font-weight="700" text-anchor="middle" x="551" y="82">새 신경망</text>
+<text fill="#1a6b43" font-size="12" text-anchor="middle" x="551" y="102">분류 · 예측 등</text>
+<line marker-end="url(#ar4)" stroke="var(--accent)" stroke-width="2" x1="620" x2="662" y1="88" y2="88"></line>
+<text fill="var(--sub)" font-size="12" text-anchor="middle" x="551" y="146">여기에 원하는 작업을 붙인다</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="350" y="188">압축을 잘하게 된 인코더만 남겨서, 다른 일에 써먹는다</text>
+</svg>
+<figcaption>그림 3. 진짜 목적은 처음부터 인코더였던 셈입니다. 디코더는 인코더를 훈련시키기 위한 장치였죠.</figcaption>
+</figure>
+<div class="deep"><span class="deep-label">💡 조금 더 깊이</span>이 관점 차이를 기억해 두세요. 오토인코더는 <strong>인코더에 초점</strong>이 있습니다. 데이터의 잠재적 특징을 잘 표현하는 게 목적이니까요. 다음 편에 나올 VAE는 반대로 <strong>디코더에 초점</strong>이 있습니다. 더 진짜 같은 데이터를 만들어 내는 게 목적이거든요. 같은 구조를 쓰는데 목적지가 다릅니다.</div>
+<button aria-controls="sum5" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum5',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum5">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>학습이 끝나면 디코더를 떼어내고, 압축을 잘하게 된 인코더를 특징 추출기로 활용한다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>몽타주 화가는 목격자를 훈련시키기 위한 파트너였고, 실전에 나가는 건 목격자 쪽.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>AE는 인코더에 초점, VAE는 디코더에 초점.</p></div>
+</div>
+</section>
+<!-- ═══════════ 필기 노트 1 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">노트</span><h2>여기까지, 손으로 정리하면 이렇게</h2></div>
+
+<!-- 이미지 원본: KakaoTalk_20260819_200746105_02.jpg (회전 + 배경 백색화 + 대비/채도 보정, 글씨는 원본 그대로) -->
+
+</section>
+<!-- ═══════════ 06 활용 영역 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">06</span><h2>오토인코더는 실제로 어디에 쓰일까</h2></div>
+<p>다섯 갈래로 정리됩니다. 하나씩 짧게 보겠습니다.</p>
+<figure>
+<svg aria-label="오토인코더의 활용 영역 다섯 가지 - 차원 축소, 이상치 탐지, 노이즈 제거, 음악 추천 시스템, 이미지 인식과 생성" role="img" viewbox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+<text fill="var(--ink)" font-size="14.5" font-weight="700" text-anchor="middle" x="350" y="26">오토인코더의 활용 영역 5가지</text>
+<rect fill="#ffffff" height="104" rx="10" stroke="var(--accent)" stroke-width="2" width="126" x="16" y="46"></rect>
+<text font-size="21" text-anchor="middle" x="79" y="76">📦</text>
+<text fill="var(--accent-dark)" font-size="13" font-weight="700" text-anchor="middle" x="79" y="103">차원 축소</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="79" y="124">고차원 → 저차원</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="79" y="140">특징 벡터로</text>
+<rect fill="#ffffff" height="104" rx="10" stroke="var(--accent)" stroke-width="2" width="126" x="152" y="46"></rect>
+<text font-size="21" text-anchor="middle" x="215" y="76">🚨</text>
+<text fill="var(--accent-dark)" font-size="13" font-weight="700" text-anchor="middle" x="215" y="103">이상치 탐지</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="215" y="124">재구성 오차가</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="215" y="140">크면 이상치</text>
+<rect fill="#ffffff" height="104" rx="10" stroke="var(--accent)" stroke-width="2" width="126" x="288" y="46"></rect>
+<text font-size="21" text-anchor="middle" x="351" y="76">🧹</text>
+<text fill="var(--accent-dark)" font-size="13" font-weight="700" text-anchor="middle" x="351" y="103">노이즈 제거</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="351" y="124">지저분한 사진을</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="351" y="140">깨끗하게</text>
+<rect fill="#ffffff" height="104" rx="10" stroke="var(--accent)" stroke-width="2" width="126" x="424" y="46"></rect>
+<text font-size="21" text-anchor="middle" x="487" y="76">🎧</text>
+<text fill="var(--accent-dark)" font-size="13" font-weight="700" text-anchor="middle" x="487" y="103">음악 추천</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="487" y="124">재생 목록을 학습해</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="487" y="140">취향에 맞게</text>
+<rect fill="#ffffff" height="104" rx="10" stroke="var(--accent)" stroke-width="2" width="126" x="560" y="46"></rect>
+<text font-size="21" text-anchor="middle" x="623" y="76">🖼️</text>
+<text fill="var(--accent-dark)" font-size="13" font-weight="700" text-anchor="middle" x="623" y="103">이미지 인식·생성</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="623" y="124">특징 추출기 &amp;</text>
+<text fill="var(--sub)" font-size="11.5" text-anchor="middle" x="623" y="140">새 이미지 생성</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="350" y="180">다섯 번째 칸이 다음 편으로 이어집니다 → VAE</text>
+</svg>
+<figcaption>그림 5. 압축을 잘하게 되면 이렇게 많은 일을 할 수 있습니다.</figcaption>
+</figure>
+<p><strong>① 차원 축소(dimension reduction)</strong> — 고차원 데이터를 저차원 특징 벡터로 표현하는 것, 그러니까 지금까지 계속 이야기한 압축 그 자체입니다. 단어가 낯설어서 어렵게 느껴질 뿐이에요. <strong>"차원 축소 = 압축"</strong>으로 기억하셔도 충분합니다.</p>
+<p><strong>② 이상치 탐지(anomaly detection)</strong> — 정상 데이터로 오토인코더를 충분히 학습시킵니다. 그다음 새로운 데이터를 넣었을 때 <strong>재구성 오차가 일정 수준 이상이면</strong> 그 데이터를 이상치로 봅니다. 정상만 잔뜩 배운 모델은 정상을 잘 복원하고, 처음 보는 이상한 데이터는 잘 복원하지 못하거든요.</p>
+<div class="deep"><span class="deep-label">💡 조금 더 깊이</span>10년 알고 지낸 친구가 있다고 해 볼게요. 이 친구는 1년에 많아야 다섯 번쯤 밥을 삽니다. 그게 제가 학습한 "정상"이죠. 그런데 어느 달 이 친구가 <strong>매주</strong> 밥을 삽니다. 갑자기 걱정되고 생각이 많아지죠? 무슨 일 있나 싶고요. 제가 예상한 패턴과 실제 사이의 차이가 확 벌어진 겁니다. 이상치 탐지가 딱 이 원리예요.</div>
+<p><strong>③ 노이즈 제거(denoising)</strong> — 노이즈가 낀 이미지를 입력으로, 깨끗한 이미지를 출력으로 놓고 학습시킵니다. 그러면 지저분한 사진을 넣었을 때 깨끗한 사진이 나옵니다.</p>
+<p><strong>④ 음악 추천 시스템</strong> — 노이즈 제거와 같은 원리입니다. 사용자가 들은 음악 목록에서 <strong>일부를 일부러 가린 것</strong>을 입력으로, 전체 목록을 출력으로 놓고 학습시켜요. 그러면 "가려진 자리에 들어갈 법한 곡"을 채워 넣게 되는데, 그게 곧 취향에 맞는 추천이 됩니다.</p>
+<p><strong>⑤ 이미지 인식·생성</strong> — 이미지의 특징을 뽑는 특징 추출기로 쓰이고, 학습한 이미지를 바탕으로 새로운 이미지를 만들어 내기도 합니다. 그리고 바로 이 다섯 번째가 <strong>VAE</strong>로 이어집니다.</p>
+<button aria-controls="sum6" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum6',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum6">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>차원 축소 · 이상치 탐지 · 노이즈 제거 · 추천 시스템 · 이미지 인식과 생성. 대부분 "압축을 잘한다"는 성질에서 파생된다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>1년에 다섯 번 밥 사던 친구가 갑자기 매주 밥을 산다 → 이상치 탐지.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>차원 축소는 어려운 말이 아니라 그냥 압축. 이상치 판정 기준은 재구성 오차의 크기.</p></div>
+</div>
+</section>
+<!-- ═══════════ 07 한계 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">07</span><h2>그런데 오토인코더에는 벽이 있습니다</h2></div>
+<p>여기까지 보면 꽤 훌륭한 모델 같죠. 그런데 결정적인 한계가 있습니다. 오늘의 마지막이자, 다음 편이 존재하는 이유예요.</p>
+<p>문제는 <strong>잠재 공간</strong>에 있습니다. AE의 잠재 공간은 <strong>무작위로 구성되고, 연속적이지 않습니다. 이산적이에요.</strong></p>
+<p>"이산적인 게 왜 문제죠?" 하실 텐데요. 잠재 공간 안에 잠재 벡터들이 뚝뚝 떨어져 있으면, <strong>그 잠재 벡터들 사이의 자리를 해석할 수가 없습니다.</strong></p>
+<p>다시 말해 특정 잠재 벡터 하나하나는 읽을 수 있지만, <strong>어떤 잠재 벡터와 다른 잠재 벡터 사이</strong>는 읽지 못합니다. 그러면 잠재 벡터끼리 얼마나 비슷한지, 어떻게 연결되는지를 알 수 없고, 결국 각각을 독립된 점으로만 볼 수밖에 없어요.</p>
+<p>예를 들어 보겠습니다. 장난감이 두 개 있습니다. 로봇 장난감에는 <strong>1번 스티커</strong>를 붙여 상자 한쪽 구석에 둡니다. 인형 장난감에는 <strong>100번 스티커</strong>를 붙여 다른 쪽 구석에 둡니다.</p>
+<p>이때 누가 와서 묻습니다. <strong>"50번 스티커가 붙은 장난감은 뭐야?"</strong></p>
+<p>답할 수가 없습니다. 50번 스티커가 붙은 장난감은 <strong>아예 없거든요.</strong> 그렇다고 1번과 100번의 중간이니까 "인형 옷을 입은 로봇"이라고 할 수 있을까요? 그것도 아닙니다. 1번과 100번이라는 번호에는 애초에 그런 의미가 담겨 있지 않으니까요.</p>
+<figure>
+<svg aria-label="왼쪽은 잠재 벡터가 점으로 뚝뚝 떨어져 있고 그 사이가 빈 공간인 오토인코더의 이산적 잠재 공간, 오른쪽은 분포가 이어져 사이 지점도 의미를 갖는 VAE의 연속적 잠재 공간" role="img" viewbox="0 0 700 270" xmlns="http://www.w3.org/2000/svg">
+<text fill="#c2410c" font-size="14" font-weight="700" text-anchor="middle" x="176" y="26">AE의 잠재 공간 — 이산적</text>
+<text fill="var(--accent-dark)" font-size="14" font-weight="700" text-anchor="middle" x="524" y="26">이어져 있다면? — 다음 편 VAE</text>
+<!-- 왼쪽 박스 -->
+<rect fill="#ffffff" height="176" rx="12" stroke="#e0b7a4" stroke-width="2" width="304" x="24" y="42"></rect>
+<circle cx="84" cy="96" fill="#c2410c" r="11"></circle>
+<text fill="#c2410c" font-size="12" font-weight="700" text-anchor="middle" x="84" y="72">1번</text>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="84" y="124">로봇</text>
+<circle cx="268" cy="170" fill="#c2410c" r="11"></circle>
+<text fill="#c2410c" font-size="12" font-weight="700" text-anchor="middle" x="268" y="148">100번</text>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="268" y="198">인형</text>
+<line stroke="#d9c3b6" stroke-dasharray="5 5" stroke-width="1.4" x1="95" x2="257" y1="104" y2="162"></line>
+<circle cx="176" cy="133" fill="#ffffff" r="14" stroke="#c2410c" stroke-dasharray="4 3" stroke-width="1.6"></circle>
+<text fill="#c2410c" font-size="13" font-weight="700" text-anchor="middle" x="176" y="138">?</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="176" y="240">"50번은 뭐야?" → 아무것도 없다</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="176" y="260">사이를 해석할 수 없다</text>
+<!-- 오른쪽 박스 -->
+<rect fill="#ffffff" height="176" rx="12" stroke="var(--accent-border)" stroke-width="2" width="304" x="372" y="42"></rect>
+<ellipse cx="452" cy="102" fill="var(--accent-soft)" rx="52" ry="38" stroke="var(--accent)" stroke-width="1.6"></ellipse>
+<ellipse cx="546" cy="140" fill="#eaf6ef" rx="52" ry="38" stroke="#4a9c72" stroke-width="1.6"></ellipse>
+<ellipse cx="614" cy="90" fill="#fff4e6" rx="44" ry="32" stroke="#c98a2e" stroke-width="1.6"></ellipse>
+<text fill="var(--accent-dark)" font-size="12.5" font-weight="700" text-anchor="middle" x="452" y="107">로봇 무리</text>
+<text fill="#1a6b43" font-size="12.5" font-weight="700" text-anchor="middle" x="546" y="145">인형 무리</text>
+<text fill="#8a5a12" font-size="12.5" font-weight="700" text-anchor="middle" x="614" y="95">공 무리</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="524" y="240">비슷한 것끼리 영역을 이루고 서로 이어진다</text>
+<text fill="var(--sub)" font-size="12.5" text-anchor="middle" x="524" y="260">사이 지점에서도 그럴듯한 것이 나온다</text>
+</svg>
+<figcaption>그림 6. 왼쪽은 점, 오른쪽은 영역입니다. 이 한 끗 차이가 AE와 VAE를 가릅니다.</figcaption>
+</figure>
+<p>그래서 오토인코더는 <strong>잠재 공간의 해석이 불가능합니다.</strong> 그리고 잠재 공간을 해석할 수 없으니, 디코더가 새로운 데이터를 만들어 낼 때도 성능이 떨어집니다.</p>
+<p>이유가 하나 더 있습니다. 오토인코더는 <strong>재구성 오차만을 바탕으로</strong> 학습합니다. 그러다 보니 학습에 사용한 데이터는 아주 잘 복원하지만, 처음 보는 새로운 데이터는 잘 만들지 못해요. 4편에서 다뤘던 <strong>과적합</strong>입니다.</p>
+<p>결론적으로 오토인코더는 <strong>주로 특징 추출 목적으로</strong> 쓰이고, 생성형 AI 모델로 쓰기에는 한계가 있습니다. 그래서 등장한 것이 다음 편의 주인공, VAE예요.</p>
+<button aria-controls="sum7" aria-expanded="false" class="sum-btn" data-close="요약 닫기 ▴" data-open="요약 보기 ▾" onclick="toggleSummary('sum7',this)">요약 보기 ▾</button>
+<div class="sum-box" id="sum7">
+<div class="sum-item"><span class="sum-label">📌 핵심 요약</span><p>AE의 잠재 공간은 무작위로 구성되고 이산적이라 해석이 불가능하다. 게다가 재구성 오차만으로 학습해 과적합되기 쉽고, 새로운 데이터의 생성 성능이 낮다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 쉬운 비유</span><p>1번 로봇과 100번 인형은 있는데, 50번은 아예 없다. 중간을 물어도 답할 게 없다.</p></div>
+<div class="sum-item"><span class="sum-label">✅ 기억할 포인트</span><p>그래서 AE는 생성 모델이 아니라 특징 추출기로 쓰인다. 이 벽을 넘으려고 나온 게 VAE.</p></div>
+</div>
+</section>
+<!-- ═══════════ 필기 노트 2 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">노트</span><h2>학습부터 한계까지, 노트로 한 번 더</h2></div>
+<p>같은 노트의 오른쪽 단입니다. 학습 과정 → 생성 과정 → 활용 영역 → 한계점 순서로, 오늘 04번부터 07번까지가 그대로 들어 있어요.</p>
+
+</section>
+<!-- ═══════════ 용어 미니사전 ═══════════ -->
+<section class="card dict">
+<div class="sec-head"><span class="sec-num">사전</span><h2>용어 미니사전</h2></div>
+<dl>
+<dt>오토인코더</dt><dd>입력 데이터의 주요 특징을 압축(인코딩)하고, 그 압축본을 바탕으로 원본과 동일한 형태의 데이터를 재구성(디코딩)하도록 설계된 인공신경망 구조</dd>
+<dt>인코딩</dt><dd>입력 데이터의 주요 특징만 남기고 압축하는 과정</dd>
+<dt>디코딩</dt><dd>압축된 특징 표현을 원본과 동일한 형태의 데이터로 되돌리는 과정</dd>
+<dt>잠재 벡터</dt><dd>데이터의 잠재적 특징을 압축하여 표현하는 벡터</dd>
+<dt>잠재 공간</dt><dd>잠재 벡터로 이루어진 공간</dd>
+<dt>병목</dt><dd>잠재 벡터의 차원이 원본 데이터보다 작아, 신경망 가운데가 좁아지는 구간</dd>
+<dt>재구성 오차</dt><dd>원래 입력된 데이터와 재구성을 통해 복원된 결과물의 차이</dd>
+<dt>차원 축소</dt><dd>고차원의 데이터를 저차원의 특징 벡터로 표현하는 것</dd>
+<dt>이상치 탐지</dt><dd>정상 데이터로 학습시킨 뒤, 재구성 오차가 일정 수준 이상인 데이터를 이상치로 간주하는 방법</dd>
+</dl>
+</section>
+<!-- ═══════════ O/X 퀴즈 ═══════════ -->
+<section class="card">
+<div class="sec-head"><span class="sec-num">퀴즈</span><h2>오늘 내용, 내 것이 됐을까? O/X 3문제</h2></div>
+<div class="q-item" data-answer="X" data-explain="오토인코더는 입력 데이터 자체가 레이블(정답) 역할을 합니다. 그래서 사람이 정답을 달아 줄 필요가 없고, 비지도학습으로 분류돼요.">
+<p class="q-text">1. 오토인코더를 학습시키려면 데이터마다 정답 레이블을 따로 붙여 줘야 한다.</p>
+<button class="q-btn" onclick="answerQuiz(this,'O')">O</button>
+<button class="q-btn" onclick="answerQuiz(this,'X')">X</button>
+<div class="q-feedback"></div>
+</div>
+<div class="q-item" data-answer="O" data-explain="맞습니다. 잠재 벡터는 원본보다 적은 차원을 갖도록 구성하고, 그래서 신경망 가운데가 좁아집니다. 이 구간을 병목(bottleneck)이라고 불러요.">
+<p class="q-text">2. 잠재 벡터는 일반적으로 원본 데이터보다 차원이 작다.</p>
+<button class="q-btn" onclick="answerQuiz(this,'O')">O</button>
+<button class="q-btn" onclick="answerQuiz(this,'X')">X</button>
+<div class="q-feedback"></div>
+</div>
+<div class="q-item" data-answer="X" data-explain="반대입니다. 재구성 오차만으로 학습하다 보니 학습에 쓴 데이터는 잘 복원하지만 새로운 데이터의 생성 성능은 낮습니다. 전형적인 과적합이고, 이 한계 때문에 VAE가 나왔어요.">
+<p class="q-text">3. 오토인코더는 학습에 쓰지 않은 새로운 데이터도 잘 생성해 낸다.</p>
+<button class="q-btn" onclick="answerQuiz(this,'O')">O</button>
+<button class="q-btn" onclick="answerQuiz(this,'X')">X</button>
+<div class="q-feedback"></div>
+</div>
+</section>
+<!-- ═══════════ 전체 요약 ═══════════ -->
+<section class="card final-card">
+<button aria-controls="finalSummary" aria-expanded="false" class="sum-btn" data-close="전체 요약 닫기 ▴" data-open="한눈에 보는 전체 요약 ▾" onclick="toggleSummary('finalSummary',this)">한눈에 보는 전체 요약 ▾</button>
+<div class="sum-box final-box" id="finalSummary">
+<div class="sum-item"><span class="sum-label">🎯 한 줄 정리</span><p>오토인코더는 데이터를 억지로 압축했다가 되살리게 시켜서, 그 데이터의 핵심 특징이 무엇인지를 스스로 알아내게 만드는 신경망이다.</p></div>
+<div class="sum-item"><span class="sum-label">📌 오늘의 핵심 개념</span><p>인코딩은 압축, 디코딩은 복원입니다. 인코더가 데이터를 압축해 잠재 벡터를 만들고, 그 잠재 벡터들이 모여 잠재 공간을 이루며, 디코더가 잠재 벡터만으로 원본 형태를 재구성합니다. 잠재 벡터는 원본보다 차원이 작고, 그 좁은 구간이 병목입니다.</p></div>
+<div class="sum-item"><span class="sum-label">⚙️ 가장 중요한 작동 원리</span><p>입력 데이터 자체가 정답 역할을 하기 때문에 레이블이 필요 없습니다(비지도학습). 학습은 입력과 복원 결과물의 차이인 재구성 오차를 최소화하는 방향으로 진행됩니다. 학습이 끝나면 디코더를 떼어내고, 압축을 잘하게 된 인코더를 특징 추출기로 활용합니다.</p></div>
+<div class="sum-item"><span class="sum-label">💡 비유로 한 번에</span><p>목격자가 범인 얼굴에서 핵심만 골라 진술서를 씁니다(인코더 → 잠재 벡터). 화가는 그 진술서만 보고 얼굴을 그립니다(디코더). 그린 몽타주를 실제 사진과 겹쳐 보고 어긋난 만큼 고쳐 그리기를 수없이 반복하면(재구성 오차 최소화), 나중엔 진술서 메모만으로도 얼굴이 나옵니다. 다만 진술서들이 서랍에 뚝뚝 떨어져 꽂혀 있어서, "1번과 100번 사이"를 물으면 답할 게 없습니다. 그게 AE의 벽이에요.</p></div>
+<div class="sum-item"><span class="sum-label">🎓 전공자·관심자용 요약</span>
+<div class="expert">오토인코더(auto-encoder)는 입력 데이터를 인코더(encoder)로 압축해 저차원 잠재 벡터(latent vector)를 산출하고, 디코더(decoder)로 원본 형태를 재구성하도록 설계된 인공신경망입니다. 잠재 벡터의 차원이 입력보다 작게 구성되어 중간에 병목(bottleneck)이 형성되며, 잠재 벡터들이 이루는 공간을 잠재 공간(latent space)이라 합니다. 학습은 입력 데이터 자체가 레이블로 기능하는 비교사학습(unsupervised learning) 방식으로, 입력과 복원 결과의 차이인 재구성 오차(reconstruction error)를 최소화하는 방향으로 이루어집니다. 학습 완료 후에는 디코더를 분리하고 인코더를 특징 추출기(feature extractor)로 활용해 분류·예측 과제에 연결합니다. 활용 영역은 차원 축소(dimension reduction), 이상치 탐지(anomaly detection), 노이즈 제거(image denoising), 추천 시스템(recommendation system), 이미지 인식 및 생성입니다. 한계는 잠재 공간이 무작위로 구성되고 연속적이지 않아(이산적) 해석이 불가능하다는 점, 그리고 재구성 오차만을 목적함수로 삼아 학습 데이터에 과적합(overfitting)되어 신규 데이터에 대한 생성 성능이 낮다는 점입니다. 이 때문에 AE는 생성 모델보다는 특징 추출 목적으로 사용되며, 잠재 벡터를 확률 분포로 구성해 이 한계를 보완한 것이 VAE입니다.</div>
+</div>
+<div class="sum-item"><span class="sum-label">👉 다음 편 예고</span><p>다음 편은 드디어 <strong>VAE(Variational Auto-encoder)</strong>입니다. 오늘 마지막에 본 "1번과 100번 사이의 50번"을 어떻게 만들어 내는지, 그 트릭 하나로 생성형 AI가 어떻게 열렸는지 봅니다. 오늘 나온 비유 중 가장 와닿은 것 하나만 댓글로 남겨 주세요. 다음 글이 더 쉬워집니다 :)</p></div>
+</div>
+</section>
+<footer><a href="https://blog.naver.com/study_611/224383704665">네이버 원문 읽기</a> · <a id="lesson-index" href="index.html">전체 수업 목차로 돌아가기</a><br>
+    이 글은 수업 내용을 제 필기 노트로 다시 정리해 재구성한 학습 노트입니다.<br/>
+    ⓒ yeongjinjoo · AI 쉽게 알기 시리즈
+  </footer>
+</div>
+
+<script>
+// 요약 박스 열고 닫기: 버튼이 가리키는 id의 박스만 토글
+function toggleSummary(id, btn){
+  var box = document.getElementById(id);
+  var opened = box.classList.toggle('open');
+  btn.textContent = opened ? btn.dataset.close : btn.dataset.open;
+  btn.setAttribute('aria-expanded', opened);
+}
+
+// O/X 퀴즈: 정답 여부와 해설 표시
+function answerQuiz(btn, choice){
+  var q = btn.closest('.q-item');
+  var buttons = q.querySelectorAll('.q-btn');
+  for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('sel');
+  btn.classList.add('sel');
+  var ok = (choice === q.dataset.answer);
+  var fb = q.querySelector('.q-feedback');
+  fb.textContent = (ok ? '⭕ 정답! ' : '❌ 아쉬워요. 정답은 ' + q.dataset.answer + '. ') + q.dataset.explain;
+  fb.className = 'q-feedback show ' + (ok ? 'good' : 'bad');
+}
+
+// 읽기 진행률 바
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  document.getElementById('progressBar').style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+});
+
+
+</script>
+</body>
+</html>

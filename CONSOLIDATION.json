@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-23",
+  "sources": [
+    {
+      "source": "company-agent",
+      "original_commit": "6727edd93969c121ade6f415e9c9b49d91df8e3a",
+      "path": "examples/document-qa"
+    },
+    {
+      "source": "ai-learning-blog",
+      "original_commit": "c06af7cd1e3a172876caedf2bca78e09bf8201fd",
+      "path": "learning/ai-blog"
+    },
+    {
+      "source": "ai-trend-archive",
+      "original_commit": "e51f60cf78583dee60c49fc2019032d2e53ce589",
+      "path": "publishing/ai-newsletter"
+    }
+  ],
+  "private_sources_published": false
+}

@@ -1,0 +1,27 @@
+name: Refresh blog
+on:
+  schedule:
+    - cron: '17 22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update-blog
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 naver_sync.py
+        working-directory: learning/ai-blog
+      - name: Save changed posts
+        run: |
+          git add -- learning/ai-blog/README.md learning/ai-blog/posts.json learning/ai-blog/latest.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh public Naver blog posts'
+            git push origin HEAD:main
+          fi

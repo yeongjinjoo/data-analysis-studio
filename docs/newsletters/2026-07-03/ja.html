@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>今週のAI — 2026年7月3日</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #d4541b;
+    --bg: #fafaf7;
+    --card: #ffffff;
+    --rule: #e8e6df;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, Roboto, sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+  header.masthead { border-bottom: 2px solid var(--ink); padding-bottom: 16px; margin-bottom: 32px; }
+  .kicker { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1.title { font-size: 32px; line-height: 1.3; margin: 6px 0 4px; }
+  .tagline { color: var(--muted); font-size: 15px; margin: 0; }
+  .intro { font-size: 17px; margin: 0 0 40px; }
+  .story-of-week {
+    background: var(--card); border-left: 4px solid var(--accent);
+    padding: 24px 28px; margin: 0 0 40px; border-radius: 4px;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+  }
+  .story-of-week h2 { font-size: 22px; margin: 6px 0 12px; line-height: 1.4; }
+  .story-of-week p { margin: 0 0 10px; font-size: 16px; }
+  .theme { margin: 0 0 32px; }
+  .theme h3 { font-size: 20px; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  .theme ul { list-style: none; padding: 0; margin: 0; }
+  .theme .item { padding: 10px 0; border-bottom: 1px dashed var(--rule); }
+  .theme .item:last-child { border-bottom: none; }
+  .theme .item .head { font-weight: 600; }
+  .theme .item .why { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--accent); }
+  .keywords { background: var(--card); padding: 28px; border-radius: 6px; text-align: center; margin: 40px 0; border: 1px solid var(--rule); }
+  .keywords .label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .kw { display: inline-block; margin: 4px 8px; color: var(--ink); }
+  .kw-lg { font-size: 26px; font-weight: 700; }
+  .kw-md { font-size: 18px; font-weight: 600; color: var(--accent); }
+  .kw-sm { font-size: 14px; color: var(--muted); }
+  .watch { background: var(--card); border: 1px dashed var(--accent); padding: 20px 24px; border-radius: 4px; margin: 0 0 40px; }
+  .watch p { margin: 6px 0 0; }
+  footer.foot { border-top: 1px solid var(--rule); padding-top: 20px; margin-top: 40px; color: var(--muted); font-size: 13px; }
+  footer.foot h4 { color: var(--ink); margin: 0 0 8px; font-size: 14px; }
+  footer.foot ol { padding-left: 18px; margin: 0 0 16px; }
+  footer.foot ol li { margin-bottom: 4px; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+<div class="kicker">今週のAI · 2026年7月3日号</div>
+<h1 class="title">止まっていたFableが復活、Sonnet 5が盤面を揺らす</h1>
+<p class="tagline">2026年6月26日~7月3日 · 輸出規制騒動の結末と、ミッドサイズモデル戦争の加熱</p>
+</header>
+<p class="intro">
+      今週は特濃でした。史上初のAIモデル輸出規制が19日で解除され、同じ日にAnthropicはClaude Sonnet 5を
+      リリース。OpenAIはGPT-5.6をチラ見せし、MCPはローンチ以来最大のスペック改訂を控えています。
+      1週間分としては、なかなかの情報量です。
+    </p>
+<section class="story-of-week">
+<div class="kicker">今週のストーリー</div>
+<h2>米商務省、Fable 5・Mythos 5の輸出規制を解除 - 19日ぶりの復帰</h2>
+<p>
+        6月12日、米政府の輸出規制命令でアクセスが遮断されていたAnthropicのClaude Fable 5とMythos 5が
+        戻ってきました。商務省が6月30日に規制を解除し、7月1日からClaude.ai、Claude Platform、
+        Claude Code、Cowork全体でグローバルアクセスが復旧。発端はAmazonの研究者が発見した
+        ジェイルブレイク(脱獄)の脆弱性で、商務省はAnthropicと2週間かけてモデルを検証したうえで規制を撤回しました。
+      </p>
+<p>
+        AIモデルが政府命令で停止され、その後復旧した初のケースです。「モデルもインフラ」という言葉が
+        もはや比喩ではなくなり、単一フロンティアモデルへの依存度が高い企業ほどマルチモデル戦略が必要だ、
+        という教訓を残しました。
+      </p>
+<p><a href="https://www.cnbc.com/2026/06/30/anthropic-says-trump-admin-has-lifted-export-controls-on-claude-fable-5-and-mythos-5.html">ソースを読む →</a></p>
+</section>
+<section class="theme">
+<h3>モデル競争、再点火</h3>
+<ul>
+<li class="item">
+<div class="head">Anthropic、Claude Sonnet 5をリリース(6月30日)<a href="https://www.anthropic.com/news/claude-sonnet-5">↗</a></div>
+<div class="why">Opus 4.8に迫る性能を入力100万トークンあたり2ドルで(8月末までの導入価格)。無料・Proユーザーのデフォルトモデルになり、エージェント実行コストの基準線を一気に下げました。</div>
+</li>
+<li class="item">
+<div class="head">OpenAI、GPT-5.6ファミリーをプレビュー(6月26日)<a href="https://www.buildfastwithai.com/blogs/ai-news-today-july-1-2026">↗</a></div>
+<div class="why">フラッグシップのSol、バランス型のTerra、軽量のLunaの3種構成。現在は政府承認済みの約20機関のみAPI経由でアクセス可能で、一般公開は7月中旬の見込み。</div>
+</li>
+<li class="item">
+<div class="head">xAIのGrok 4.5、非公開ベータを確認(6月28日)<a href="https://llm-stats.com/ai-news">↗</a></div>
+<div class="why">新しいV9ファウンデーション上の約1.5兆パラメータ。SpaceXとTeslaの社内チームがテスト中だとMusk氏が認めました。</div>
+</li>
+<li class="item">
+<div class="head">Google、Gemini 3.5 Proを7月に延期。画像モデル2種はリリース(6月30日)<a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-june-2026/">↗</a></div>
+<div class="why">「品質の磨き込み」を理由に6月のGA目標を逃しましたが、Gemini 3.1 Flash Imageと3 Pro Imageで画像生成の価格競争にはすぐ参戦しています。</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>規制の時計は止まらない</h3>
+<ul>
+<li class="item">
+<div class="head">EU AI Act、8月2日の全面適用まで残り30日 <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">↗</a></div>
+<div class="why">あと1か月。ただし5月合意のオムニバス改正で、雇用・与信審査などハイリスクシステムの義務は2027年12月に延期。12月2日からは「ヌーディファイア」アプリなどが禁止対象に追加されます。</div>
+</li>
+<li class="item">
+<div class="head">バージニア州、データセンター電力消費税を施行(7月1日)<a href="https://www.datacenterknowledge.com/data-center-construction/new-data-center-developments-july-2026">↗</a></div>
+<div class="why">kWhあたり0.011ドル。データセンターの電力使用への課税は初の事例で、AIインフラブームのコストを地域社会と分担せよという圧力が制度化され始めました。</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>エージェント基盤:MCPの成長痛</h3>
+<ul>
+<li class="item">
+<div class="head">MCP史上最大のスペック改訂、7月28日に確定 <a href="https://workos.com/blog/mcp-2026-spec-agent-authentication">↗</a></div>
+<div class="why">プロトコルレベルでセッションが消え(ステートレス化)、認証の仕組みも書き直されます。MCPサーバーを運用しているなら、今月中に移行計画を立てるべきタイミングです。</div>
+</li>
+<li class="item">
+<div class="head">MCP月間ダウンロード、18か月で970倍に <a href="https://aaif.io/blog/mcp-is-growing-up/">↗</a></div>
+<div class="why">2024年11月の10万件から2026年3月には9,700万件へ。エンタープライズAIチームの78%がMCPベースのエージェントを本番運用中という調査も。事実上の標準になりました。</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>カネはインフラへ流れる</h3>
+<ul>
+<li class="item">
+<div class="head">Microsoft、ウィスコンシン州の33億ドル規模データセンターが稼働開始。インディアナ州でも新規着工 <a href="https://www.datacenterknowledge.com/data-center-construction/new-data-center-developments-july-2026">↗</a></div>
+<div class="why">Mount Pleasantキャンパスの第1施設が稼働。AIインフラ投資が発表フェーズから実稼働フェーズへ移りつつあります。</div>
+</li>
+<li class="item">
+<div class="head">今週の資金調達:Higharcが9,500万ドル、LeapXpertが1億8,000万ドル(6月30日)<a href="https://techstartups.com/2026/06/30/venture-capital-startup-funding-roundup-june-30-2026/">↗</a></div>
+<div class="why">建築設計AIとコミュニケーション・コンプライアンス。投資家は抽象的な「AI」ではなく、実務に組み込まれるバーティカルソフトウェアに資金を投じています。</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>現場に出たAI:労働市場と手術室</h3>
+<ul>
+<li class="item">
+<div class="head">BrynjolfssonとADP、「Canaries Dashboard」を公開 <a href="https://www.buildfastwithai.com/blogs/ai-news-today-june-30-2026">↗</a></div>
+<div class="why">AIがキャリア段階別の雇用に与える影響をリアルタイムで示すダッシュボード。「AIは仕事を奪うのか」論争が、ようやくデータで語れるようになります。</div>
+</li>
+<li class="item">
+<div class="head">Johnson &amp; Johnson、NVIDIA Isaacベースの手術ロボット開発を拡大 <a href="https://www.jnj.com/media-center/press-releases/johnson-johnson-to-advance-robotics-development-with-nvidia-isaac-for-healthcare">↗</a></div>
+<div class="why">AIナビゲーション搭載のMONARCH気管支鏡プラットフォームに続き、泌尿器科版が年内に米国発売予定。Intuitiveの手術ロボット独占が崩れる流れとも呼応しています。</div>
+</li>
+</ul>
+</section>
+<section class="keywords">
+<div class="label">今週のキーワード</div>
+<span class="kw kw-lg">輸出規制解除</span>
+<span class="kw kw-md">Fable 5</span>
+<span class="kw kw-lg">Sonnet 5</span>
+<span class="kw kw-sm">ジェイルブレイク</span>
+<span class="kw kw-md">GPT-5.6</span>
+<span class="kw kw-sm">Grok 4.5</span>
+<span class="kw kw-lg">MCPスペック改訂</span>
+<span class="kw kw-md">エージェント</span>
+<span class="kw kw-sm">Gemini 3.5 Pro</span>
+<span class="kw kw-md">EU AI Act</span>
+<span class="kw kw-sm">データセンター課税</span>
+<span class="kw kw-md">インフラ投資</span>
+<span class="kw kw-sm">労働市場ダッシュボード</span>
+<span class="kw kw-sm">手術ロボット</span>
+</section>
+<section class="watch">
+<div class="kicker">来週の注目</div>
+<p>
+        GPT-5.6 Solの一般公開が7月中旬に予告されており、延期されたGemini 3.5 Proも7月リリースが有力。
+        7月28日のMCPスペック確定まで重なると、7月はモデルとプロトコルが同時に入れ替わる月になるかもしれません。
+        8月2日のEU AI Act全面適用を前にした、各社の駆け込みコンプライアンス対応も見どころです。
+      </p>
+</section>
+<footer class="foot">
+<h4>出典</h4>
+<ol>
+<li>CNBC - Fable 5・Mythos 5輸出規制解除 — <a href="https://www.cnbc.com/2026/06/30/anthropic-says-trump-admin-has-lifted-export-controls-on-claude-fable-5-and-mythos-5.html">cnbc.com</a></li>
+<li>Anthropic公式発表(X)— <a href="https://x.com/AnthropicAI/status/2072106151890809341">x.com/AnthropicAI</a></li>
+<li>Forbes - 規制解除報道 — <a href="https://www.forbes.com/sites/siladityaray/2026/07/01/trump-administration-lifts-export-controls-on-anthropics-mythos-5-and-fable-5-ai-models/">forbes.com</a></li>
+<li>VentureBeat - Fable 5復旧の詳細 — <a href="https://venturebeat.com/technology/anthropic-is-bringing-back-claude-fable-5-globally-after-us-lifts-export-control-order-where-can-enterprises-access-it">venturebeat.com</a></li>
+<li>Anthropic - Claude Sonnet 5発表 — <a href="https://www.anthropic.com/news/claude-sonnet-5">anthropic.com</a></li>
+<li>TechCrunch - Sonnet 5リリース報道 — <a href="https://techcrunch.com/2026/06/30/anthropic-launches-claude-sonnet-5-as-a-cheaper-way-to-run-agents/">techcrunch.com</a></li>
+<li>Google - 6月のAIアップデート — <a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-june-2026/">blog.google</a></li>
+<li>WorkOS - MCP 2026-07-28スペック — <a href="https://workos.com/blog/mcp-2026-spec-agent-authentication">workos.com</a></li>
+<li>AAIF - MCP成長指標 — <a href="https://aaif.io/blog/mcp-is-growing-up/">aaif.io</a></li>
+<li>European Commission - AI Act — <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">digital-strategy.ec.europa.eu</a></li>
+<li>Latham &amp; Watkins - AI Actオムニバス改正 — <a href="https://www.lw.com/en/insights/ai-act-update-eu-resolves-to-change-rules-and-extend-deadlines">lw.com</a></li>
+<li>Data Center Knowledge - 7月のデータセンター動向 — <a href="https://www.datacenterknowledge.com/data-center-construction/new-data-center-developments-july-2026">datacenterknowledge.com</a></li>
+<li>Tech Startups - 6月30日資金調達まとめ — <a href="https://techstartups.com/2026/06/30/venture-capital-startup-funding-roundup-june-30-2026/">techstartups.com</a></li>
+<li>Build Fast with AI - デイリーAIニュース — <a href="https://www.buildfastwithai.com/blogs/ai-news-today-june-30-2026">buildfastwithai.com</a></li>
+<li>Johnson &amp; Johnson - NVIDIA Isaac連携 — <a href="https://www.jnj.com/media-center/press-releases/johnson-johnson-to-advance-robotics-development-with-nvidia-isaac-for-healthcare">jnj.com</a></li>
+</ol>
+<div>2026年7月3日生成 · 「今週のAI」は公開ソースをもとに自動作成されています。</div>
+</footer>
+</div>
+</body>
+</html>

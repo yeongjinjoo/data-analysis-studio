@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>This Week in AI - October 17-24, 2026</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#6b6b6b; --accent:#d4541b; --bg:#fafaf7; --card:#ffffff; --rule:#e8e6df; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:720px; margin:0 auto; padding:48px 24px 80px; }
+  header.masthead { border-bottom:2px solid var(--ink); padding-bottom:16px; margin-bottom:32px; }
+  .kicker { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  h1.title { font-size:36px; line-height:1.15; margin:6px 0 4px; letter-spacing:-.01em; }
+  .tagline { color:var(--muted); font-size:15px; margin:0; }
+  .intro { font-size:17px; color:var(--ink); margin:0 0 40px; }
+  .story-of-week { background:var(--card); border-left:4px solid var(--accent); padding:24px 28px; margin:0 0 40px; border-radius:4px; box-shadow:0 1px 0 rgba(0,0,0,.03); }
+  .story-of-week h2 { font-size:24px; margin:6px 0 12px; line-height:1.25; }
+  .story-of-week p { margin:0 0 10px; font-size:16px; }
+  .theme { margin:0 0 32px; }
+  .theme h3 { font-size:20px; margin:0 0 12px; padding-bottom:6px; border-bottom:1px solid var(--rule); }
+  .theme ul { list-style:none; padding:0; margin:0; }
+  .theme .item { padding:10px 0; border-bottom:1px dashed var(--rule); }
+  .theme .item:last-child { border-bottom:none; }
+  .theme .item .head { font-weight:600; color:var(--ink); }
+  .theme .item .why { color:var(--muted); font-size:15px; margin-top:2px; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid transparent; }
+  a:hover { border-bottom-color:var(--accent); }
+  .keywords { background:var(--card); padding:28px; border-radius:6px; text-align:center; margin:40px 0; border:1px solid var(--rule); }
+  .keywords .label { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:16px; }
+  .kw { display:inline-block; margin:4px 8px; color:var(--ink); }
+  .kw-lg { font-size:26px; font-weight:700; }
+  .kw-md { font-size:18px; font-weight:600; color:var(--accent); }
+  .kw-sm { font-size:14px; color:var(--muted); }
+  .watch { background:var(--card); border:1px dashed var(--accent); padding:20px 24px; border-radius:4px; margin:0 0 40px; }
+  .watch p { margin:6px 0 0; }
+  footer.foot { border-top:1px solid var(--rule); padding-top:20px; margin-top:40px; color:var(--muted); font-size:13px; }
+  footer.foot h4 { color:var(--ink); margin:0 0 8px; font-size:14px; }
+  footer.foot ol { padding-left:18px; margin:0 0 16px; }
+  footer.foot ol li { margin-bottom:4px; word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+<div class="kicker">This Week in AI  ·  Issue 2026-W43</div>
+<h1 class="title">Two mega-rounds in one day, and a wall goes up between the US and China</h1>
+<p class="tagline">October 17-24, 2026 · your weekly AI recap with a little attitude</p>
+</header>
+<p class="intro">This was a money-and-geopolitics week. On a single day, OpenAI and DeepSeek both reached for giant checks - OpenAI nearing roughly $30B at a $1.25T valuation, DeepSeek reportedly grabbing about $15B - and they did it on opposite sides of a hardening US-China split. Meanwhile agents quietly got a standards body, and Anthropic reshuffled both its models and its corporate structure. Here's what actually mattered.</p>
+<section class="theme">
+<h3>The week in five lines</h3>
+<ol style="padding-left:18px;margin:0;">
+<li style="margin-bottom:8px;"><strong>Two checks, one day</strong> - OpenAI ~$30B at $1.25T (UAE + Coatue), DeepSeek ~$15B (CATL, Tencent), both on Oct 22.</li>
+<li style="margin-bottom:8px;"><strong>The US pulled the plug on DeepSeek</strong> - federal civilian agencies ordered to rip it out over security.</li>
+<li style="margin-bottom:8px;"><strong>Models kept shipping</strong> - DeepSeek V4.1 Flash, Anthropic's Claude Duet and Claude Security, Mistral Large 4 on deck.</li>
+<li style="margin-bottom:8px;"><strong>Agents got a standards body</strong> - Anthropic handed the Agent Skills spec to a new Linux Foundation project.</li>
+<li style="margin-bottom:8px;"><strong>Structure week at Anthropic</strong> - a Public Benefit Fund, an IPO on the horizon, new trust and partner names.</li>
+</ol>
+</section>
+<section class="story-of-week">
+<div class="kicker">Story of the week</div>
+<h2>Capital and geopolitics collide on October 22</h2>
+<p>On the same day, two of the biggest names in AI reached for historic sums. OpenAI is nearing a round of up to $30 billion at roughly a $1.25 trillion valuation, led by UAE investors and Coatue, with Abu Dhabi's MGX reportedly weighing up to $10 billion. OpenAI has told investors it wants commitments within a week, and is treating the round as a bridge to a confidentially filed IPO its CFO expects in 2027. In the same news cycle, DeepSeek reportedly raised about $15 billion - one of the largest rounds China has seen - with CATL and Tencent among the backers.</p>
+<p>Why it matters: the two rounds landed two days after the US ordered federal civilian agencies to remove DeepSeek over national-security concerns. One lab is raising sovereign capital from the Gulf to race toward a Western IPO; the other is raising state-adjacent Chinese capital while being walled out of the US government. The money isn't slowing down - it's splitting along geopolitical lines. (TechCrunch, CNBC, Oct 22)</p>
+</section>
+<section class="theme">
+<h3>The capital firehose</h3>
+<ul>
+<li class="item">
+<div class="head">OpenAI nears ~$30B at a ~$1.25T valuation <a href="https://techstartups.com/2026/10/22/openai-nears-30-billion-funding-round-at-1-25-trillion-valuation-ahead-of-ipo/">↗</a></div>
+<div class="why">Led by UAE investors and Coatue; a bridge to a 2027 IPO. In March a $122B round valued OpenAI at $852B - the number has nearly doubled in seven months. <span style="color:#a39f96;font-size:12px;">(Tech Startups / CNBC, Oct 22)</span></div>
+</li>
+<li class="item">
+<div class="head">DeepSeek reportedly raises ~$15B <a href="https://techcrunch.com/2026/10/22/deepseek-reportedly-raises-15b-days-after-us-restrictions">↗</a></div>
+<div class="why">One of China's biggest-ever rounds, with CATL and Tencent said to be in. A China IPO may follow next year. <span style="color:#a39f96;font-size:12px;">(TechCrunch, Oct 22)</span></div>
+</li>
+<li class="item">
+<div class="head">AI startups have taken $74.1B across 77 rounds in 2026 <a href="https://af.net/realtime/ai-startups-secure-74-1-billion-in-funding-across-77-rounds-by-october-2026/">↗</a></div>
+<div class="why">The year's funding totals keep breaking records; this week just added two of the biggest line items. <span style="color:#a39f96;font-size:12px;">(af.net)</span></div>
+</li>
+<li class="item">
+<div class="head">Anthropic's IPO is expected in mid-November <a href="https://www.anthropic.com/news">↗</a></div>
+<div class="why">If it lands, the two largest US labs will both be on a public-markets track within months. <span style="color:#a39f96;font-size:12px;">(reported)</span></div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>The US-China wall goes up</h3>
+<ul>
+<li class="item">
+<div class="head">US orders federal civilian agencies to remove DeepSeek <a href="https://techcrunch.com/2026/10/20/us-orders-federal-agencies-to-remove-chinas-deepseek-ai-from-their-systems/">↗</a></div>
+<div class="why">DHS cited national-security risks; the order reaches agencies and their contractors. <span style="color:#a39f96;font-size:12px;">(TechCrunch / BleepingComputer, Oct 20)</span></div>
+</li>
+<li class="item">
+<div class="head">DeepSeek raised ~$15B two days later <a href="https://techcrunch.com/2026/10/22/deepseek-reportedly-raises-15b-days-after-us-restrictions">↗</a></div>
+<div class="why">Being shut out of the US government didn't dent investor appetite at home - if anything it sharpened the two-ecosystem story. <span style="color:#a39f96;font-size:12px;">(TechCrunch, Oct 22)</span></div>
+</li>
+<li class="item">
+<div class="head">DeepSeek-V4.1-Flash-1017 shipped with open MIT weights <a href="https://local-ai-zone.github.io/blog/October_2026_AI_Model_Updates.html">↗</a></div>
+<div class="why">China's open-weight push continues even as the US tightens access - the models stay freely downloadable. <span style="color:#a39f96;font-size:12px;">(Local AI Zone, Oct 17)</span></div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>New models on the shelf</h3>
+<ul>
+<li class="item">
+<div class="head">DeepSeek V4.1 Flash point-update <a href="https://local-ai-zone.github.io/blog/October_2026_AI_Model_Updates.html">↗</a></div>
+<div class="why">A 'Pareto' cost/performance bump, weights on Hugging Face and ModelScope the same day; Search and Fetch APIs opened at $0.75 per 1k calls. <span style="color:#a39f96;font-size:12px;">(Local AI Zone, Oct 17)</span></div>
+</li>
+<li class="item">
+<div class="head">Anthropic previews Claude Duet and opens Claude Security beta <a href="https://www.anthropic.com/news">↗</a></div>
+<div class="why">Duet is a research preview for Pro/Max in the US; Claude Security is a public beta for Enterprise - Anthropic pushing into collaboration and secops. <span style="color:#a39f96;font-size:12px;">(Anthropic newsroom, Oct 21)</span></div>
+</li>
+<li class="item">
+<div class="head">Mistral Large 4 weights due around Oct 27 <a href="https://local-ai-zone.github.io/blog/October_2026_AI_Model_Updates.html">↗</a></div>
+<div class="why">Reuters reports open weights by month's end; right now it's only a guardrailed Studio preview. One to verify next week. <span style="color:#a39f96;font-size:12px;">(reported)</span></div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>Agents get a standards body</h3>
+<ul>
+<li class="item">
+<div class="head">Anthropic donates the Agent Skills standard to the Agentic AI Foundation <a href="https://www.orcarouter.ai/blog/claude-news-what-anthropic-shipped-in-october-2026">↗</a></div>
+<div class="why">The spec, logo, GitHub org and domain move to a new project under the Linux Foundation - agent infrastructure shifting from one vendor to a neutral commons. <span style="color:#a39f96;font-size:12px;">(Anthropic newsroom, Oct 22)</span></div>
+</li>
+<li class="item">
+<div class="head">Microsoft's Agent Framework keeps maturing <a href="https://devblogs.microsoft.com/foundry/category/agent-framework/">↗</a></div>
+<div class="why">Enterprise agent frameworks are consolidating into a few well-supported stacks; the setup story is getting boringly reliable, which is the point. <span style="color:#a39f96;font-size:12px;">(Microsoft Foundry)</span></div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>Structure and the grown-ups' table</h3>
+<ul>
+<li class="item">
+<div class="head">Anthropic sets up a Public Benefit Fund <a href="https://www.orcarouter.ai/blog/claude-news-what-anthropic-shipped-in-october-2026">↗</a></div>
+<div class="why">5% of shares committed (plus up to 2% more tied to valuation growth) to a wholly owned LLC - tying corporate upside to public benefit ahead of an IPO. <span style="color:#a39f96;font-size:12px;">(Anthropic newsroom, Oct 18)</span></div>
+</li>
+<li class="item">
+<div class="head">EU's Digital Omnibus pushed high-risk AI Act deadlines to 2027-28 <a href="https://aiweekly.co/issues/ai-regulation-brussels-blinks-doj-sues-a-state-connecticut">↗</a></div>
+<div class="why">Not this week's news, but the backdrop: Brussels softened timing even as a December watermarking deadline looms. <span style="color:#a39f96;font-size:12px;">(AI Weekly, context)</span></div>
+</li>
+<li class="item">
+<div class="head">US preemption vs state laws keeps simmering <a href="https://aiweekly.co/issues/ai-regulation-brussels-blinks-doj-sues-a-state-connecticut">↗</a></div>
+<div class="why">Connecticut's SB 5 began taking effect Oct 1 while Washington pushes to preempt state AI rules - the patchwork isn't resolving. <span style="color:#a39f96;font-size:12px;">(AI Weekly)</span></div>
+</li>
+</ul>
+</section>
+<section class="keywords">
+<div class="label">Keywords this week</div>
+<span class="kw kw-lg">OpenAI</span>
+<span class="kw kw-lg">DeepSeek</span>
+<span class="kw kw-md">$1.25T</span>
+<span class="kw kw-sm">UAE / MGX</span>
+<span class="kw kw-sm">Coatue</span>
+<span class="kw kw-md">IPO</span>
+<span class="kw kw-lg">Anthropic</span>
+<span class="kw kw-md">Claude Duet</span>
+<span class="kw kw-lg">Agent Skills</span>
+<span class="kw kw-sm">Agentic AI Foundation</span>
+<span class="kw kw-sm">Linux Foundation</span>
+<span class="kw kw-md">DHS ban</span>
+<span class="kw kw-lg">US-China</span>
+<span class="kw kw-sm">Public Benefit Fund</span>
+<span class="kw kw-md">Mistral Large 4</span>
+<span class="kw kw-sm">$74B</span>
+<span class="kw kw-sm">sovereign capital</span>
+</section>
+<section class="watch">
+<div class="kicker">Watch next week</div>
+<p><strong>What we're watching.</strong> Does OpenAI actually close ~$30B by its self-imposed deadline, and does Anthropic's mid-November IPO materialize? Mistral Large 4's open weights are due around Oct 27 - independent benchmarks will tell us whether the hype holds. And watch for fallout from the DeepSeek federal ban: retaliation, an expanded scope, or allied governments following suit. DeepSeek's free server-side search also starts billing on Oct 31.</p>
+</section>
+<footer class="foot">
+<h4>Sources</h4>
+<ol>
+<li>DeepSeek reportedly raises ~$15B - TechCrunch, Oct 22 — <a href="https://techcrunch.com/2026/10/22/deepseek-reportedly-raises-15b-days-after-us-restrictions">https://techcrunch.com/2026/10/22/deepseek-reportedly-raises-15b-days-after-us-restrictions</a></li>
+<li>OpenAI nears ~$30B at $1.25T (UAE investors) - CNBC, Oct 22 — <a href="https://www.cnbc.com/2026/10/22/openai-funding-round-uae-investors.html">https://www.cnbc.com/2026/10/22/openai-funding-round-uae-investors.html</a></li>
+<li>OpenAI ~$30B ahead of IPO - Tech Startups, Oct 22 — <a href="https://techstartups.com/2026/10/22/openai-nears-30-billion-funding-round-at-1-25-trillion-valuation-ahead-of-ipo/">https://techstartups.com/2026/10/22/openai-nears-30-billion-funding-round-at-1-25-trillion-valuation-ahead-of-ipo/</a></li>
+<li>US orders federal agencies to remove DeepSeek - TechCrunch, Oct 20 — <a href="https://techcrunch.com/2026/10/20/us-orders-federal-agencies-to-remove-chinas-deepseek-ai-from-their-systems/">https://techcrunch.com/2026/10/20/us-orders-federal-agencies-to-remove-chinas-deepseek-ai-from-their-systems/</a></li>
+<li>DHS bans DeepSeek across federal civilian agencies - BleepingComputer — <a href="https://bleepingcomputer.com/news/security/dhs-bans-deepseek-products-across-us-federal-civilian-agencies">https://bleepingcomputer.com/news/security/dhs-bans-deepseek-products-across-us-federal-civilian-agencies</a></li>
+<li>What Anthropic shipped in October 2026 - OrcaRouter — <a href="https://www.orcarouter.ai/blog/claude-news-what-anthropic-shipped-in-october-2026">https://www.orcarouter.ai/blog/claude-news-what-anthropic-shipped-in-october-2026</a></li>
+<li>Anthropic Newsroom — <a href="https://www.anthropic.com/news">https://www.anthropic.com/news</a></li>
+<li>October 2026 AI model updates (DeepSeek V4.1 Flash) - Local AI Zone — <a href="https://local-ai-zone.github.io/blog/October_2026_AI_Model_Updates.html">https://local-ai-zone.github.io/blog/October_2026_AI_Model_Updates.html</a></li>
+<li>AI startups secure $74.1B across 77 rounds by Oct 2026 - af.net — <a href="https://af.net/realtime/ai-startups-secure-74-1-billion-in-funding-across-77-rounds-by-october-2026/">https://af.net/realtime/ai-startups-secure-74-1-billion-in-funding-across-77-rounds-by-october-2026/</a></li>
+<li>AI regulation: EU Digital Omnibus &amp; US preemption - AI Weekly — <a href="https://aiweekly.co/issues/ai-regulation-brussels-blinks-doj-sues-a-state-connecticut">https://aiweekly.co/issues/ai-regulation-brussels-blinks-doj-sues-a-state-connecticut</a></li>
+</ol>
+<div>Generated October 24, 2026 · This Week in AI is auto-assembled from public sources. Figures marked 'reported' or 'reportedly' are unverified as of publication.</div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>This Week in AI — June 26, 2026</title>
+<style>
+  :root {
+    --ink: #1a1a1a; --muted: #6b6b6b; --accent: #d4541b;
+    --bg: #fafaf7; --card: #ffffff; --rule: #e8e6df;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+  header.masthead { border-bottom: 2px solid var(--ink); padding-bottom: 16px; margin-bottom: 32px; }
+  .kicker { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1.title { font-size: 36px; line-height: 1.15; margin: 6px 0 4px; letter-spacing: -0.01em; }
+  .tagline { color: var(--muted); font-size: 15px; margin: 0; }
+  .intro { font-size: 17px; margin: 0 0 40px; }
+  .story-of-week { background: var(--card); border-left: 4px solid var(--accent); padding: 24px 28px; margin: 0 0 40px; border-radius: 4px; box-shadow: 0 1px 0 rgba(0,0,0,0.03); }
+  .story-of-week .kicker { color: var(--accent); }
+  .story-of-week h2 { font-size: 24px; margin: 6px 0 12px; line-height: 1.25; }
+  .story-of-week p { margin: 0 0 10px; font-size: 16px; }
+  .theme { margin: 0 0 32px; }
+  .theme h3 { font-size: 20px; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  .theme ul { list-style: none; padding: 0; margin: 0; }
+  .theme .item { padding: 10px 0; border-bottom: 1px dashed var(--rule); }
+  .theme .item:last-child { border-bottom: none; }
+  .theme .item .head { font-weight: 600; color: var(--ink); }
+  .theme .item .why { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--accent); }
+  .keywords { background: var(--card); padding: 28px; border-radius: 6px; text-align: center; margin: 40px 0; border: 1px solid var(--rule); }
+  .keywords .label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .kw { display: inline-block; margin: 4px 8px; color: var(--ink); }
+  .kw-lg { font-size: 26px; font-weight: 700; }
+  .kw-md { font-size: 18px; font-weight: 600; color: var(--accent); }
+  .kw-sm { font-size: 14px; color: var(--muted); }
+  .watch { background: var(--card); border: 1px dashed var(--accent); padding: 20px 24px; border-radius: 4px; margin: 0 0 40px; }
+  .watch .kicker { color: var(--accent); }
+  .watch p { margin: 6px 0 0; }
+  footer.foot { border-top: 1px solid var(--rule); padding-top: 20px; margin-top: 40px; color: var(--muted); font-size: 13px; }
+  footer.foot h4 { color: var(--ink); margin: 0 0 8px; font-size: 14px; }
+  footer.foot ol { padding-left: 18px; margin: 0 0 16px; }
+  footer.foot ol li { margin-bottom: 4px; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+<div class="kicker">This Week in AI · Issue 6</div>
+<h1 class="title">The Government Turned Off an AI</h1>
+<p class="tagline">June 19–26, 2026 · Export controls, agent infrastructure, investment frenzy</p>
+</header>
+<p class="intro">This week, the U.S. government did something unprecedented: it forced Anthropic to disable its two newest AI models worldwide via export control order. Meanwhile, MCP hit 97 million monthly downloads, AI venture funding shattered records, and June quietly became the biggest model launch month ever. No slow weeks in AI.</p>
+<section class="story-of-week">
+<div class="kicker">Story of the week</div>
+<h2>Fable 5 &amp; Mythos 5 Blocked Globally by U.S. Export Order</h2>
+<p>At 5:21 p.m. ET on June 12, Anthropic disabled access to Fable 5 and Mythos 5 — just three days after launch. The U.S. Commerce Department issued a legally binding export control directive barring any foreign national from accessing the models, including non-citizen Anthropic employees inside the United States.</p>
+<p>The government's rationale: someone found a technique to bypass Fable 5's safety guardrails, potentially unlocking the cyberoffense capabilities of the underlying Mythos 5 model. Anthropic pushed back, calling it "a narrow jailbreak in a single instance," and argued that applying this standard industry-wide would effectively halt all frontier model deployments. But with a legal order in hand, the company had no choice but to comply globally.</p>
+<p>This is the first time in history that a commercial AI model was taken offline post-deployment via export controls. Existing Claude models including Opus 4.8 were not affected. <a href="https://www.anthropic.com/news/fable-mythos-access">Read Anthropic's statement →</a></p>
+</section>
+<section class="theme">
+<h3>The Model Arms Race — June is AI Launch Season</h3>
+<ul>
+<li class="item">
+<div class="head">Google Gemini 3.5 Pro: still "coming soon" <a href="https://www.techtimes.com/articles/317919/20260606/google-gemini-35-pro-nears-june-launch-2-million-token-context-deep-think-reasoning.htm">↗</a></div>
+<div class="why">Announced at I/O 2026 with a 2-million-token context window and Deep Think reasoning, Gemini 3.5 Pro remains in limited enterprise preview as of June 26. Google promised a June GA — five days left.</div>
+</li>
+<li class="item">
+<div class="head">xAI Grok 5 enters public beta <a href="https://overchat.ai/ai-hub/grok-5-release-date">↗</a></div>
+<div class="why">6 trillion parameters, Mixture-of-Experts architecture, 1.5M token context, native multimodal (text, image, audio, video). Full API access expected in Q3.</div>
+</li>
+<li class="item">
+<div class="head">Fugu Ultra, KLING v3.0, and more — June's launch parade <a href="https://valueaddvc.com/pulse/june-2026-biggest-ai-model-launch-month-ever">↗</a></div>
+<div class="why">Fugu Ultra (June 22), KLING v3.0 Turbo (June 20), Kimi K2.7 Code Highspeed (June 12). Value Add Pulse declared June "the biggest AI model launch month ever."</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>Agent Infrastructure Matures — MCP and the SDK Stack</h3>
+<ul>
+<li class="item">
+<div class="head">MCP hits 97M monthly downloads — 970x growth <a href="https://www.arcade.dev/blog/microsoft-build-2026-agent-stack/">↗</a></div>
+<div class="why">From ~100K downloads/month in November 2024 to 97 million by March 2026. Over 200 server implementations exist. Microsoft adopted MCP as the default integration layer across Foundry, Teams, and Copilot.</div>
+</li>
+<li class="item">
+<div class="head">Claude Tag on Slack — team collaboration AI in beta <a href="https://releasebot.io/updates/anthropic">↗</a></div>
+<div class="why">Tag @Claude in channels for multiplayer collaboration, context memory, and async task handling. Available to Enterprise and Team customers.</div>
+</li>
+<li class="item">
+<div class="head">Claude Agent SDK credits — launched and immediately paused <a href="https://www.digitalapplied.com/blog/anthropic-claude-credit-overhaul-june-15-2026">↗</a></div>
+<div class="why">The separate Agent SDK billing system scheduled for June 15 was put on hold the day it was supposed to go live. No new date announced. Builders facing uncertainty.</div>
+</li>
+<li class="item">
+<div class="head">Claude Managed Agents — self-hosted sandbox public beta <a href="https://releasebot.io/updates/anthropic/claude">↗</a></div>
+<div class="why">Tool execution can now be moved to your own infrastructure (Cloudflare, Daytona, Modal, Vercel) while the agent loop stays on Anthropic's servers — meeting enterprise security requirements.</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>Investment Markets — The Numbers Are Dizzying</h3>
+<ul>
+<li class="item">
+<div class="head">Anthropic hits $965B valuation after Series H close <a href="https://news.crunchbase.com/venture/record-breaking-funding-ai-global-q1-2026/">↗</a></div>
+<div class="why">Post-money valuation after its $65B Series H closed in late May. The highest valuation of any standalone AI startup by a wide margin.</div>
+</li>
+<li class="item">
+<div class="head">Q1 2026 VC hits $300B+ — all-time record <a href="https://news.crunchbase.com/venture/record-breaking-funding-ai-global-q1-2026/">↗</a></div>
+<div class="why">OpenAI ($122B), Anthropic ($30B), xAI ($20B), Waymo ($16B). AI captured 80% of all global VC funding in the quarter. Four of the five largest venture rounds in history closed in Q1 2026.</div>
+</li>
+<li class="item">
+<div class="head">Cerebras (CBRS) IPO raises $5.55B at $95B market cap <a href="https://aifundingtracker.com/top-50-ai-startups/">↗</a></div>
+<div class="why">Cerebras went public May 14, signaling the start of the AI IPO supercycle. AI chip infrastructure is now publicly investable at scale.</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>Policy &amp; Safety — Regulation Season</h3>
+<ul>
+<li class="item">
+<div class="head">EU AI Act: T-37 days to full enforcement <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">↗</a></div>
+<div class="why">August 2 is when transparency and risk-management obligations for high-risk AI systems go live across the EU. Healthcare, education, employment, finance, and critical infrastructure are all in scope. Many companies are behind.</div>
+</li>
+<li class="item">
+<div class="head">Colorado AI Act delayed again — now January 1, 2027 <a href="https://www.hunton.com/privacy-and-cybersecurity-law-blog/colorado-ai-act-amended-and-effective-date-delayed">↗</a></div>
+<div class="why">Originally set for June 30, 2026, the law was amended in May and its deadline pushed to January 2027 — with significant provisions stripped out, including the algorithmic discrimination duty of care and impact assessment requirements.</div>
+</li>
+</ul>
+</section>
+<section class="theme">
+<h3>AI Goes Physical — Healthcare &amp; Robotics</h3>
+<ul>
+<li class="item">
+<div class="head">Johnson &amp; Johnson x NVIDIA Isaac: AI agents in the OR <a href="https://www.jnj.com/media-center/press-releases/johnson-johnson-to-advance-robotics-development-with-nvidia-isaac-for-healthcare">↗</a></div>
+<div class="why">J&amp;J is building multi-agent intelligence on NVIDIA Isaac for Healthcare to support surgical teams with situational awareness, sterile coordination, and instrument management. Physical AI is becoming real.</div>
+</li>
+<li class="item">
+<div class="head">Healthcare AI ROI arrives — 57% of medtech firms see returns <a href="https://blogs.nvidia.com/blog/ai-in-healthcare-survey-2026/">↗</a></div>
+<div class="why">Per NVIDIA's 2026 survey: generative AI/LLM is the #1 healthcare workload (69%), and 47% of respondents are already using or evaluating agentic AI. Medical imaging is the clearest ROI story.</div>
+</li>
+</ul>
+</section>
+<section class="keywords">
+<div class="label">Keywords of the week</div>
+<span class="kw kw-lg">export controls</span>
+<span class="kw kw-md">MCP</span>
+<span class="kw kw-lg">agents</span>
+<span class="kw kw-sm">Colorado AI Act</span>
+<span class="kw kw-md">Gemini 3.5 Pro</span>
+<span class="kw kw-lg">Fable 5</span>
+<span class="kw kw-sm">Cerebras IPO</span>
+<span class="kw kw-md">EU AI Act</span>
+<span class="kw kw-lg">Anthropic</span>
+<span class="kw kw-sm">multimodal</span>
+<span class="kw kw-md">Grok 5</span>
+<span class="kw kw-sm">healthcare AI</span>
+<span class="kw kw-md">Claude Agent SDK</span>
+<span class="kw kw-sm">VC bubble</span>
+</section>
+<section class="watch">
+<div class="kicker">Watch next week</div>
+<p>The EU AI Act's August 2 full enforcement date is now 37 days out — if your organization runs high-risk AI systems, this is your last window for a compliance sprint. Google still owes us a Gemini 3.5 Pro public launch with 5 days left in June. And watch whether Anthropic mounts any legal challenge to the export control order — the outcome could set precedent for how frontier model deployments are regulated globally.</p>
+</section>
+<footer class="foot">
+<h4>Sources</h4>
+<ol>
+<li>Anthropic statement on Fable &amp; Mythos — <a href="https://www.anthropic.com/news/fable-mythos-access">anthropic.com</a></li>
+<li>Fortune: Anthropic disables Fable and Mythos — <a href="https://fortune.com/2026/06/13/anthropic-disables-fable-mythos-export-controls-national-security-threat/">fortune.com</a></li>
+<li>TechTimes: Gemini 3.5 Pro 2M context — <a href="https://www.techtimes.com/articles/317919/20260606/google-gemini-35-pro-nears-june-launch-2-million-token-context-deep-think-reasoning.htm">techtimes.com</a></li>
+<li>AI Hub: Grok 5 release — <a href="https://overchat.ai/ai-hub/grok-5-release-date">overchat.ai</a></li>
+<li>Value Add Pulse: June biggest launch month — <a href="https://valueaddvc.com/pulse/june-2026-biggest-ai-model-launch-month-ever">valueaddvc.com</a></li>
+<li>Arcade.dev: Microsoft Build 2026 MCP — <a href="https://www.arcade.dev/blog/microsoft-build-2026-agent-stack/">arcade.dev</a></li>
+<li>Releasebot: Anthropic updates June 2026 — <a href="https://releasebot.io/updates/anthropic">releasebot.io</a></li>
+<li>Digital Applied: Agent SDK credit pause — <a href="https://www.digitalapplied.com/blog/anthropic-claude-credit-overhaul-june-15-2026">digitalapplied.com</a></li>
+<li>Crunchbase: Q1 2026 record VC — <a href="https://news.crunchbase.com/venture/record-breaking-funding-ai-global-q1-2026/">crunchbase.com</a></li>
+<li>European Commission: EU AI Act — <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">ec.europa.eu</a></li>
+<li>Hunton: Colorado AI Act delayed — <a href="https://www.hunton.com/privacy-and-cybersecurity-law-blog/colorado-ai-act-amended-and-effective-date-delayed">hunton.com</a></li>
+<li>J&amp;J x NVIDIA Isaac press release — <a href="https://www.jnj.com/media-center/press-releases/johnson-johnson-to-advance-robotics-development-with-nvidia-isaac-for-healthcare">jnj.com</a></li>
+<li>NVIDIA Healthcare Survey 2026 — <a href="https://blogs.nvidia.com/blog/ai-in-healthcare-survey-2026/">nvidia.com</a></li>
+</ol>
+<div>Generated June 26, 2026 · This Week in AI is auto-assembled from public sources.</div>
+</footer>
+</div>
+</body>
+</html>
